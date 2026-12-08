@@ -130,6 +130,36 @@ table fact_weekly_signal
 
 		annotation SummarizationSetBy = User
 
+	/// 1 on the first week of a run of consecutive shock weeks (price 50%+ above norm)
+	column shock_start =
+			VAR c = fact_weekly_signal[commodity_id]
+			VAR w = fact_weekly_signal[week_start]
+			VAR prev =
+			    LOOKUPVALUE ( fact_weekly_signal[in_shock], fact_weekly_signal[commodity_id], c, fact_weekly_signal[week_start], w - 7 )
+			RETURN IF ( fact_weekly_signal[in_shock] = 1 && prev <> 1, 1, 0 )
+		formatString: 0
+		lineageTag: 87499712-c4bf-4049-959f-57b272eb2eac
+		summarizeBy: none
+
+	/// On the first week of a shock: how many consecutive weeks the shock lasted
+	column shock_length_wks =
+			IF (
+			    fact_weekly_signal[shock_start] = 1,
+			    VAR c = fact_weekly_signal[commodity_id]
+			    VAR w = fact_weekly_signal[week_start]
+			    VAR wk = ALL ( fact_weekly_signal[commodity_id], fact_weekly_signal[week_start], fact_weekly_signal[in_shock] )
+			    VAR endw =
+			        MINX (
+			            FILTER ( wk, fact_weekly_signal[commodity_id] = c && fact_weekly_signal[week_start] > w && fact_weekly_signal[in_shock] <> 1 ),
+			            fact_weekly_signal[week_start]
+			        )
+			    VAR lastw = MAXX ( FILTER ( wk, fact_weekly_signal[commodity_id] = c ), fact_weekly_signal[week_start] ) + 7
+			    RETURN INT ( ( COALESCE ( endw, lastw ) - w ) / 7 )
+			)
+		formatString: 0
+		lineageTag: 1f84eacf-f013-473e-a812-398cd8a5de6a
+		summarizeBy: none
+
 	partition fact_weekly_signal = m
 		mode: import
 		source =

@@ -3,7 +3,7 @@
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
 
 **Status (8 Dec):**
-- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names).
+- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail).
 - **Resolved:** B9 (numbers checked; no change needed).
 - **Reworked:** B20 (Aaj Kya Karein? layout).
 - **Everything else:** open.
@@ -50,7 +50,7 @@ Severity:
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
 | B5 | Must | The proposal lists a **State map**. The report has none. | Add a map of states coloured by price vs national average, with drill-through to State Detail. Two options: **Filled map** with `dim_state[map_location]`, or **Shape map** with an India-states TopoJSON (more reliable for Indian state names). | Filled map: turn on "Use Map and Filled Map visuals" (Options > Security). Shape map: preview feature, turn on in Options > Preview features, then load an India states TopoJSON file. |
-| B6 | Must | Q2 asks which states "can serve as **backup sources**". Decision 2 also says "which to hold as backup sources". The report shows only "Best source". | Add a rank column to the landed-cost table and a "Backup source" card (second-best landed price). Optionally a "Best in each season" matrix: season x vegetable, value = best state. | Card + table column; Matrix |
+| B6 | **Done** | **Done 8 Dec.** New measure `Backup Source State`: the state with the second-lowest landed cost among major markets (1%+ of arrivals). It follows the vegetable, home state, freight and season pickers. On Where to Buy, the left column is now Best landed source, Backup source (2nd lowest landed cost) and Saving vs home-state price. The observation and recommendation name both states, e.g. "Source onion primarily from X, with Y qualified as the backup supplier". Original finding: | Q2 asks which states "can serve as **backup sources**". Decision 2 also says "which to hold as backup sources". The report shows only "Best source". | Add a rank column to the landed-cost table and a "Backup source" card (second-best landed price). Optionally a "Best in each season" matrix: season x vegetable, value = best state. | Card + table column; Matrix |
 | B7 | Should | The proposal calls it a "price-volatility **quadrant** chart". The scatter has no quadrant lines. | Add an average line on X (price) and on Y (CV). Label the bottom-left quadrant "Cheap & stable". | Scatter, Analytics pane |
 | B8 | Nice | `dim_state[region]` is a key variable (s.6) but isn't used anywhere | Region → state drill-down on the bar chart, or a region legend on the scatter. Otherwise drop it from s.6. | Existing visuals |
 
@@ -65,7 +65,7 @@ Severity:
 ### Kitna Nuksaan? (Q4, financial risk)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B12 | Must | Q4 asks "how often… **how long do they last**". Frequency is shown (shock weeks per year); duration isn't shown anywhere. | Add "Typical shock length" (median run of consecutive `in_shock` weeks) and "Longest shock". Easiest done in data prep as an `episode_id` column on `fact_weekly_signal`, then simple measures. | Card x2 |
+| B12 | **Done** | **Done 8 Dec.** Shock episodes come from two calculated columns on `fact_weekly_signal`: `shock_start` (first week of a run of `in_shock` weeks) and `shock_length_wks` (run length). New measures: `Shock Episodes`, `Median Shock Length (wks)`, `Longest Shock (wks)`, `Shock Length Summary`. On Cost of Shocks, a fourth KPI card, "Shock length, selected vegetable", reads e.g. "4.5 wks · max 33" for onion (potato 17.5 / 55, tomato 6 / 9). The observation adds the typical and longest shock. The page's slicers were also made taller so the dropdowns no longer clip. Original finding: | Q4 asks "how often… **how long do they last**". Frequency is shown (shock weeks per year); duration isn't shown anywhere. | Add "Typical shock length" (median run of consecutive `in_shock` weeks) and "Longest shock". Easiest done in data prep as an `episode_id` column on `fact_weekly_signal`, then simple measures. | Card x2 |
 | B13 | Should | Decision 4 mentions the "**price-escalation clause**". The page gives a risk buffer but no clause trigger. | Add a small card: "Escalation trigger: RED (+50% for 2+ weeks)", or whatever rule the group agrees on | Card |
 | B14 | Nice | The extra-spend chart ignores the vegetable picker while the rest of the page follows it | Keep that behaviour, but say "All 3 vegetables" in the title (the subtitle says it now). Or stack by vegetable and highlight the selected one. | Existing |
 
@@ -86,7 +86,7 @@ Severity:
 ### State Detail (drill-through)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B18 | Must | The proposal promises "its **daily** price vs national price, **arrivals** and seasonal index". The report shows monthly price and the seasonal index; there is no arrivals chart. | Switch the line chart to a date axis (daily or weekly), with year → month → day drill-down. Add an arrivals column chart (`State Arrivals (t)`) under it. | Existing line + column chart |
+| B18 | **Done** | **Done 8 Dec.** State Detail rebuilt. Price chart: state vs national, monthly on a continuous axis (daily was too dense and bridged non-trading months), with a dashed 12-month rolling average (`State Price 12M Avg`, season-aware) and a shaded normal range between the 1.5 x IQR outlier fences (`State Upper Fence`, `State Lower Fence`); prices outside it are outliers. Arrivals are shown in a new "Supply vs price, by month" combo: columns for the state's share of national arrivals, a line for the seasonal price index, so one glance shows whether the state supplies when prices are low. The volatility card reads "state vs national" (e.g. "51% vs 43%") and turns red or green against the national figure (`State vs National Volatility`, `State Volatility Colour`). Drillthrough keeps all filters, so a season picked on Where to Buy carries over. Original finding: | The proposal promises "its **daily** price vs national price, **arrivals** and seasonal index". The report shows monthly price and the seasonal index; there is no arrivals chart. | Switch the line chart to a date axis (daily or weekly), with year → month → day drill-down. Add an arrivals column chart (`State Arrivals (t)`) under it. | Existing line + column chart |
 | B19 | Should | Proposal s.6: min/max price is used for "price **spread**". `min_price` and `max_price` are loaded but unused. | Show the min-max band on the State Detail price line (Analytics > Error bars, built-in), or drop "spread" from s.6 | Line chart error bars |
 
 ### Pages not in the proposal
@@ -130,7 +130,7 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 1. ~~A1, B9~~ Done or resolved 8 Dec. Aaj Kya Karein? (B20) was reworked at the same time.
 2. ~~A5, B17, B3~~ Done 8 Dec.
 3. ~~D3, B15, B16, B2~~ Done 8 Dec.
-4. **B6, B12, B18.** Missing measures and visuals for Q2, Q4 and the drill-through. B5 (map) only if it replaces a visual.
+4. ~~B6, B12, B18~~ Done 8 Dec. B5 (map) still open, only if it replaces a visual.
 5. **A2-A6, B7, B10, B11, B13, B19, D5.** Context, caveats, decluttering.
 6. **B8, B14, B20, B21.** Scope decisions to settle as a group.
 7. **D1, D2, D4.** Packaging: .pbix, data zip, cleaning evidence.

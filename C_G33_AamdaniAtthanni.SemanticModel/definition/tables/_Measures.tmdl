@@ -302,6 +302,11 @@ table _Measures
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: c91cbe8c-803f-4da6-9f2f-651eab9505ca
 
+	/// Secondary-axis maximum for the State Detail supply chart: highest monthly index plus headroom for its label
+	measure 'Supply Index Axis Max' = MAXX ( VALUES ( dim_date[month] ), [State Avg Seasonal Index] ) * 1.12
+		formatString: 0.00
+		displayFolder: 3 Q2 Where to buy
+
 	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 250 )
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
@@ -952,11 +957,15 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 6bf3680b-e8c6-46e3-b7e4-76a6dd2770a3
 
-	measure 'Txt Where Obs' = "Lowest landed cost: " & [Best Source State] & ". Highest-priced major market: " & [Highest-Paying State] & "."
+	measure 'Txt Where Obs' =
+			"Lowest landed cost: " & [Best Source State] & ", then " & [Backup Source State]
+			    & ". Highest-priced major market: " & [Highest-Paying State] & "."
 		displayFolder: 9 Story text
 		lineageTag: 865ff082-47ba-4156-93aa-18c9be2eaad7
 
-	measure 'Txt Where Rec' = "Source " & [Veg Lower] & " primarily from " & [Best Source State] & "; qualify a backup from the low-price, low-volatility quadrant."
+	measure 'Txt Where Rec' =
+			"Source " & [Veg Lower] & " primarily from " & [Best Source State] & ", with " & [Backup Source State]
+			    & " qualified as the backup supplier."
 		displayFolder: 9 Story text
 		lineageTag: 73a90883-8a35-4027-98a1-c6b09a933336
 
@@ -992,8 +1001,9 @@ table _Measures
 
 	measure 'Txt Cost Obs' =
 			"Over " & MIN ( dim_date[year] ) & "–" & MAX ( dim_date[year] ) & ", shocks added ₹"
-			    & FORMAT ( CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ), "0.0" ) & " cr, "
-			    & FORMAT ( CALCULATE ( [Shock Cost % of Spend], REMOVEFILTERS ( dim_commodity ) ), "0%" ) & " above baseline TOP spend."
+			    & FORMAT ( CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ), "0.0" ) & " cr. A typical "
+			    & [Veg Lower] & " shock lasted " & FORMAT ( [Median Shock Length (wks)], IF ( INT ( [Median Shock Length (wks)] ) = [Median Shock Length (wks)], "0", "0.0" ) ) & " weeks; the longest, "
+			    & FORMAT ( [Longest Shock (wks)], "0" ) & "."
 		displayFolder: 9 Story text
 		lineageTag: 4483d2b5-6dc3-4ad8-990f-3e145015e5ab
 
@@ -1148,6 +1158,113 @@ table _Measures
 	measure 'Volatility Change' = FORMAT ( [Volatility 2015-17], "0.00" ) & " → " & FORMAT ( [Volatility 2022-24], "0.00" )
 		displayFolder: 6 Q5 Trend
 		lineageTag: 942e2a50-a624-45aa-b70f-e8efd96e6973
+
+	/// Second-lowest landed cost among major states (1%+ of arrivals)
+	measure 'Backup Source State' =
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@l", [Landed Price incl. Freight], "@s", [Arrival Share %] ),
+			        [@s] >= 0.01 && NOT ISBLANK ( [@l] )
+			    )
+			VAR best = MINX ( t, [@l] )
+			RETURN MINX ( TOPN ( 1, FILTER ( t, [@l] > best ), [@l], ASC ), dim_state[state] )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 1e4385fe-1a27-43a5-b22a-dfef0b83a4d9
+
+	measure 'Shock Episodes' = SUM ( fact_weekly_signal[shock_start] )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 111cdc8b-af60-412d-8335-3aa536b1439a
+
+	/// Median length, in weeks, of shocks that started in the selection
+	measure 'Median Shock Length (wks)' = MEDIANX ( FILTER ( fact_weekly_signal, fact_weekly_signal[shock_start] = 1 ), fact_weekly_signal[shock_length_wks] )
+		formatString: 0.0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 4670a1c1-6e2a-4fe3-8d47-379cda182473
+
+	measure 'Longest Shock (wks)' = MAX ( fact_weekly_signal[shock_length_wks] )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: b5ef6597-f037-4e6d-aef7-8b3133c7e1bf
+
+	measure 'Shock Length Summary' =
+			VAR m = [Median Shock Length (wks)]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( m ),
+			        IF ( INT ( m ) = m, FORMAT ( m, "0" ), FORMAT ( m, "0.0" ) ) & " wks · max " & FORMAT ( [Longest Shock (wks)], "0" )
+			    )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: fabca1c1-b53a-423a-855e-13f61de57605
+
+	/// Average state price over the 12 months ending in the current period, within the selected season(s); blank until the state has a full year of history
+	measure 'State Price 12M Avg' =
+			VAR d = MAX ( dim_date[date] )
+			VAR firstD = CALCULATE ( MIN ( fact_state_daily[date] ), REMOVEFILTERS ( dim_date ) )
+			VAR lastD = CALCULATE ( MAX ( fact_state_daily[date] ), REMOVEFILTERS ( dim_date ) )
+			RETURN
+			    IF (
+			        d >= EDATE ( firstD, 12 ) && MIN ( dim_date[date] ) <= lastD,
+			        CALCULATE ( [State Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), DATESINPERIOD ( dim_date[date], d, -12, MONTH ), ALLSELECTED ( dim_date[season] ), ALLSELECTED ( dim_date[month] ) )
+			    )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: da362793-db8d-4443-8d34-010bb87811c1
+
+	/// State volatility next to the national figure for the same vegetable and period, e.g. "39% vs 31%"
+	measure 'State vs National Volatility' =
+			VAR st = [State Volatility (CV)]
+			VAR na = [Price Volatility (CV)]
+			RETURN IF ( NOT ISBLANK ( st ), FORMAT ( st, "0%" ) & " vs " & FORMAT ( na, "0%" ) )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 3311974c-7b96-48ea-a921-582de1a91fa7
+
+	/// Red if the state swings more than the national market (+10%), green if less (-10%), grey otherwise
+	measure 'State Volatility Colour' =
+			VAR st = [State Volatility (CV)]
+			VAR na = [Price Volatility (CV)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( st ) || ISBLANK ( na ), "#475569",
+			        st > na * 1.1, "#DC2626",
+			        st < na * 0.9, "#047857",
+			        "#475569"
+			    )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 64442ef8-364e-46c9-83f6-a9565e28dd1f
+
+	/// Upper outlier fence for monthly state prices: Q3 + 1.5 x IQR over the selected period
+	measure 'State Upper Fence' =
+			VAR t = FILTER (
+			        CALCULATETABLE (
+			            ADDCOLUMNS ( VALUES ( dim_date[month_start] ), "@s", [State Avg Price (₹/qtl)] ),
+			            ALLSELECTED ( dim_date )
+			        ),
+			        NOT ISBLANK ( [@s] )
+			    )
+			VAR q1 = PERCENTILEX.INC ( t, [@s], 0.25 )
+			VAR q3 = PERCENTILEX.INC ( t, [@s], 0.75 )
+			RETURN IF ( NOT ISBLANK ( [Avg Price (₹/qtl)] ), q3 + 1.5 * ( q3 - q1 ) )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: cf772f48-f121-46d4-a789-bb5b8bb6a51c
+
+	/// Lower outlier fence for monthly state prices: Q1 - 1.5 x IQR, floored at zero
+	measure 'State Lower Fence' =
+			VAR t = FILTER (
+			        CALCULATETABLE (
+			            ADDCOLUMNS ( VALUES ( dim_date[month_start] ), "@s", [State Avg Price (₹/qtl)] ),
+			            ALLSELECTED ( dim_date )
+			        ),
+			        NOT ISBLANK ( [@s] )
+			    )
+			VAR q1 = PERCENTILEX.INC ( t, [@s], 0.25 )
+			VAR q3 = PERCENTILEX.INC ( t, [@s], 0.75 )
+			RETURN IF ( NOT ISBLANK ( [Avg Price (₹/qtl)] ), MAX ( 0, q1 - 1.5 * ( q3 - q1 ) ) )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 8a8a8194-eb8f-4803-8c7e-06159de0687a
 
 	column Measures
 		dataType: string

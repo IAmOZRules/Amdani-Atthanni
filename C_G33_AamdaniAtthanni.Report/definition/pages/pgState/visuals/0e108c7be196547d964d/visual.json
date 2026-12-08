@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "State Volatility (CV)"
+                  "Property": "State vs National Volatility"
                 }
               },
-              "queryRef": "_Measures.State Volatility (CV)",
-              "nativeQueryRef": "State Volatility (CV)",
-              "displayName": "Volatility (CV)"
+              "queryRef": "_Measures.State vs National Volatility",
+              "nativeQueryRef": "State vs National Volatility",
+              "displayName": "Volatility (CV): state vs national"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "State Volatility Colour"
                     }
                   }
                 }
@@ -111,7 +116,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price swing (CV)'"
+                  "Value": "'State price volatility versus national volatility for the same vegetable; red means the state swings more than the national market'"
                 }
               }
             }
