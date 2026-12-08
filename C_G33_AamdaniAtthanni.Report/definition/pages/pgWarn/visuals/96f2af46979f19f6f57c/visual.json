@@ -195,7 +195,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EF4444'"
+                      "Value": "'#DC2626'"
                     }
                   }
                 }
@@ -313,6 +313,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'pgTooltip'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supply and price vs normal. Bars = arrivals · lines = price, with +20% and +50% marks'"
                 }
               }
             }
