@@ -109,7 +109,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Extra cost of shocks (150 kitchens)": {
+			          "Extra cost, 150 kitchens": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -130,16 +130,6 @@ cultureInfo en-US
 			        },
 			        {
 			          "Extra cost of shocks, all TOP": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Extra cost, 150 kitchens": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -513,7 +503,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Volatility (CV)": {
+			          "Price swing (CV)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1141,7 +1131,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Volatility (CV)": {
+			          "Price swing (CV)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1151,7 +1141,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Volatility, selected years": {
+			          "Price swing, selected years": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
