@@ -26,14 +26,6 @@
                       "color": "#047857",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "Move 30–40% of volume to fixed-price or FPO contracts, potato first.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1F2937"
-                    }
                   }
                 ]
               }

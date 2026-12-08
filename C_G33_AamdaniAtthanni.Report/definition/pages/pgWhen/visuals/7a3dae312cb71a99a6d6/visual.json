@@ -28,18 +28,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Onion costs about half as much in May as it does in November.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#C7D2FE"
-                    }
-                  }
-                ]
               }
             ]
           }

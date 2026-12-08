@@ -28,18 +28,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Since 2018, at least one of onion, tomato or potato has hit a price shock every year.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#C7D2FE"
-                    }
-                  }
-                ]
               }
             ]
           }

@@ -28,18 +28,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Once price crosses +20% over normal, a shock often follows. Expect 1–4 weeks of warning.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#C7D2FE"
-                    }
-                  }
-                ]
               }
             ]
           }

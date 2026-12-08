@@ -2,6 +2,17 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
   "items": [
     {
+      "name": "grpCaseStory",
+      "displayName": "July 2023 story",
+      "children": [
+        "bmCaseStep1",
+        "bmCaseStep2",
+        "bmCaseStep3",
+        "bmCaseStep4",
+        "bmCaseStep5"
+      ]
+    },
+    {
       "name": "grpMenu",
       "displayName": "Menu toggles",
       "children": [

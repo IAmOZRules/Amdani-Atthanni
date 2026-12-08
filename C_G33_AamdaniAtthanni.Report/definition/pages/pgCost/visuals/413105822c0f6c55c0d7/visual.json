@@ -28,18 +28,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "In 2024, price shocks added ₹2.2 cr to a 150-kitchen vegetable bill. That is 28% extra.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#C7D2FE"
-                    }
-                  }
-                ]
               }
             ]
           }

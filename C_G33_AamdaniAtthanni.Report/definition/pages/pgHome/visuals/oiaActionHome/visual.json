@@ -26,14 +26,6 @@
                       "color": "#047857",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "Check status on Mondays. On AMBER or RED, run the Khatre ki Ghanti playbook.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1F2937"
-                    }
                   }
                 ]
               }

@@ -28,18 +28,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Growing states sell 20–45% cheaper. The table shows if that still holds after freight.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#C7D2FE"
-                    }
-                  }
-                ]
               }
             ]
           }

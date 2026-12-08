@@ -26,14 +26,6 @@
                       "color": "#64748B",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "Producing-state mandis run 20–45% below the national average. East and South cost most.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1F2937"
-                    }
                   }
                 ]
               }

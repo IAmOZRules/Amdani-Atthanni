@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cheapest Month Index"
+                  "Property": "Cheap Season Reliability"
                 }
               },
-              "queryRef": "_Measures.Cheapest Month Index",
-              "nativeQueryRef": "Cheapest Month Index",
-              "displayName": "Cheapest month index"
+              "queryRef": "_Measures.Cheap Season Reliability",
+              "nativeQueryRef": "Cheap Season Reliability",
+              "displayName": "Cheap season, and how often it held"
             }
           ]
         }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "17D"
                 }
               }
             },
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cheapest month index'"
+                  "Value": "'Cheap season: the 4 cheapest months on average, and in how many full years the cheapest month fell inside it'"
                 }
               }
             }

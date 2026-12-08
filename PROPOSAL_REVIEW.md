@@ -3,7 +3,7 @@
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
 
 **Status (8 Dec):**
-- **Done:** A1 (observation / insight / recommendation strip).
+- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B3 (cheap-season reliability), B17 (July 2023 story).
 - **Resolved:** B9 (numbers checked; no change needed).
 - **Reworked:** B20 (Aaj Kya Karein? layout).
 - **Everything else:** open.
@@ -26,7 +26,8 @@ Severity:
 | A2 | Must | "One Vegetable slicer and a Year range slicer are synced across all pages" (s.8) | Vegetable: synced on 8 pages. Year: synced only on Home, When, Where, Warn, Trend. No year slicer on Kitna Nuksaan or Sabka Faayda. | Add the synced year slicer to Kitna Nuksaan and Sabka Faayda. Leave July 2023 (fixed to 2023) and Aaj Kya Karein (uses the latest month) without one, and say so in one line on those pages. | Existing slicer, Sync slicers pane |
 | A3 | Should | Data source, period and CPI source are named (s.5, References) | No page cites the source | Add one small line at the bottom of the sidebar: "Agmarknet (DMI) via CEDA · Jan 2015 to Oct 2025 · CPI: World Bank" | Text box in sidebar |
 | A4 | Should | Limitations (s.10): modal price is a proxy; the nominal 3-year norm makes shock counts upper-end; early warning is association, not prediction | None of this is visible | Add a small "i" button on Kitna Nuksaan, Khatre ki Ghanti and Badhta Khatra. Its hover tooltip shows the 1-2 caveats that apply to that page. This keeps the text off the canvas. | Button with tooltip |
-| A5 | Should | Headline findings are per vegetable (s.9) | The header lines I wrote are fixed text, mostly about onion. They stay the same when the viewer picks tomato. | Make headers dynamic. Example: one measure per page (e.g. `When Headline` = vegetable & " is cheapest in " & [Cheapest Month] & ", " & swing & " below its dearest month"), shown in a card styled like the header. | Card (or new Card visual) bound to a text measure |
+| A5 | **Done** | **Done 8 Dec.** New display folder "9 Story text" holds 22 sentence measures, plus helpers `Veg Name`, `Veg Lower`. Each one writes a page's header line or a strip card from the current vegetable, years and what-if settings. They're shown in frameless new Card visuals (`dyn<Page><Slot>`), left-aligned with text wrap and the tile fill turned off. They cover the header line on Home, Kab Khareedein?, Kahan Se?, Khatre ki Ghanti, Kitna Nuksaan?, Badhta Khatra? and Sabka Faayda, plus every strip card whose content depends on the vegetable. Cards that say the same for every vegetable stay fixed. July 2023, Aaj Kya Karein? and State Detail are unchanged. Original finding: | | | | |
+| A5 (original) | Should | Headline findings are per vegetable (s.9) | The header lines I wrote are fixed text, mostly about onion. They stay the same when the viewer picks tomato. | Make headers dynamic. Example: one measure per page (e.g. `When Headline` = vegetable & " is cheapest in " & [Cheapest Month] & ", " & swing & " below its dearest month"), shown in a card styled like the header. | Card (or new Card visual) bound to a text measure |
 | A6 | Nice | (Course rubric) KPIs should have context | KPI cards show a bare number with no comparison | Move the KPI rows to the new **Card visual**. Give each value a reference label for its comparison, e.g. Price now vs normal, Extra cost vs last year, Volatility vs 2015-17. | New Card visual (built-in, GA since Nov 2025) |
 
 ## B. Page by page
@@ -40,7 +41,8 @@ Severity:
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
 | B2 | Must | Q1 asks "in which **season** is it usually costliest". The proposal also says "the plan treats the expensive period as a season rather than a fixed month" (tomato peaked in July only 3 of 10 years). The report shows a single "Costliest month" card, which contradicts this. | Replace it with "Costliest season" (e.g. Jul-Nov) from a measure over `dim_date[season]`. Add "Peak month varied: July in 3 of 10 yrs". | Card |
-| B3 | Must | Q1 asks which months are "**reliably** cheapest". Reliability (potato cheapest in Jan-Apr 10/10, onion Mar-Jun 8/10) is never shown as a number. The heatmap only implies it. | Add a "Cheap window hit rate" measure, e.g. "Cheapest in Mar-Jun in 8 of 10 years" | Card |
+| B3 | **Done** | **Done 8 Dec.** The cheap season is the 4 consecutive months with the lowest average seasonal index. Reliability is how many full years (all 12 months of prices) had their cheapest month inside it. It reproduces the proposal exactly: onion Mar-Jun 8/10, potato Jan-Apr 10/10; tomato is Jan-Apr 7/10. New measures: `Cheap Season Start`, `Cheap Season`, `Cheap Season Years`, `Cheap Season Hits`, `Cheap Season Reliability`. On Kab Khareedein?, the "Cheapest month index" card (which repeated the chart) became "Cheap season, and how often it held", e.g. "Mar–Jun · 8/10 yrs". It follows the year slider. Original finding: | |
+| B3 (original) | Must | Q1 asks which months are "**reliably** cheapest". Reliability (potato cheapest in Jan-Apr 10/10, onion Mar-Jun 8/10) is never shown as a number. The heatmap only implies it. | Add a "Cheap window hit rate" measure, e.g. "Cheapest in Mar-Jun in 8 of 10 years" | Card |
 | B4 | Nice | The heatmap colours are good, but there is no legend for what green and red mean beyond the subtitle | Add a 5-step colour key under the matrix (≤0.75 … ≥1.30) | Text box |
 
 ### Kahan Se? (Q2, sourcing)
@@ -75,7 +77,8 @@ Severity:
 ### July 2023 ki Kahaani (case study)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B17 | Must | The proposal promises a "**five-step bookmark story with Previous/Next buttons**, replaying the tomato crisis from the first amber signal to the peak". The report is a static page. | Five bookmarks: (1) early June, normal; (2) 26 Jun, AMBER; (3) 3 Jul, RED; (4) 7 Aug, peak; (5) cost and what the playbook would have done. Each step highlights the week on the chart and swaps a one-line caption. Previous/Next buttons and a step counter "2 / 5". The timeline panel becomes the step caption. | Bookmarks + bookmark navigator or arrow buttons |
+| B17 | **Done** | **Done 8 Dec.** The static timeline is replaced by five step panels (`caseStep1-5`): Early June GREEN, 26 Jun AMBER (+30%), 3 Jul RED (+130%), 7 Aug peak (₹10,785/qtl, 4.6x normal), mid-Sep over (₹0.7 cr over 9 weeks). Each shows the status, one big number, what happened and the playbook action. Navigation: Next / Back buttons, step dots, and Start over on step 5. Five display-only bookmarks (`bmCaseStep1-5`, group "July 2023 story"); Data is unticked, so filters are kept. The chart doesn't zoom per step yet; to add that, set a date filter per step in Desktop and **Update** that bookmark. Original finding: | |
+| B17 (original) | Must | The proposal promises a "**five-step bookmark story with Previous/Next buttons**, replaying the tomato crisis from the first amber signal to the peak". The report is a static page. | Five bookmarks: (1) early June, normal; (2) 26 Jun, AMBER; (3) 3 Jul, RED; (4) 7 Aug, peak; (5) cost and what the playbook would have done. Each step highlights the week on the chart and swaps a one-line caption. Previous/Next buttons and a step counter "2 / 5". The timeline panel becomes the step caption. | Bookmarks + bookmark navigator or arrow buttons |
 
 ### State Detail (drill-through)
 | # | Sev | Gap | Proposed change | Visual |
@@ -121,9 +124,9 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 ## C. Suggested order of work (updated after the brief)
 
 1. ~~A1, B9~~ Done or resolved 8 Dec. Aaj Kya Karein? (B20) was reworked at the same time.
-2. **A5.** Make the header lines and observation / insight / recommendation text follow the vegetable picker (requested 8 Dec).
-3. **B17, D3.** The promised July 2023 story and clear page names.
-3. **B15, B16, B2, B3.** Make Q1 and Q5 answer what the proposal says.
+2. ~~A5, B17, B3~~ Done 8 Dec.
+3. **D3.** Clear page names (add the English halves back).
+3. **B15, B16, B2.** Make Q1 and Q5 answer what the proposal says.
 4. **B6, B12, B18.** Missing measures and visuals for Q2, Q4 and the drill-through. B5 (map) only if it replaces a visual.
 5. **A2-A6, B7, B10, B11, B13, B19, D5.** Context, caveats, decluttering.
 6. **B8, B14, B20, B21.** Scope decisions to settle as a group.

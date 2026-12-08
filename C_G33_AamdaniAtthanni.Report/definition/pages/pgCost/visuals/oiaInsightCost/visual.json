@@ -26,14 +26,6 @@
                       "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "The cost is large but budgetable. Storing onion paid off in 7 of 10 years, not all.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1F2937"
-                    }
                   }
                 ]
               }

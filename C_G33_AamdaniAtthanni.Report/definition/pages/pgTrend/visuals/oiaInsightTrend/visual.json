@@ -26,14 +26,6 @@
                       "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "Prices are mostly flat after inflation, but the swings are not easing.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1F2937"
-                    }
                   }
                 ]
               }

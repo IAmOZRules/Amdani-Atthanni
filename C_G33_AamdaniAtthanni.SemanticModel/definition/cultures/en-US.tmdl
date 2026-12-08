@@ -44,6 +44,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "Price vs normal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -292,19 +302,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Cheapest Month Index"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Cheapest month index": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.cheapest_month": {
 			      "Definition": {
@@ -1306,19 +1304,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Status Alert (per veg)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Status now": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.action_this_month": {
 			      "Definition": {
@@ -1330,7 +1316,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Call this month": {
+			          "This month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1372,7 +1358,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Cheapest landed source": {
+			          "Buy from": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1390,19 +1376,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Cheapest Month (typical)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Cheapest month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.swing_typical": {
 			      "Definition": {
@@ -1411,19 +1385,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Swing (typical)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Year's swing": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.highestpaying_state": {
 			      "Definition": {
@@ -1571,6 +1533,27 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Vegetable": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.cheap_season_reliability": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Cheap Season Reliability"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cheap season, and how often it held": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

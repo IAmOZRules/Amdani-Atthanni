@@ -26,14 +26,6 @@
                       "color": "#047857",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "Stock onion in Apr–May, potato in Feb–Mar. Lock tomato contracts in Feb–Apr.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1F2937"
-                    }
                   }
                 ]
               }
