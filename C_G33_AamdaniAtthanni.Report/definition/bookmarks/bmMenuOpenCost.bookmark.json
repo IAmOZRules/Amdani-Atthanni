@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
-  "displayName": "Menu open · Kitna Nuksaan?",
+  "displayName": "Menu open · Cost of Shocks",
   "name": "bmMenuOpenCost",
   "options": {
     "applyOnlyToTargetVisuals": true,

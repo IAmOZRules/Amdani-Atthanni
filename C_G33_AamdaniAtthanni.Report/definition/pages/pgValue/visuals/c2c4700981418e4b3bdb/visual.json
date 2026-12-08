@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "c2c4700981418e4b3bdb",
   "position": {
     "x": 170,
     "y": 92,
-    "z": 1400,
-    "height": 48,
+    "z": 1000,
+    "height": 47,
     "width": 625,
-    "tabOrder": 1400
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Farmers & FPOs",
+                    "value": "Farmers and FPOs",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",

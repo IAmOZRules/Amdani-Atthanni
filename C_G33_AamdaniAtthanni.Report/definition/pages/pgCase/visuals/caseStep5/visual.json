@@ -1,15 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseStep5",
   "position": {
     "x": 1000,
-    "y": 198,
-    "z": 5005,
-    "height": 540,
+    "y": 195,
+    "z": 13000,
+    "height": 523,
     "width": 430,
-    "tabOrder": 5005
+    "tabOrder": 13000
   },
-  "isHidden": true,
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -54,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "GREEN · over",
+                    "value": "GREEN · Normal",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -116,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Back below normal. The whole shock lasted nine weeks.",
+                    "value": "Prices back below norm after nine weeks in shock.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -140,7 +139,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PLAYBOOK",
+                    "value": "RESPONSE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
@@ -153,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Only plans agreed before the season could use a one-week warning.",
+                    "value": "Lesson: a one-week warning only helps if the response is agreed before the season.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -200,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Step 5 of 5, Mid-September: GREEN · over. ₹0.7 cr, extra spend over 9 shock weeks, 150 kitchens. Back below normal. The whole shock lasted nine weeks. Playbook: Only plans agreed before the season could use a one-week warning.'"
+                  "Value": "'Step 5 of 5, Mid-September: GREEN · Normal. ₹0.7 cr, extra spend over 9 shock weeks, 150 kitchens. Prices back below norm after nine weeks in shock. Response: Lesson: a one-week warning only helps if the response is agreed before the season.'"
                 }
               }
             }
@@ -208,5 +207,6 @@
         }
       ]
     }
-  }
+  },
+  "isHidden": true
 }

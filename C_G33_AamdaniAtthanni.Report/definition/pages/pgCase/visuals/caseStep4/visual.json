@@ -1,15 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseStep4",
   "position": {
     "x": 1000,
-    "y": 198,
-    "z": 5004,
-    "height": 540,
+    "y": 195,
+    "z": 12000,
+    "height": 523,
     "width": 430,
-    "tabOrder": 5004
+    "tabOrder": 12000
   },
-  "isHidden": true,
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -54,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "RED · peak",
+                    "value": "RED · Peak",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -92,7 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "4.6x the ₹2,338 normal; arrivals −62%",
+                    "value": "4.6x the ₹2,338 norm · arrivals −62%",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -116,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Wholesale tomato reached about ₹108 a kilo.",
+                    "value": "Wholesale tomato peaked at about ₹108/kg.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -140,7 +139,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PLAYBOOK",
+                    "value": "RESPONSE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
@@ -153,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Stay on substitutes. Pass costs through where contracts allow.",
+                    "value": "Maintain substitutions; pass through costs where contracts permit.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -200,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Step 4 of 5, Week of 7 Aug: RED · peak. ₹10,785/qtl, 4.6x the ₹2,338 normal; arrivals −62%. Wholesale tomato reached about ₹108 a kilo. Playbook: Stay on substitutes. Pass costs through where contracts allow.'"
+                  "Value": "'Step 4 of 5, Week of 7 Aug: RED · Peak. ₹10,785/qtl, 4.6x the ₹2,338 norm · arrivals −62%. Wholesale tomato peaked at about ₹108/kg. Response: Maintain substitutions; pass through costs where contracts permit.'"
                 }
               }
             }
@@ -208,5 +207,6 @@
         }
       ]
     }
-  }
+  },
+  "isHidden": true
 }

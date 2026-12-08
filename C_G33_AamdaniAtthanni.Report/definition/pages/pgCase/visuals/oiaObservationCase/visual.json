@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaObservationCase",
   "position": {
     "x": 170,
-    "y": 746,
-    "z": 15000,
-    "height": 56,
+    "y": 726,
+    "z": 23000,
+    "height": 76,
     "width": 414,
-    "tabOrder": 15000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,19 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "OBSERVATION   ",
+                    "value": "OBSERVATION",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
                       "color": "#64748B",
                       "fontWeight": "bold"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "AMBER fired on 26 Jun at +30%. A week later it was +130%, and stayed in shock 9 weeks.",
+                    "value": "AMBER triggered on 26 Jun at +30%. A week later prices were +130%, then 9 weeks in shock.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#1F2937"
                     }
                   }
@@ -88,7 +92,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: AMBER fired on 26 Jun at +30%. A week later it was +130%, and stayed in shock 9 weeks.'"
+                  "Value": "'Observation: AMBER triggered on 26 Jun at +30%. A week later prices were +130%, then 9 weeks in shock.'"
                 }
               }
             }

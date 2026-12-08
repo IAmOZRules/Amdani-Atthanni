@@ -89,7 +89,7 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( p ), "No norm yet",
+			        ISBLANK ( p ), "No norm available",
 			        p >= 0.5, "RED · Shock",
 			        p >= 0.2, "AMBER · Warning",
 			        "GREEN · Normal"
@@ -393,7 +393,7 @@ table _Measures
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 895308aa-8d21-4677-9e87-95a84c89c1e0
 
-	measure 'Drill State Title' = "State detail: " & SELECTEDVALUE ( dim_state[state], "pick a state" ) & " · " & [Selected Vegetable]
+	measure 'Drill State Title' = "State detail: " & SELECTEDVALUE ( dim_state[state], "select a state" ) & " · " & [Selected Vegetable]
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: d5927541-e972-43d6-90e9-7193602d8dee
 
@@ -652,12 +652,12 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( st ), "Pick one vegetable",
-			        st = "No", "Tomato can't be stored. Lock contracts in Feb–Apr.",
-			        ISBLANK ( [Months Held] ), "Use month must come after buy month",
-			        w >= 0.7, "Store 40–60%. Paid off in most years.",
-			        w >= 0.5, "Store a little. It's a coin flip.",
-			        "Don't store. Lost money in most years."
+			        ISBLANK ( st ), "Select one vegetable",
+			        st = "No", "Tomato cannot be stored. Lock fixed-price contracts in Feb–Apr.",
+			        ISBLANK ( [Months Held] ), "Use month must be after the buy month.",
+			        w >= 0.7, "Store 40–60% of peak need: storage paid off in most years.",
+			        w >= 0.5, "Store a small share only: results are mixed.",
+			        "Do not store for this window: it lost money in most years."
 			    )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 51359d3e-13d0-445e-946e-e5215c7aee77
@@ -816,11 +816,11 @@ table _Measures
 
 	measure 'Veg Name' = SELECTEDVALUE ( dim_commodity[vegetable], "TOP" )
 		displayFolder: 9 Story text
-		lineageTag: f7ad5008-01e7-4d26-8703-bdfe85556f70
+		lineageTag: 20c68271-dffd-4aa0-bfe2-617f6efbe5b4
 
 	measure 'Veg Lower' = LOWER ( [Veg Name] )
 		displayFolder: 9 Story text
-		lineageTag: 51f0d95b-4a91-491e-8474-def9a506ec2b
+		lineageTag: 5463e0da-fa04-4648-9141-430a4d748181
 
 	/// First month of the 4-month window with the lowest average seasonal index
 	measure 'Cheap Season Start' =
@@ -839,34 +839,34 @@ table _Measures
 			RETURN MINX ( TOPN ( 1, w, [@a], ASC ), [@s] )
 		formatString: 0
 		displayFolder: 2 Q1 When to buy
-		lineageTag: b7e8eb66-cf0c-4464-8af5-6e766391efb2
+		lineageTag: 8f60438d-0418-4001-ac62-bc3a6151ddbd
 
 	measure 'Cheap Season' =
 			VAR s = [Cheap Season Start]
 			VAR e = MOD ( s + 2, 12 ) + 1
 			RETURN IF ( NOT ISBLANK ( s ), FORMAT ( DATE ( 2000, s, 1 ), "mmm" ) & "–" & FORMAT ( DATE ( 2000, e, 1 ), "mmm" ) )
 		displayFolder: 2 Q1 When to buy
-		lineageTag: 042ed53e-d897-4638-a5a4-20c0502eaffe
+		lineageTag: 9093e698-4868-4d1d-84ba-86d93c457d80
 
-	/// Full years (12 months of prices) in the current selection
+	/// Years with at least 10 months of prices in the current selection
 	measure 'Cheap Season Years' =
 			COUNTROWS (
 			    FILTER (
 			        VALUES ( dim_date[year] ),
-			        CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[month_no] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ) ) ) = 12
+			        CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[month_no] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ) ) ) >= 10
 			    )
 			)
 		formatString: 0
 		displayFolder: 2 Q1 When to buy
-		lineageTag: a6508499-90c7-4742-b08b-83a45b05d634
+		lineageTag: c5b8637d-d565-4287-8502-f0f282202005
 
-	/// Full years whose cheapest month fell inside the cheap season
+	/// Years (10+ months of prices) whose cheapest month fell inside the cheap season
 	measure 'Cheap Season Hits' =
 			VAR s = [Cheap Season Start]
 			VAR yrs =
 			    FILTER (
 			        VALUES ( dim_date[year] ),
-			        CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[month_no] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ) ) ) = 12
+			        CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[month_no] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ) ) ) >= 10
 			    )
 			RETURN
 			    COUNTROWS (
@@ -881,102 +881,102 @@ table _Measures
 			    ) + 0
 		formatString: 0
 		displayFolder: 2 Q1 When to buy
-		lineageTag: 406fa37f-1f38-4679-aa43-3b0dc55c14e4
+		lineageTag: 22a72997-fd9f-4138-ad39-c1c3e738aa9f
 
 	measure 'Cheap Season Reliability' = [Cheap Season] & " · " & [Cheap Season Hits] & "/" & [Cheap Season Years] & " yrs"
 		displayFolder: 2 Q1 When to buy
-		lineageTag: e72e7736-478c-4519-ad82-a51177e72fda
+		lineageTag: 7d7f1c91-4086-42cd-b98a-1ba6ab16fd28
 
 	measure 'Txt Home Header' =
 			VAR p = [Status Price vs Norm %]
 			RETURN
-			    [Veg Name] & " in " & [Status Month] & ": " & FORMAT ( ABS ( p ), "0%" )
-			        & IF ( p < 0, " below", " above" ) & " its normal price. Status: " & [Status Alert] & "."
+			    [Veg Name] & ", " & [Status Month] & ": " & FORMAT ( ABS ( p ), "0%" )
+			        & IF ( p < 0, " below", " above" ) & " seasonal norm. Alert level: " & [Status Alert] & "."
 		displayFolder: 9 Story text
-		lineageTag: be6eed45-abd9-48b9-84c8-d5a8fecfdf63
+		lineageTag: 6e55a475-f294-4f83-8779-146d2c9babeb
 
 	measure 'Txt Home Obs' =
 			FORMAT ( [Shock Days], "#,0" ) & " shock days in " & MIN ( dim_date[year] ) & "–" & MAX ( dim_date[year] )
-			    & ", adding ₹" & FORMAT ( [Extra Cost (₹ cr)], "0.0" ) & " cr for " & [Outlets Value] & " kitchens."
+			    & " (50%+ above norm), adding ₹" & FORMAT ( [Extra Cost (₹ cr)], "0.0" ) & " cr in cost for " & [Outlets Value] & " kitchens."
 		displayFolder: 9 Story text
-		lineageTag: be9ef3c1-54bb-4026-95e1-6780db709bbb
+		lineageTag: 18dee396-7ba7-44e2-b1dc-3ffac0c509c9
 
 	measure 'Txt Home Rec' =
 			VAR a = [Status Alert]
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        LEFT ( a, 3 ) = "RED", "RED now: use stock, switch recipes, invoke escalation clauses.",
-			        LEFT ( a, 5 ) = "AMBER", "AMBER now: run the pre-agreed playbook on Khatre ki Ghanti.",
-			        "GREEN now: buy as the calendar on Aaj Kya Karein? says."
+			        LEFT ( a, 3 ) = "RED", "RED: draw down stock, switch to substitute recipes and invoke escalation clauses.",
+			        LEFT ( a, 5 ) = "AMBER", "AMBER: activate the pre-agreed response plan (see Early Warning).",
+			        "GREEN: buy to the procurement calendar (see Action Plan)."
 			    )
 		displayFolder: 9 Story text
-		lineageTag: d2b37d0d-71c2-4a34-9eb2-88d26da49d4d
+		lineageTag: 34abebe7-b697-465a-9b3a-7de3569b0883
 
 	measure 'Txt When Header' =
-			[Veg Name] & " costs about " & FORMAT ( 1 - DIVIDE ( [Cheapest Month Index], [Costliest Month Index] ), "0%" )
-			    & " less in " & [Cheapest Month] & " than in " & [Costliest Month] & "."
+			[Veg Name] & " is typically " & FORMAT ( 1 - DIVIDE ( [Cheapest Month Index], [Costliest Month Index] ), "0%" )
+			    & " cheaper in " & [Cheapest Month] & " than in " & [Costliest Month] & "."
 		displayFolder: 9 Story text
-		lineageTag: a1fd0e6f-3ba2-46a3-989d-765050a554bf
+		lineageTag: c2765630-3d7b-4783-855c-c87776c70420
 
 	measure 'Txt When Obs' =
-			[Veg Name] & " is cheapest in " & [Cheapest Month] & " (" & FORMAT ( [Cheapest Month Index], "0.00" ) & ") and dearest in "
+			[Veg Name] & " is cheapest in " & [Cheapest Month] & " (index " & FORMAT ( [Cheapest Month Index], "0.00" ) & ") and most expensive in "
 			    & [Costliest Month] & " (" & FORMAT ( [Costliest Month Index], "0.00" ) & "), a "
-			    & FORMAT ( [Peak-to-Trough Swing], "0.0" ) & "x swing."
+			    & FORMAT ( [Peak-to-Trough Swing], "0.0" ) & "x seasonal swing."
 		displayFolder: 9 Story text
-		lineageTag: b9795247-9f67-4e86-a4ad-71b13e230b84
+		lineageTag: bb78347f-f611-4837-81ea-01a8219c736b
 
 	measure 'Txt When Insight' =
 			VAR h = [Cheap Season Hits]
 			VAR n = [Cheap Season Years]
 			RETURN
-			    "The cheap season, " & [Cheap Season] & ", held in " & h & " of " & n & " years: "
-			        & IF ( DIVIDE ( h, n ) >= 0.8, "reliable enough to plan around.", "useful, but keep a margin." )
+			    "The cheapest month fell within " & [Cheap Season] & " in " & h & " of " & n & " years: "
+			        & IF ( DIVIDE ( h, n ) >= 0.8, "reliable enough to plan procurement around.", "a useful guide, but hold a buffer." )
 		displayFolder: 9 Story text
-		lineageTag: 9466a791-50d0-4df1-aa42-37c2e116de4d
+		lineageTag: b35e632e-2389-4eab-bdfc-5cc3721da23f
 
 	measure 'Txt When Rec' =
 			IF (
 			    SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
-			    "Buy and store " & [Veg Lower] & " in " & [Cheap Season] & " for use around " & [Costliest Month] & ".",
+			    "Build " & [Veg Lower] & " stock in " & [Cheap Season] & " to cover demand around " & [Costliest Month] & ".",
 			    "Lock fixed-price " & [Veg Lower] & " contracts in " & [Cheap Season] & " to cover the " & [Costliest Month] & " peak."
 			)
 		displayFolder: 9 Story text
-		lineageTag: 030ec667-cc62-48b3-a566-1759720f599d
+		lineageTag: 4fb92004-67d7-4480-82a8-2da4ec7e5899
 
 	measure 'Txt Where Header' =
 			VAR s = [Best Source Saving %]
 			RETURN
-			    "Cheapest " & [Veg Lower] & " after freight: " & [Best Source State] & ", " & FORMAT ( ABS ( s ), "0%" )
-			        & IF ( s < 0, " below", " above" ) & " buying in " & SELECTEDVALUE ( 'Home State'[Home State], "your state" ) & "."
+			    "Best landed source for " & [Veg Lower] & ": " & [Best Source State] & ", " & FORMAT ( ABS ( s ), "0%" )
+			        & IF ( s < 0, " below", " above" ) & " the " & SELECTEDVALUE ( 'Home State'[Home State], "home-state" ) & " price after freight."
 		displayFolder: 9 Story text
-		lineageTag: a4aba658-4d36-4766-a04f-b0c2239c4c11
+		lineageTag: 6bf3680b-e8c6-46e3-b7e4-76a6dd2770a3
 
-	measure 'Txt Where Obs' = "Best landed source: " & [Best Source State] & ". Dearest major market: " & [Highest-Paying State] & "."
+	measure 'Txt Where Obs' = "Lowest landed cost: " & [Best Source State] & ". Highest-priced major market: " & [Highest-Paying State] & "."
 		displayFolder: 9 Story text
-		lineageTag: 9df7c7bd-8f89-4fdb-a124-7a54e3bbc5ae
+		lineageTag: 865ff082-47ba-4156-93aa-18c9be2eaad7
 
-	measure 'Txt Where Rec' = "Make " & [Best Source State] & " the main " & [Veg Lower] & " source; hold a backup from the bottom-left."
+	measure 'Txt Where Rec' = "Source " & [Veg Lower] & " primarily from " & [Best Source State] & "; qualify a backup from the low-price, low-volatility quadrant."
 		displayFolder: 9 Story text
-		lineageTag: 072b8082-bf35-4841-bf18-0a212a0bf315
+		lineageTag: 73a90883-8a35-4027-98a1-c6b09a933336
 
 	measure 'Txt Warn Header' =
-			"After " & [Veg Lower] & " crossed +20% over normal, a shock followed in " & [Trigger Hits] & " of "
-			    & [Trigger Weeks] & " cases. Median warning: " & FORMAT ( [Median Warning Weeks], "0" ) & " weeks."
+			"When " & [Veg Lower] & " crossed +20% above norm, a shock followed in " & [Trigger Hits] & " of "
+			    & [Trigger Weeks] & " cases, with a median lead time of " & FORMAT ( [Median Warning Weeks], "0" ) & IF ( [Median Warning Weeks] = 1, " week.", " weeks." )
 		displayFolder: 9 Story text
-		lineageTag: 23e6c8b7-d553-44fb-ad1e-a54cb4ce04b5
+		lineageTag: 500733de-69c5-4f76-a29b-4e20e3f2ff30
 
 	measure 'Txt Warn Obs' =
-			"Arrivals and price move in the same week (correlation " & FORMAT ( [Arrival-Price Correlation], "0.00" )
-			    & "), so supply dips give no advance notice."
+			"Arrivals and prices move in the same week (correlation " & FORMAT ( [Arrival-Price Correlation], "0.00" )
+			    & "), so arrival data gives no advance signal."
 		displayFolder: 9 Story text
-		lineageTag: 34f70dee-3aad-4b77-89e6-a41790f851d6
+		lineageTag: 299a401e-4677-4a0d-b69c-fc72dfb38821
 
 	measure 'Txt Warn Insight' =
-			"The +20% trigger lifts shock odds from " & FORMAT ( [Base Shock Rate %], "0%" ) & " to "
-			    & FORMAT ( [Trigger Hit Rate %], "0%" ) & ", with about " & FORMAT ( [Median Warning Weeks], "0" ) & " weeks of notice."
+			"The +20% trigger raises the probability of a shock from " & FORMAT ( [Base Shock Rate %], "0%" ) & " to "
+			    & FORMAT ( [Trigger Hit Rate %], "0%" ) & ", with about " & FORMAT ( [Median Warning Weeks], "0" ) & IF ( [Median Warning Weeks] = 1, " week's notice.", " weeks' notice." )
 		displayFolder: 9 Story text
-		lineageTag: 56acbf00-c3f4-481a-a4bb-d8a53a8e6bb0
+		lineageTag: 5aecb765-232b-48ec-8b2a-01061a8c88ac
 
 	measure 'Txt Cost Header' =
 			VAR yrs = ADDCOLUMNS ( VALUES ( dim_date[year] ), "@c", CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ) )
@@ -986,84 +986,84 @@ table _Measures
 			VAR wp = CALCULATE ( [Shock Cost % of Spend], REMOVEFILTERS ( dim_commodity ), dim_date[year] = wy )
 			RETURN
 			    "Worst year for " & [Outlets Value] & " kitchens: " & wy & ", when shocks added ₹" & FORMAT ( wc, "0.0" )
-			        & " cr (" & FORMAT ( wp, "0%" ) & " of the TOP bill)."
+			        & " cr (" & FORMAT ( wp, "0%" ) & " of TOP spend)."
 		displayFolder: 9 Story text
-		lineageTag: 8cfe2a62-9538-4525-9050-c6612fc133c7
+		lineageTag: 4a242b38-4050-4cb7-b0fc-3d79f434ccd5
 
 	measure 'Txt Cost Obs' =
-			"Across " & MIN ( dim_date[year] ) & "–" & MAX ( dim_date[year] ) & ", shocks added ₹"
+			"Over " & MIN ( dim_date[year] ) & "–" & MAX ( dim_date[year] ) & ", shocks added ₹"
 			    & FORMAT ( CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ), "0.0" ) & " cr, "
-			    & FORMAT ( CALCULATE ( [Shock Cost % of Spend], REMOVEFILTERS ( dim_commodity ) ), "0%" ) & " on top of normal TOP spend."
+			    & FORMAT ( CALCULATE ( [Shock Cost % of Spend], REMOVEFILTERS ( dim_commodity ) ), "0%" ) & " above baseline TOP spend."
 		displayFolder: 9 Story text
-		lineageTag: c014b77b-471f-4d2a-b4d1-d1224e836d34
+		lineageTag: 4483d2b5-6dc3-4ad8-990f-3e145015e5ab
 
 	measure 'Txt Cost Insight' =
 			IF (
 			    SELECTEDVALUE ( dim_commodity[storable] ) = "No",
-			    "Tomato can't be stored, so contracts are its only hedge.",
+			    "Tomato cannot be stored; fixed-price contracts are the only hedge.",
 			    "Storing " & [Veg Lower] & " from " & FORMAT ( DATE ( 2000, [Buy Month No], 1 ), "mmm" ) & " to "
-			        & FORMAT ( DATE ( 2000, [Use Month No], 1 ), "mmm" ) & " paid off in " & [Years Storage Paid Off]
+			        & FORMAT ( DATE ( 2000, [Use Month No], 1 ), "mmm" ) & " beat spot buying in " & [Years Storage Paid Off]
 			        & " of " & [Years Tested] & " years."
 			)
 		displayFolder: 9 Story text
-		lineageTag: 27432762-be52-40a8-85b0-ddef073407c7
+		lineageTag: 6fdade82-3f86-417e-887a-6bb7f1c4b5ae
 
 	measure 'Txt Cost Rec' =
-			[Storage Verdict] & " Price ₹"
+			[Storage Verdict] & " Build a ₹"
 			    & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
-			    & " per kitchen-day into fees."
+			    & " per kitchen-day risk buffer into contract pricing."
 		displayFolder: 9 Story text
-		lineageTag: 8ee9e462-29a8-469d-b341-2524dd91c941
+		lineageTag: 39cafa9d-6eaa-49d0-8fa4-440497cdc6ea
 
 	measure 'Txt Trend Header' =
 			"After inflation, " & [Veg Lower] & " is " & FORMAT ( [Real Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" )
-			    & " vs 2015–17 (" & FORMAT ( [Nominal Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" ) & " before inflation)."
+			    & " vs 2015–17 (" & FORMAT ( [Nominal Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" ) & " in nominal terms)."
 		displayFolder: 9 Story text
-		lineageTag: 11b53190-5d46-4432-9e96-18e5ef9248d3
+		lineageTag: 84d8f38b-4e16-43bd-b088-41b32ff7555f
 
-	measure 'Txt Trend Obs' = "Worst year: " & [Worst Year] & ", when the highest price was " & FORMAT ( [Worst Year Ratio], "0.0" ) & "x the lowest."
+	measure 'Txt Trend Obs' = "Most volatile year: " & [Worst Year] & ", with a peak price " & FORMAT ( [Worst Year Ratio], "0.0" ) & "x the low."
 		displayFolder: 9 Story text
-		lineageTag: 284c9d22-a454-4dd6-a708-904bd9ad79ba
+		lineageTag: 4354d4ce-3f4d-42ec-bc0b-200a51d4e99b
 
 	measure 'Txt Trend Insight' =
 			VAR r = [Real Change 2022-24 vs 2015-17 %]
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ABS ( r ) < 0.1, "The real price is flat. The risk is the swings, not the level.",
-			        r > 0, [Veg Name] & " is structurally dearer, not just tracking inflation.",
-			        [Veg Name] & " is cheaper in real terms; the swings are the risk."
+			        ABS ( r ) < 0.1, "Real prices are broadly flat; the risk lies in volatility, not price levels.",
+			        r > 0, [Veg Name] & " has become structurally more expensive, beyond general inflation.",
+			        [Veg Name] & " is cheaper in real terms; volatility remains the main risk."
 			    )
 		displayFolder: 9 Story text
-		lineageTag: 9490f2b2-1fc5-4d1b-9f0b-3855d06434ab
+		lineageTag: cd903972-72e8-48d9-9ce6-6c3ef09bf952
 
 	measure 'Txt Trend Rec' =
 			IF (
 			    [Real Change 2022-24 vs 2015-17 %] > 0.1,
-			    "Move 30–40% of " & [Veg Lower] & " volume to fixed-price or FPO contracts.",
-			    "Keep spot buying for the base; contract only the peak season."
+			    "Shift 30–40% of " & [Veg Lower] & " volume to fixed-price or FPO contracts.",
+			    "Retain spot buying for base volume; contract cover for the peak season only."
 			)
 		displayFolder: 9 Story text
-		lineageTag: 857b1944-c163-4e0b-b920-2ed7e0674bdd
+		lineageTag: 5a452d0d-f63c-46e7-a381-070e0c49c04d
 
 	measure 'Txt Value Header' =
-			"Farmers selling " & [Veg Lower] & " in " & [Cheapest Month] & " get " & FORMAT ( [Cheapest Month Index], "0.00" )
-			    & " of the year's average; in " & [Costliest Month] & ", " & FORMAT ( [Costliest Month Index], "0.00" ) & "."
+			"Farmers selling " & [Veg Lower] & " in " & [Cheapest Month] & " receive " & FORMAT ( [Cheapest Month Index], "0.00" )
+			    & "x the annual average price; in " & [Costliest Month] & ", " & FORMAT ( [Costliest Month Index], "0.00" ) & "x."
 		displayFolder: 9 Story text
-		lineageTag: 9fe6635e-7b1c-4f44-9430-10ef28745898
+		lineageTag: 03ade4ac-9cfa-45b9-8528-e42fa32d84c2
 
 	measure 'Txt Value Obs' = "Highest-paying major market for " & [Veg Lower] & ": " & [Highest-Paying State] & "."
 		displayFolder: 9 Story text
-		lineageTag: fd46e23a-81f6-4210-b443-15dc4beedaac
+		lineageTag: 75d96168-8f9a-46ad-9125-96241d3b9010
 
 	measure 'Txt Value Rec' =
 			IF (
 			    SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
-			    "FPOs: store " & [Veg Lower] & " for " & [Costliest Month] & " sale. Government: release buffers at AMBER.",
-			    "FPOs: pre-sell " & [Veg Lower] & " on fixed-price contracts before " & [Costliest Month] & "."
+			    "FPOs: store " & [Veg Lower] & " for " & [Costliest Month] & " sale. Government: release buffer stock at AMBER.",
+			    "FPOs: pre-sell " & [Veg Lower] & " on fixed-price contracts ahead of " & [Costliest Month] & "."
 			)
 		displayFolder: 9 Story text
-		lineageTag: 10c21c3d-1030-4f79-b76e-df757d0ff9d7
+		lineageTag: 746912ff-3fc0-42e0-be3b-6a9658db2a71
 
 	column Measures
 		dataType: string

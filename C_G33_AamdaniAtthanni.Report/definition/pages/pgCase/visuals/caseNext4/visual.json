@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseNext4",
   "position": {
     "x": 1290,
-    "y": 690,
-    "z": 5100,
-    "height": 36,
+    "y": 671,
+    "z": 17000,
+    "height": 35,
     "width": 128,
-    "tabOrder": 5100
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "actionButton",
@@ -279,7 +279,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Next'"
+                  "Value": "'Next step'"
                 }
               }
             }

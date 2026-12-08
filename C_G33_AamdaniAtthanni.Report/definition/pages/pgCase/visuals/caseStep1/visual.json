@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseStep1",
   "position": {
     "x": 1000,
-    "y": 198,
-    "z": 5001,
-    "height": 540,
+    "y": 195,
+    "z": 9000,
+    "height": 523,
     "width": 430,
-    "tabOrder": 5001
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",
@@ -53,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "GREEN · all normal",
+                    "value": "GREEN · Normal",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -91,7 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "price vs normal; arrivals above normal",
+                    "value": "price vs norm · arrivals above norm",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prices sat below normal. Nothing to act on yet.",
+                    "value": "Prices below norm. No action required.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -139,7 +139,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PLAYBOOK",
+                    "value": "RESPONSE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
@@ -152,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Keep buying as the calendar says.",
+                    "value": "Buy to the procurement calendar.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -199,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Step 1 of 5, Early June: GREEN · all normal. −12% to −25%, price vs normal; arrivals above normal. Prices sat below normal. Nothing to act on yet. Playbook: Keep buying as the calendar says.'"
+                  "Value": "'Step 1 of 5, Early June: GREEN · Normal. −12% to −25%, price vs norm · arrivals above norm. Prices below norm. No action required. Response: Buy to the procurement calendar.'"
                 }
               }
             }

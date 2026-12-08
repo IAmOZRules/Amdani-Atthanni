@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "0188ffe59925ffee1271",
   "position": {
     "x": 160,
     "y": 0,
-    "z": 1100,
+    "z": 0,
     "height": 84,
     "width": 1280,
-    "tabOrder": 1100
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Aaj Kya Karein?",
+                    "value": "Action Plan",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
                       "color": "#FFFFFF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "    AAJ KYA KAREIN?",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9pt",
+                      "color": "#A5B4FC",
                       "fontWeight": "bold"
                     }
                   }
@@ -32,7 +41,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "This month's call for each vegetable, and the plan for the year.",
+                    "value": "Current status and procurement call for each vegetable, with the full-year calendar.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

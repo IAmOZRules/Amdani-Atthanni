@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.State Volatility (CV)",
               "nativeQueryRef": "State Volatility (CV)",
-              "displayName": "Price swing (CV)"
+              "displayName": "Volatility (CV)"
             }
           ]
         }

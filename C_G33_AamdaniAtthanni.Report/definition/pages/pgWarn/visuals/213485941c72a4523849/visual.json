@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "213485941c72a4523849",
   "position": {
     "x": 802,
     "y": 92,
-    "z": 1700,
-    "height": 98,
+    "z": 4000,
+    "height": 95,
     "width": 204,
-    "tabOrder": 1700
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Trigger Odds Multiplier",
               "nativeQueryRef": "Trigger Odds Multiplier",
-              "displayName": "AMBER raises the odds by"
+              "displayName": "Odds uplift after AMBER"
             }
           ]
         }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "99c7f17fb822daf9dc8a",
   "position": {
     "x": 170,
-    "y": 205,
-    "z": 2200,
-    "height": 533,
+    "y": 202,
+    "z": 8000,
+    "height": 516,
     "width": 1260,
-    "tabOrder": 2200
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -152,7 +152,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs normal, month by month'"
+                  "Value": "'Monthly price vs seasonal norm'"
                 }
               }
             },
@@ -197,7 +197,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Grey line = normal for that month. Hover for the alert.'"
+                  "Value": "'Norm = same month, average of the prior 3 years · hover a month for its alert level'"
                 }
               }
             },
@@ -255,7 +255,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs normal, month by month. Grey line = normal for that month. Hover for the alert.'"
+                  "Value": "'Monthly price vs seasonal norm. Norm = same month, average of the prior 3 years · hover a month for its alert level'"
                 }
               }
             }

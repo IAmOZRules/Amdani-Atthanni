@@ -98,7 +98,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Shock days in period": {
+			          "Shock days": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -139,7 +139,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Extra cost of shocks, all TOP": {
+			          "Extra cost of shocks (all TOP)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -209,16 +209,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Norm (₹/qtl)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -263,7 +253,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Best month to sell (highest prices)": {
+			          "Best month to sell": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -284,7 +274,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Typical seasonal index": {
+			          "Average seasonal index": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -335,7 +325,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Costliest ÷ cheapest": {
+			          "Peak-to-trough ratio": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -387,7 +377,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "vs home": {
+			          "vs home state": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -460,7 +450,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Avg price (₹/qtl)": {
+			          "Average price (₹/qtl)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -470,7 +460,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Avg mandi price": {
+			          "Average mandi price": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -501,7 +491,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Price swing (CV)": {
+			          "Volatility (CV)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -553,7 +543,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Cheapest landed source (≥1% of arrivals)": {
+			          "Best landed source": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -574,7 +564,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Landed cost vs buying at home": {
+			          "Saving vs home-state price": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -595,7 +585,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "AMBER raises the odds by": {
+			          "Odds uplift after AMBER": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -616,7 +606,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Arrivals vs price (same week)": {
+			          "Arrivals-price correlation": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -637,7 +627,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Normal week → shock within 8 wks": {
+			          "Shock within 8 weeks, from a normal week": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -658,7 +648,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "AMBER → shock within 8 wks": {
+			          "Shock within 8 weeks, after AMBER": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -752,7 +742,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Shock followed (1 = yes)": {
+			          "Shock within 8 weeks (1 = yes)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -815,7 +805,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "AMBER +20%": {
+			          "AMBER (+20%)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -836,7 +826,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "RED +50%": {
+			          "RED (+50%)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -857,17 +847,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Median warning before shock": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Warning time": {
+			          "Median lead time": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -909,7 +889,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Average gain": {
+			          "Average storage gain": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -951,7 +931,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Verdict": {
+			          "Storage verdict": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -972,7 +952,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Buffer per kitchen per day": {
+			          "Risk buffer per kitchen-day": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -993,7 +973,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Gain from storing vs buying at spot": {
+			          "Gain vs spot buying": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1014,7 +994,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Nominal price, 2022-24 vs 2015-17": {
+			          "Nominal change, 2022–24 vs 2015–17": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1056,7 +1036,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "After inflation (CPI)": {
+			          "Real change (CPI-adjusted)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1087,7 +1067,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Weeks in shock (selected veg)": {
+			          "Shock weeks (selected vegetable)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1129,7 +1109,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Price swing (CV)": {
+			          "Volatility (CV)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1139,7 +1119,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Price swing, selected years": {
+			          "Volatility (CV), selected years": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1160,7 +1140,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Its max ÷ min price": {
+			          "Peak ÷ low price, worst year": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1286,7 +1266,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Call": {
+			          "Action": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1553,7 +1533,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Cheap season, and how often it held": {
+			          "Cheap season and hit rate": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

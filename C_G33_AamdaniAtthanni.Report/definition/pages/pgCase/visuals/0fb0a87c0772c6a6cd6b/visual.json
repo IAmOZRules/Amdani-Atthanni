@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "0fb0a87c0772c6a6cd6b",
   "position": {
     "x": 160,
     "y": 0,
-    "z": 1100,
+    "z": 0,
     "height": 84,
     "width": 1280,
-    "tabOrder": 1100
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "July 2023 ki Kahaani",
+                    "value": "July 2023 Case",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
                       "color": "#FFFFFF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "    JULY 2023 KI KAHAANI",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9pt",
+                      "color": "#A5B4FC",
                       "fontWeight": "bold"
                     }
                   }
@@ -32,7 +41,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tomato hit ₹108/kg wholesale. The alarm went off one week before.",
+                    "value": "Tomato reached ₹108/kg wholesale. The early-warning signal gave one week's notice.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

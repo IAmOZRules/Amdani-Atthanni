@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaInsightWhere",
   "position": {
     "x": 592,
-    "y": 746,
-    "z": 15001,
-    "height": 56,
+    "y": 726,
+    "z": 12000,
+    "height": 76,
     "width": 414,
-    "tabOrder": 15001
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,19 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "INSIGHT   ",
+                    "value": "INSIGHT",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
                       "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "The producing belt can beat local wholesale even after freight. Landed cost is the test.",
+                    "value": "Producing-state mandis can undercut local wholesale even after freight. Compare on landed cost.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#1F2937"
                     }
                   }
@@ -88,7 +92,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Insight: The producing belt can beat local wholesale even after freight. Landed cost is the test.'"
+                  "Value": "'Insight: Producing-state mandis can undercut local wholesale even after freight. Compare on landed cost.'"
                 }
               }
             }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "be852f306e6403bc2cc9",
   "position": {
     "x": 1014,
     "y": 92,
-    "z": 1800,
-    "height": 98,
+    "z": 5000,
+    "height": 95,
     "width": 204,
-    "tabOrder": 1800
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Worst Year Ratio",
               "nativeQueryRef": "Worst Year Ratio",
-              "displayName": "Its max ÷ min price"
+              "displayName": "Peak ÷ low price, worst year"
             }
           ]
         }

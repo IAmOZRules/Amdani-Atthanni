@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "sbMenuDesk",
   "position": {
     "x": 4,
     "y": 12,
-    "z": 20050,
+    "z": 11000,
     "height": 36,
     "width": 36,
-    "tabOrder": 20050
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "actionButton",

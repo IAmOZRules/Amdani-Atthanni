@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseRestart5",
   "position": {
     "x": 1290,
-    "y": 690,
-    "z": 5100,
-    "height": 36,
+    "y": 671,
+    "z": 22000,
+    "height": 35,
     "width": 128,
-    "tabOrder": 5100
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "actionButton",
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'↺  Start over'"
+                  "Value": "'↺  Restart'"
                 }
               }
             },
@@ -279,7 +279,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Start over'"
+                  "Value": "'Back to step 1'"
                 }
               }
             }

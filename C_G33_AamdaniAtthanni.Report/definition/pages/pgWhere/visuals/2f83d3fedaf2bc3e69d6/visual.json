@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "2f83d3fedaf2bc3e69d6",
   "position": {
     "x": 920,
-    "y": 362,
-    "z": 2200,
-    "height": 376,
+    "y": 354,
+    "z": 9000,
+    "height": 364,
     "width": 510,
-    "tabOrder": 2200
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "tableEx",
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Landed vs Home %",
               "nativeQueryRef": "Landed vs Home %",
-              "displayName": "vs home"
+              "displayName": "vs home state"
             },
             {
               "field": {
@@ -152,7 +152,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Landed cost (price + freight)'"
+                  "Value": "'Landed cost ranking (mandi price + freight)'"
                 }
               }
             },
@@ -197,7 +197,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Green = cheaper than buying at home'"
+                  "Value": "'Green = cheaper than sourcing in the home state'"
                 }
               }
             },
@@ -228,7 +228,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Landed cost (price + freight). Green = cheaper than buying at home'"
+                  "Value": "'Landed cost ranking (mandi price + freight). Green = cheaper than sourcing in the home state'"
                 }
               }
             }

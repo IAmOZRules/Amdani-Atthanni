@@ -4,10 +4,10 @@
   "position": {
     "x": 172,
     "y": 50,
-    "z": 20100,
+    "z": 22000,
     "height": 28,
     "width": 948,
-    "tabOrder": 20100
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -73,13 +73,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
-                }
-              }
-            },
-            "textWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -152,22 +145,6 @@
         }
       ],
       "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "divider": [
         {
           "properties": {
             "show": {

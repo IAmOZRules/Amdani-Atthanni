@@ -3,11 +3,11 @@
   "name": "904a9e88def1f5099b8c",
   "position": {
     "x": 805,
-    "y": 247,
-    "z": 2300,
-    "height": 491,
+    "y": 242,
+    "z": 10000,
+    "height": 476,
     "width": 625,
-    "tabOrder": 2300
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -183,7 +183,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'50%+ above normal · drill down for months'"
+                  "Value": "'Weeks 50%+ above norm · drill down to months'"
                 }
               }
             },
@@ -214,7 +214,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shock weeks per year. 50%+ above normal · drill down for months'"
+                  "Value": "'Shock weeks per year. Weeks 50%+ above norm · drill down to months'"
                 }
               }
             }

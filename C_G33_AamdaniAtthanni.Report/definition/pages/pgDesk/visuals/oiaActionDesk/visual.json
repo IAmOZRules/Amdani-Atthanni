@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaActionDesk",
   "position": {
     "x": 1014,
-    "y": 746,
-    "z": 15002,
-    "height": 56,
+    "y": 726,
+    "z": 6000,
+    "height": 76,
     "width": 416,
-    "tabOrder": 15002
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,19 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "RECOMMENDATION   ",
+                    "value": "RECOMMENDATION",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
                       "color": "#047857",
                       "fontWeight": "bold"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "Monday: check status. Orders: follow the calendar. Quarterly: review buffer.",
+                    "value": "Weekly: check status. Each order: follow the calendar. Quarterly: review the risk buffer.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#1F2937"
                     }
                   }
@@ -88,7 +92,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recommendation: Monday: check status. Orders: follow the calendar. Quarterly: review buffer.'"
+                  "Value": "'Recommendation: Weekly: check status. Each order: follow the calendar. Quarterly: review the risk buffer.'"
                 }
               }
             }

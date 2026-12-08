@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "23f15bdfb37c9c7833db",
   "position": {
     "x": 590,
     "y": 92,
-    "z": 1600,
-    "height": 98,
+    "z": 3000,
+    "height": 95,
     "width": 204,
-    "tabOrder": 1600
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Real Change 2022-24 vs 2015-17 %",
               "nativeQueryRef": "Real Change 2022-24 vs 2015-17 %",
-              "displayName": "After inflation (CPI)"
+              "displayName": "Real change (CPI-adjusted)"
             }
           ]
         }

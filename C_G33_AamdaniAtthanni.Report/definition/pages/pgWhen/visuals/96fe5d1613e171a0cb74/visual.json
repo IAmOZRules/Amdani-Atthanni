@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "96fe5d1613e171a0cb74",
   "position": {
-    "x": 749.56608138990225,
-    "y": 200,
-    "z": 2000,
-    "height": 538,
-    "width": 680.23448921945749,
-    "tabOrder": 2000
+    "x": 749.5660813899023,
+    "y": 197,
+    "z": 7000,
+    "height": 521,
+    "width": 680.2344892194575,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -47,7 +47,7 @@
               },
               "queryRef": "_Measures.Avg Seasonal Index",
               "nativeQueryRef": "Avg Seasonal Index",
-              "displayName": "Typical seasonal index"
+              "displayName": "Average seasonal index"
             }
           ]
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Typical month'"
+                  "Value": "'Average seasonal index by month'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.00 = year''s average'"
+                  "Value": "'1.00 = the year''s average price'"
                 }
               }
             },
@@ -213,7 +213,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Typical month. 1.00 = year''s average'"
+                  "Value": "'Average seasonal index by month. 1.00 = the year''s average price'"
                 }
               }
             }

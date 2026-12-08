@@ -4,10 +4,10 @@
   "position": {
     "x": 598,
     "y": 92,
-    "z": 1300,
-    "height": 330,
+    "z": 1000,
+    "height": 320,
     "width": 832,
-    "tabOrder": 1300
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "tableEx",
@@ -213,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'This month''s plan'"
+                  "Value": "'This month''s procurement call'"
                 }
               }
             },
@@ -258,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'From the latest month in the data · Buy from = cheapest after freight, last 3 years'"
+                  "Value": "'Based on the latest month in the data · Buy from = lowest landed cost, last 3 years'"
                 }
               }
             },
@@ -289,7 +289,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where each vegetable stands. Latest month vs normal'"
+                  "Value": "'This month''s procurement call. Based on the latest month in the data · Buy from = lowest landed cost, last 3 years'"
                 }
               }
             }

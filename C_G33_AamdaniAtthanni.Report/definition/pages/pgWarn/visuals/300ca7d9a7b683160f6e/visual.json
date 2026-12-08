@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "300ca7d9a7b683160f6e",
   "position": {
     "x": 1226,
     "y": 92,
-    "z": 1900,
-    "height": 98,
+    "z": 6000,
+    "height": 95,
     "width": 204,
-    "tabOrder": 1900
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Arrival-Price Correlation",
               "nativeQueryRef": "Arrival-Price Correlation",
-              "displayName": "Arrivals vs price (same week)"
+              "displayName": "Arrivals-price correlation"
             }
           ]
         }

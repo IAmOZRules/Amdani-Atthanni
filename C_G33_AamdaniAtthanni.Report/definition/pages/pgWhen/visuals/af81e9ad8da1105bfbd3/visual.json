@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "af81e9ad8da1105bfbd3",
   "position": {
     "x": 1184,
     "y": 92,
-    "z": 1800,
-    "height": 100,
+    "z": 5000,
+    "height": 97,
     "width": 246,
-    "tabOrder": 1800
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Cheap Season Reliability",
               "nativeQueryRef": "Cheap Season Reliability",
-              "displayName": "Cheap season, and how often it held"
+              "displayName": "Cheap season and hit rate"
             }
           ]
         }

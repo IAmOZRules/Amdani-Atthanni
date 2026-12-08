@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "6949f8bddd0f41b8b720",
   "position": {
     "x": 948,
-    "y": 190,
-    "z": 2700,
-    "height": 77,
+    "y": 187,
+    "z": 14000,
+    "height": 75,
     "width": 150,
-    "tabOrder": 2700
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Avg Storage Gain %",
               "nativeQueryRef": "Avg Storage Gain %",
-              "displayName": "Average gain"
+              "displayName": "Average storage gain"
             }
           ]
         }

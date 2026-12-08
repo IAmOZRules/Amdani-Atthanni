@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "713623b303cd63dda700",
   "position": {
     "x": 430,
     "y": 92,
-    "z": 2000,
-    "height": 594,
+    "z": 7000,
+    "height": 576,
     "width": 480,
-    "tabOrder": 2000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Major states only · pick one, then State details'"
+                  "Value": "'States with ≥1% of national arrivals · select a state for details'"
                 }
               }
             },
@@ -199,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'State price vs national average. Major states only · pick one, then State details'"
+                  "Value": "'State price vs national average. States with ≥1% of national arrivals · select a state for details'"
                 }
               }
             }

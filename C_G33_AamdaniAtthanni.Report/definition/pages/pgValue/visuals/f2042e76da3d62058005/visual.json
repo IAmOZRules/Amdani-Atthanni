@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "f2042e76da3d62058005",
   "position": {
     "x": 1013,
-    "y": 146,
-    "z": 2100,
-    "height": 92,
+    "y": 144,
+    "z": 8000,
+    "height": 89,
     "width": 200,
-    "tabOrder": 2100
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Median Warning Weeks",
               "nativeQueryRef": "Median Warning Weeks",
-              "displayName": "Warning time"
+              "displayName": "Median lead time"
             }
           ]
         }

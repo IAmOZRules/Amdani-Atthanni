@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "btnStateDetailWhere",
   "position": {
     "x": 430,
-    "y": 694,
-    "z": 9000,
-    "height": 44,
+    "y": 675,
+    "z": 10000,
+    "height": 43,
     "width": 480,
-    "tabOrder": 9000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "actionButton",
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pick a state to see details'"
+                  "Value": "'Select a state to view details'"
                 }
               }
             },
@@ -276,14 +276,14 @@
             "disabledTooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Click a state in the chart first'"
+                  "Value": "'Select a state in the chart first'"
                 }
               }
             },
             "enabledTooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open this state'"
+                  "Value": "'Open state detail'"
                 }
               }
             }

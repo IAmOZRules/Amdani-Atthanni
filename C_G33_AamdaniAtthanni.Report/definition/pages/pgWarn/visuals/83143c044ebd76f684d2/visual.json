@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "83143c044ebd76f684d2",
   "position": {
     "x": 940,
-    "y": 198,
-    "z": 2100,
-    "height": 540,
+    "y": 195,
+    "z": 8000,
+    "height": 523,
     "width": 490,
-    "tabOrder": 2100
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",
@@ -88,7 +88,7 @@
               },
               "queryRef": "_Measures.Trigger Hits",
               "nativeQueryRef": "Trigger Hits",
-              "displayName": "Shock followed (1 = yes)"
+              "displayName": "Shock within 8 weeks (1 = yes)"
             }
           ]
         }
@@ -136,6 +136,19 @@
             "metadata": "_Measures.Wk Price vs Norm %"
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -152,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Every AMBER week'"
+                  "Value": "'AMBER trigger log'"
                 }
               }
             },
@@ -197,7 +210,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price first crossed +20% over normal'"
+                  "Value": "'Weeks when price first crossed +20% above norm'"
                 }
               }
             },
@@ -228,7 +241,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Every AMBER week. Price first crossed +20% over normal'"
+                  "Value": "'AMBER trigger log. Weeks when price first crossed +20% above norm'"
                 }
               }
             }

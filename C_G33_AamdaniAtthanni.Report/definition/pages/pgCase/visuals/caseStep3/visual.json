@@ -1,15 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseStep3",
   "position": {
     "x": 1000,
-    "y": 198,
-    "z": 5003,
-    "height": 540,
+    "y": 195,
+    "z": 11000,
+    "height": 523,
     "width": 430,
-    "tabOrder": 5003
+    "tabOrder": 11000
   },
-  "isHidden": true,
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -54,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "RED · shock",
+                    "value": "RED · Shock",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -92,7 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "one week after AMBER; arrivals −33%",
+                    "value": "one week after AMBER · arrivals −33%",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -116,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "One week of warning. Too late to negotiate anything new.",
+                    "value": "One week of notice: too late to negotiate new terms.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -140,7 +139,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PLAYBOOK",
+                    "value": "RESPONSE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
@@ -153,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Run what was agreed before the season: contract cover, recipe swaps, stock.",
+                    "value": "Execute pre-agreed measures: contract cover, recipe substitutions, stock release.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -200,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Step 3 of 5, Week of 3 Jul: RED · shock. +130%, one week after AMBER; arrivals −33%. One week of warning. Too late to negotiate anything new. Playbook: Run what was agreed before the season: contract cover, recipe swaps, stock.'"
+                  "Value": "'Step 3 of 5, Week of 3 Jul: RED · Shock. +130%, one week after AMBER · arrivals −33%. One week of notice: too late to negotiate new terms. Response: Execute pre-agreed measures: contract cover, recipe substitutions, stock release.'"
                 }
               }
             }
@@ -208,5 +207,6 @@
         }
       ]
     }
-  }
+  },
+  "isHidden": true
 }

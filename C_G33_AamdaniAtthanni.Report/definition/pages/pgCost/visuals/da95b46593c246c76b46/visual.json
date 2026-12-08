@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "da95b46593c246c76b46",
   "position": {
     "x": 792,
     "y": 92,
-    "z": 2100,
-    "height": 28,
+    "z": 8000,
+    "height": 27,
     "width": 638,
-    "tabOrder": 2100
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Storage simulator  ·  onion & potato",
+                    "value": "Storage simulator (onion and potato)",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "96f2af46979f19f6f57c",
   "position": {
     "x": 170,
-    "y": 198,
-    "z": 2000,
-    "height": 540,
+    "y": 195,
+    "z": 7000,
+    "height": 523,
     "width": 760,
-    "tabOrder": 2000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -81,7 +81,7 @@
               },
               "queryRef": "_Measures.Amber Line",
               "nativeQueryRef": "Amber Line",
-              "displayName": "AMBER +20%"
+              "displayName": "AMBER (+20%)"
             },
             {
               "field": {
@@ -96,7 +96,7 @@
               },
               "queryRef": "_Measures.Red Line",
               "nativeQueryRef": "Red Line",
-              "displayName": "RED +50%"
+              "displayName": "RED (+50%)"
             }
           ]
         }
@@ -222,7 +222,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Supply and price vs normal'"
+                  "Value": "'Arrivals and price vs seasonal norm'"
                 }
               }
             },
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bars = arrivals · lines = price, with +20% and +50% marks'"
+                  "Value": "'Bars = arrivals · lines = price, with AMBER (+20%) and RED (+50%) thresholds'"
                 }
               }
             },
@@ -325,7 +325,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Supply and price vs normal. Bars = arrivals · lines = price, with +20% and +50% marks'"
+                  "Value": "'Arrivals and price vs seasonal norm. Bars = arrivals · lines = price, with AMBER (+20%) and RED (+50%) thresholds'"
                 }
               }
             }

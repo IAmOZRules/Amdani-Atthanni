@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'State vs national price'"
+                  "Value": "'State vs national price, monthly'"
                 }
               }
             },
@@ -137,7 +137,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'State vs national price'"
+                  "Value": "'State vs national price, monthly'"
                 }
               }
             }

@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.State Avg Price (₹/qtl)",
               "nativeQueryRef": "State Avg Price (₹/qtl)",
-              "displayName": "Avg mandi price"
+              "displayName": "Average mandi price"
             }
           ]
         }

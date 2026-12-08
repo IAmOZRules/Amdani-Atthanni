@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaInsightWarn",
   "position": {
     "x": 592,
-    "y": 746,
-    "z": 15001,
-    "height": 56,
+    "y": 726,
+    "z": 10000,
+    "height": 76,
     "width": 414,
-    "tabOrder": 15001
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "INSIGHT   ",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",

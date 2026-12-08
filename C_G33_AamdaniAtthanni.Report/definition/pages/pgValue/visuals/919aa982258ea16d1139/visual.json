@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "919aa982258ea16d1139",
   "position": {
     "x": 805,
-    "y": 146,
-    "z": 2000,
-    "height": 92,
+    "y": 144,
+    "z": 7000,
+    "height": 89,
     "width": 200,
-    "tabOrder": 2000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Trigger Hit Rate %",
               "nativeQueryRef": "Trigger Hit Rate %",
-              "displayName": "AMBER → shock within 8 wks"
+              "displayName": "Shock odds after AMBER"
             }
           ]
         }

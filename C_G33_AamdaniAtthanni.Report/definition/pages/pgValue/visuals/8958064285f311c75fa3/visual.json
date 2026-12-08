@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "8958064285f311c75fa3",
   "position": {
     "x": 805,
     "y": 92,
-    "z": 1900,
-    "height": 48,
+    "z": 6000,
+    "height": 47,
     "width": 625,
-    "tabOrder": 1900
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "   when to step in",
+                    "value": "   when to intervene",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

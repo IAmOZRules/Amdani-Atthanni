@@ -4,10 +4,10 @@
   "position": {
     "x": 920,
     "y": 92,
-    "z": 2100,
-    "height": 261,
+    "z": 8000,
+    "height": 253,
     "width": 510,
-    "tabOrder": 2100
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -67,7 +67,7 @@
               "queryRef": "_Measures.State Avg Price (₹/qtl)",
               "nativeQueryRef": "State Avg Price (₹/qtl)",
               "active": true,
-              "displayName": "Avg price (₹/qtl)"
+              "displayName": "Average price (₹/qtl)"
             }
           ]
         },
@@ -86,7 +86,7 @@
               },
               "queryRef": "_Measures.State Volatility (CV)",
               "nativeQueryRef": "State Volatility (CV)",
-              "displayName": "Price swing (CV)"
+              "displayName": "Volatility (CV)"
             }
           ]
         }
@@ -128,7 +128,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cheap and stable = bottom-left'"
+                  "Value": "'Price vs volatility by state'"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bubble size = share of arrivals'"
+                  "Value": "'Bottom-left = low price and stable · bubble size = share of arrivals'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cheap and stable = bottom-left. Bubble size = share of arrivals'"
+                  "Value": "'Price vs volatility by state. Bottom-left = low price and stable · bubble size = share of arrivals'"
                 }
               }
             }

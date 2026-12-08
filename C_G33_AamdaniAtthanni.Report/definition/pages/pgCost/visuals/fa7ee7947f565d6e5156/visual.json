@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "fa7ee7947f565d6e5156",
   "position": {
     "x": 792,
-    "y": 272,
-    "z": 2900,
-    "height": 466,
+    "y": 266,
+    "z": 16000,
+    "height": 452,
     "width": 638,
-    "tabOrder": 2900
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -47,7 +47,7 @@
               },
               "queryRef": "_Measures.Storage Gain %",
               "nativeQueryRef": "Storage Gain %",
-              "displayName": "Gain from storing vs buying at spot"
+              "displayName": "Gain vs spot buying"
             }
           ]
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Would storing have paid off?'"
+                  "Value": "'Storage back-test by year'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gain after storage loss and cost'"
+                  "Value": "'Gain vs spot buying, net of storage loss and cost'"
                 }
               }
             },
@@ -213,7 +213,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Would storing have paid off?. Gain after storage loss and cost'"
+                  "Value": "'Storage back-test by year. Gain vs spot buying, net of storage loss and cost'"
                 }
               }
             }

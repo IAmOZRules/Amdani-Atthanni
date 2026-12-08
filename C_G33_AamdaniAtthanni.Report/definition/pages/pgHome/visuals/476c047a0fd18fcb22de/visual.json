@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "476c047a0fd18fcb22de",
   "position": {
     "x": 1102,
     "y": 92,
-    "z": 2000,
-    "height": 105,
+    "z": 6000,
+    "height": 102,
     "width": 160,
-    "tabOrder": 2000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Shock Days",
               "nativeQueryRef": "Shock Days",
-              "displayName": "Shock days in period"
+              "displayName": "Shock days"
             }
           ]
         }

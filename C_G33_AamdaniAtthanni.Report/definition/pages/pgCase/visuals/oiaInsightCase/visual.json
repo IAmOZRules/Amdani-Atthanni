@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaInsightCase",
   "position": {
     "x": 592,
-    "y": 746,
-    "z": 15001,
-    "height": 56,
+    "y": 726,
+    "z": 24000,
+    "height": 76,
     "width": 414,
-    "tabOrder": 15001
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,19 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "INSIGHT   ",
+                    "value": "INSIGHT",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
                       "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "The alarm was real but gave one week. Only plans agreed before the season could use it.",
+                    "value": "The signal was valid but gave one week's notice; only pre-agreed plans could use it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#1F2937"
                     }
                   }
@@ -88,7 +92,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Insight: The alarm was real but gave one week. Only plans agreed before the season could use it.'"
+                  "Value": "'Insight: The signal was valid but gave one week''s notice; only pre-agreed plans could use it.'"
                 }
               }
             }

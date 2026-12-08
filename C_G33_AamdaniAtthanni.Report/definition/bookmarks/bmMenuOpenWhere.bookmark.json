@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
-  "displayName": "Menu open · Kahan Se?",
+  "displayName": "Menu open · Where to Buy",
   "name": "bmMenuOpenWhere",
   "options": {
     "applyOnlyToTargetVisuals": true,

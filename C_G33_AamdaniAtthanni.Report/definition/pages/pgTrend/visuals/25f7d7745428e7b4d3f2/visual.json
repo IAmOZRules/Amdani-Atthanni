@@ -3,11 +3,11 @@
   "name": "25f7d7745428e7b4d3f2",
   "position": {
     "x": 170,
-    "y": 198,
-    "z": 2000,
-    "height": 540,
+    "y": 195,
+    "z": 7000,
+    "height": 523,
     "width": 620,
-    "tabOrder": 2000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -174,7 +174,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price per year: actual vs after inflation'"
+                  "Value": "'Average annual price: nominal vs real'"
                 }
               }
             },
@@ -219,7 +219,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'In 2015 rupees · drill down for months'"
+                  "Value": "'Real = 2015 rupees, deflated by CPI · drill down to months'"
                 }
               }
             },
@@ -250,7 +250,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price per year: actual vs after inflation. In 2015 rupees · drill down for months'"
+                  "Value": "'Average annual price: nominal vs real. Real = 2015 rupees, deflated by CPI · drill down to months'"
                 }
               }
             }

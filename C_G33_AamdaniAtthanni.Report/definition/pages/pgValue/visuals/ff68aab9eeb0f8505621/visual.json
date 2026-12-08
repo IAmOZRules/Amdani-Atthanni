@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "ff68aab9eeb0f8505621",
   "position": {
     "x": 160,
     "y": 0,
-    "z": 1100,
+    "z": 0,
     "height": 84,
     "width": 1280,
-    "tabOrder": 1100
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sabka Faayda",
+                    "value": "Wider Impact",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
                       "color": "#FFFFFF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "    SABKA FAAYDA",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9pt",
+                      "color": "#A5B4FC",
                       "fontWeight": "bold"
                     }
                   }

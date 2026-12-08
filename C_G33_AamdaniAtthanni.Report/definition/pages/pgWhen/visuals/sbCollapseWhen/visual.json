@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "sbCollapseWhen",
   "position": {
     "x": 104,
     "y": 758,
-    "z": 20030,
+    "z": 17000,
     "height": 40,
     "width": 40,
-    "tabOrder": 20030
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "actionButton",

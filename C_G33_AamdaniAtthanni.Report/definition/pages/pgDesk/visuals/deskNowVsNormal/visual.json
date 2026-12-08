@@ -5,7 +5,7 @@
     "x": 170,
     "y": 92,
     "z": 3000,
-    "height": 330,
+    "height": 320,
     "width": 420,
     "tabOrder": 3000
   },
@@ -197,7 +197,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How each vegetable stands right now'"
+                  "Value": "'Current price vs seasonal norm'"
                 }
               }
             },
@@ -242,7 +242,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs normal for the month · AMBER from +20%, RED from +50%'"
+                  "Value": "'AMBER from +20%, RED from +50%'"
                 }
               }
             },
@@ -273,7 +273,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Each vegetable''s latest price versus its normal for the month, coloured by alert level'"
+                  "Value": "'Current price vs seasonal norm. AMBER from +20%, RED from +50%'"
                 }
               }
             }

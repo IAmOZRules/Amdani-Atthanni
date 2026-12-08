@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "5825fcb509d0aa5ec2a5",
   "position": {
     "x": 1221,
-    "y": 146,
-    "z": 2200,
-    "height": 92,
+    "y": 144,
+    "z": 9000,
+    "height": 89,
     "width": 209,
-    "tabOrder": 2200
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Shock Weeks",
               "nativeQueryRef": "Shock Weeks",
-              "displayName": "Weeks in shock (selected veg)"
+              "displayName": "Shock weeks (selected vegetable)"
             }
           ]
         }

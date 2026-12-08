@@ -3,11 +3,11 @@
   "name": "0c5f8eda7ff991605d12",
   "position": {
     "x": 170,
-    "y": 430,
-    "z": 1400,
-    "height": 308,
+    "y": 420,
+    "z": 2000,
+    "height": 298,
     "width": 1260,
-    "tabOrder": 1400
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -66,7 +66,7 @@
               },
               "queryRef": "_Measures.Action Call",
               "nativeQueryRef": "Action Call",
-              "displayName": "Call"
+              "displayName": "Action"
             }
           ]
         }
@@ -227,7 +227,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The plan for the year'"
+                  "Value": "'Full-year procurement calendar'"
                 }
               }
             },
@@ -272,7 +272,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'BUY + STORE: cheap, storable  ·  LOCK CONTRACT: cheap, perishable  ·  BUY SPOT: normal month  ·  USE STOCK: dear, draw down stock  ·  SUBSTITUTE: dear, perishable'"
+                  "Value": "'BUY + STORE: low price, storable  ·  LOCK CONTRACT: low price, perishable  ·  BUY SPOT: normal month  ·  USE STOCK: high price, draw down stock  ·  SUBSTITUTE: high price, perishable'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'What to do each month. Onion and potato can be stored, tomato can''t'"
+                  "Value": "'Full-year procurement calendar. BUY + STORE: low price, storable  ·  LOCK CONTRACT: low price, perishable  ·  BUY SPOT: normal month  ·  USE STOCK: high price, draw down stock  ·  SUBSTITUTE: high price, perishable'"
                 }
               }
             }

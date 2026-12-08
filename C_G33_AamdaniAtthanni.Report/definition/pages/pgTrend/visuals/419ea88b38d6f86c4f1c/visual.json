@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "419ea88b38d6f86c4f1c",
   "position": {
     "x": 160,
     "y": 0,
-    "z": 1100,
+    "z": 0,
     "height": 84,
     "width": 1280,
-    "tabOrder": 1100
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Badhta Khatra?",
+                    "value": "Risk Trend",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
                       "color": "#FFFFFF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "    BADHTA KHATRA?",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9pt",
+                      "color": "#A5B4FC",
                       "fontWeight": "bold"
                     }
                   }

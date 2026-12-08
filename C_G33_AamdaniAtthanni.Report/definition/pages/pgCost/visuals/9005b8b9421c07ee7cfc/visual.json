@@ -3,11 +3,11 @@
   "name": "9005b8b9421c07ee7cfc",
   "position": {
     "x": 170,
-    "y": 262,
-    "z": 2000,
-    "height": 476,
+    "y": 257,
+    "z": 7000,
+    "height": 461,
     "width": 612,
-    "tabOrder": 2000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "columnChart",
@@ -185,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All three vegetables · drill down for months'"
+                  "Value": "'All three vegetables · drill down to months'"
                 }
               }
             },
@@ -216,7 +216,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Extra spend on shock days. All three vegetables · drill down for months'"
+                  "Value": "'Extra spend on shock days. All three vegetables · drill down to months'"
                 }
               }
             }

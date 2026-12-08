@@ -3,11 +3,11 @@
   "name": "c021f11dfb0307092212",
   "position": {
     "x": 170.05862230486437,
-    "y": 200,
-    "z": 1900,
-    "height": 538,
-    "width": 570.35045634554513,
-    "tabOrder": 1900
+    "y": 197,
+    "z": 6000,
+    "height": 521,
+    "width": 570.3504563455451,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -229,7 +229,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price by month, every year'"
+                  "Value": "'Seasonal index by year and month'"
                 }
               }
             },
@@ -274,7 +274,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.00 = that year''s average · green = cheap, red = dear'"
+                  "Value": "'1.00 = the year''s average price · green = below average, red = above'"
                 }
               }
             },
@@ -305,7 +305,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price by month, every year. 1.00 = that year''s average · green = cheap, red = dear'"
+                  "Value": "'Seasonal index by year and month. 1.00 = the year''s average price · green = below average, red = above'"
                 }
               }
             }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "850a73ee3ef873bee83b",
   "position": {
     "x": 170,
-    "y": 247,
-    "z": 1800,
-    "height": 439,
+    "y": 242,
+    "z": 5000,
+    "height": 426,
     "width": 625,
-    "tabOrder": 1800
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where mandis pay the most'"
+                  "Value": "'Highest-paying markets'"
                 }
               }
             },
@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Major markets only · pick one, then State details'"
+                  "Value": "'States with ≥1% of national arrivals · select a state for details'"
                 }
               }
             },
@@ -199,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where mandis pay the most. Major markets only · pick one, then State details'"
+                  "Value": "'Highest-paying markets. States with ≥1% of national arrivals · select a state for details'"
                 }
               }
             }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaObservationDesk",
   "position": {
     "x": 170,
-    "y": 746,
-    "z": 15000,
-    "height": 56,
+    "y": 726,
+    "z": 4000,
+    "height": 76,
     "width": 414,
-    "tabOrder": 15000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,19 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "OBSERVATION   ",
+                    "value": "OBSERVATION",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
                       "color": "#64748B",
                       "fontWeight": "bold"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "Each vegetable has a cheap and a dear season that repeats most years.",
+                    "value": "Each vegetable has a low-price and a high-price season that recurs in most years.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#1F2937"
                     }
                   }
@@ -88,7 +92,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Each vegetable has a cheap and a dear season that repeats most years.'"
+                  "Value": "'Observation: Each vegetable has a low-price and a high-price season that recurs in most years.'"
                 }
               }
             }

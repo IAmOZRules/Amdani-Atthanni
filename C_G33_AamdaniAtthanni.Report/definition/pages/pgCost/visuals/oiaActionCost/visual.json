@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "oiaActionCost",
   "position": {
     "x": 1014,
-    "y": 746,
-    "z": 15002,
-    "height": 56,
+    "y": 726,
+    "z": 19000,
+    "height": 76,
     "width": 416,
-    "tabOrder": 15002
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "RECOMMENDATION   ",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",

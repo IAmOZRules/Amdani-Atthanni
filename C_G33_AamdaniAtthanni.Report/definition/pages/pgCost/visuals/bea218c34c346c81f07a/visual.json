@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "bea218c34c346c81f07a",
   "position": {
     "x": 1104,
-    "y": 190,
-    "z": 2800,
-    "height": 77,
+    "y": 187,
+    "z": 15000,
+    "height": 75,
     "width": 326,
-    "tabOrder": 2800
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Storage Verdict",
               "nativeQueryRef": "Storage Verdict",
-              "displayName": "Verdict"
+              "displayName": "Storage verdict"
             }
           ]
         }
