@@ -3,9 +3,9 @@
   "name": "dab9e0f9f19b8c93dba3",
   "position": {
     "x": 10,
-    "y": 512,
+    "y": 664,
     "z": 1500,
-    "height": 88,
+    "height": 48,
     "width": 1260,
     "tabOrder": 1500
   },
@@ -19,104 +19,88 @@
               {
                 "textRuns": [
                   {
-                    "value": "BUY + STORE  ",
+                    "value": "BUY + STORE",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9.5pt",
-                      "color": "#1E7B4A",
+                      "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "cheap month, storable: buy the stock for the peak",
+                    "value": "  cheap, storable        ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "color": "#6B7280"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "LOCK CONTRACT  ",
+                    "value": "LOCK CONTRACT",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9.5pt",
-                      "color": "#2E8B57",
+                      "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "cheap month, perishable: sign fixed-price cover for the peak",
+                    "value": "  cheap, perishable        ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "color": "#6B7280"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "BUY SPOT  ",
+                    "value": "BUY SPOT",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9.5pt",
-                      "color": "#C9B79C",
+                      "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "normal month: buy weekly at market",
+                    "value": "  normal month        ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "color": "#6B7280"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "USE STOCK  ",
+                    "value": "USE STOCK",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9.5pt",
-                      "color": "#E67E22",
+                      "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "dear month: draw down stored onion/potato",
+                    "value": "  dear, in stock        ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "color": "#6B7280"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "SUBSTITUTE  ",
+                    "value": "SUBSTITUTE",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9.5pt",
-                      "color": "#C0392B",
+                      "color": "#4F46E5",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "dear month, perishable: purée, recipe swaps, call-offs",
+                    "value": "  dear, perishable",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "color": "#6B7280"
                     }
                   }
                 ]

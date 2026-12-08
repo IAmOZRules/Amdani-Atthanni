@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Price Volatility (CV)",
               "nativeQueryRef": "Price Volatility (CV)",
-              "displayName": "Volatility, selected years"
+              "displayName": "Price swing, selected years"
             }
           ]
         }
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -81,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

@@ -1,44 +1,44 @@
 {
   "name": "Aamdani Atthanni",
   "dataColors": [
-    "#257de0",
-    "#f47230",
-    "#00b894",
-    "#f2a600",
-    "#ee7fac",
-    "#008a17",
-    "#6a4ce2",
-    "#ec4647"
+    "#4F46E5",
+    "#06B6D4",
+    "#F43F5E",
+    "#F59E0B",
+    "#10B981",
+    "#8B5CF6",
+    "#64748B",
+    "#EC4899"
   ],
-  "good": "#0aac23",
-  "neutral": "#fbb315",
-  "bad": "#dc3c3d",
-  "maximum": "#dc3c3d",
-  "center": "#efefef",
-  "minimum": "#257de0",
-  "background": "#ffffff",
-  "foreground": "#191919",
-  "tableAccent": "#4a2c17",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#EF4444",
+  "maximum": "#EF4444",
+  "center": "#F8FAFC",
+  "minimum": "#10B981",
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#4F46E5",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 13,
-      "color": "#191919"
+      "fontSize": 12,
+      "color": "#1F2937"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
-      "color": "#191919"
+      "fontSize": 11,
+      "color": "#1F2937"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#666666"
+      "fontSize": 9,
+      "color": "#6B7280"
     },
     "callout": {
-      "fontFace": "Segoe UI Bold",
-      "fontSize": 28,
-      "color": "#191919"
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#1F2937"
     }
   },
   "visualStyles": {
@@ -49,13 +49,24 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#ffffff"
+                "color": "#FFFFFF"
               }
             },
             "transparency": 0
           }
         ],
         "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
           {
             "show": false
           }
@@ -65,11 +76,12 @@
             "show": true
           }
         ],
-        "dropShadow": [
+        "padding": [
           {
-            "show": true,
-            "preset": "Bottom",
-            "transparency": 85
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
           }
         ]
       }
@@ -80,7 +92,7 @@
           {
             "color": {
               "solid": {
-                "color": "#f4f1ec"
+                "color": "#F3F5F9"
               }
             },
             "transparency": 0
@@ -92,7 +104,13 @@
       "*": {
         "lineStyles": [
           {
-            "strokeWidth": 2
+            "strokeWidth": 3,
+            "lineChartType": "smooth"
+          }
+        ],
+        "gridlines": [
+          {
+            "show": true
           }
         ]
       }
@@ -101,7 +119,101 @@
       "*": {
         "gridlines": [
           {
-            "show": true
+            "show": false
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "valueAxis": [
+          {
+            "gridlineShow": false
+          }
+        ]
+      }
+    },
+    "pageNavigator": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "fill": [
+          {
+            "$id": "default",
+            "show": true,
+            "fillColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          },
+          {
+            "$id": "hover",
+            "fillColor": {
+              "solid": {
+                "color": "#EEF2FF"
+              }
+            }
+          },
+          {
+            "$id": "selected",
+            "fillColor": {
+              "solid": {
+                "color": "#4F46E5"
+              }
+            }
+          }
+        ],
+        "text": [
+          {
+            "$id": "default",
+            "fontColor": {
+              "solid": {
+                "color": "#475569"
+              }
+            },
+            "fontSize": 10
+          },
+          {
+            "$id": "selected",
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "bold": true
+          }
+        ],
+        "outline": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "visualHeader": [
+          {
+            "show": false
           }
         ]
       }

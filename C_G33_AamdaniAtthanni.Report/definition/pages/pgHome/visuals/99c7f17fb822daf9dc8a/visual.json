@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
   "name": "99c7f17fb822daf9dc8a",
   "position": {
-    "x": 270,
+    "x": 10,
     "y": 222,
     "z": 2200,
-    "height": 378,
-    "width": 1000,
+    "height": 490,
+    "width": 1260,
     "tabOrder": 2200
   },
   "visual": {
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FF5A36'"
+                      "Value": "'#4F46E5'"
                     }
                   }
                 }
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8C7B6B'"
+                      "Value": "'#94A3B8'"
                     }
                   }
                 }
@@ -151,13 +151,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Status Headline"
+                "Literal": {
+                  "Value": "'Price vs normal, month by month'"
                 }
               }
             },
@@ -172,6 +167,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
                 }
               }
             }
@@ -191,7 +197,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly all-India modal price vs its seasonal norm. Gaps far above the grey line are price shocks.'"
+                  "Value": "'Grey line = normal for that month. Hover for the alert.'"
                 }
               }
             },
@@ -200,7 +206,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

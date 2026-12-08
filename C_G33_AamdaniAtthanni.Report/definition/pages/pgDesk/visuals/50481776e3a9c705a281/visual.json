@@ -211,7 +211,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Status and this month''s call'"
+                  "Value": "'Where each vegetable stands'"
                 }
               }
             },
@@ -227,7 +227,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -256,7 +256,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Status = latest month in the data vs its seasonal norm. Landed source uses the home state and freight set on ''Kahan Se?''.'"
+                  "Value": "'Latest month vs normal'"
                 }
               }
             },
@@ -265,7 +265,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

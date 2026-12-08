@@ -5,7 +5,7 @@
     "x": 10,
     "y": 216,
     "z": 1900,
-    "height": 236,
+    "height": 290,
     "width": 820,
     "tabOrder": 1900
   },
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#EF4444'"
                     }
                   }
                 }
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8C7B6B'"
+                      "Value": "'#94A3B8'"
                     }
                   }
                 }
@@ -139,7 +139,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tomato, May-Oct 2023: weekly price vs its seasonal norm'"
+                  "Value": "'Tomato, May–Oct 2023'"
                 }
               }
             },
@@ -155,7 +155,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -184,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Red = mandi price, grey = normal price for that week'"
+                  "Value": "'Red = price · grey = normal'"
                 }
               }
             },
@@ -193,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

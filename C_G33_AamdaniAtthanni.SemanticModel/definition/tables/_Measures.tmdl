@@ -653,11 +653,11 @@ table _Measures
 			    SWITCH (
 			        TRUE (),
 			        ISBLANK ( st ), "Pick one vegetable",
-			        st = "No", "Tomato cannot be stored: lock fixed-price contracts in Feb-Apr instead",
-			        ISBLANK ( [Months Held] ), "Pick a use month later than the buy month",
-			        w >= 0.7, "Store part of the need (40-60%): it paid off in most years",
-			        w >= 0.5, "Store a small share only: a coin-flip bet",
-			        "Do not store for this window: it lost money in most years"
+			        st = "No", "Tomato can't be stored. Lock contracts in Feb–Apr.",
+			        ISBLANK ( [Months Held] ), "Use month must come after buy month",
+			        w >= 0.7, "Store 40–60%. Paid off in most years.",
+			        w >= 0.5, "Store a little. It's a coin flip.",
+			        "Don't store. Lost money in most years."
 			    )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 51359d3e-13d0-445e-946e-e5215c7aee77

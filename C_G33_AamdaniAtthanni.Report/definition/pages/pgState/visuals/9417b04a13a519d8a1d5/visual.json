@@ -5,7 +5,7 @@
     "x": 10,
     "y": 210,
     "z": 1900,
-    "height": 390,
+    "height": 502,
     "width": 780,
     "tabOrder": 1900
   },
@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'State vs national price, monthly'"
+                  "Value": "'State vs national price'"
                 }
               }
             },
@@ -115,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }

@@ -5,7 +5,7 @@
     "x": 10,
     "y": 260,
     "z": 1800,
-    "height": 340,
+    "height": 404,
     "width": 625,
     "tabOrder": 1800
   },
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E8B57'"
+                      "Value": "'#10B981'"
                     }
                   }
                 }
@@ -139,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Major markets (≥1% of arrivals)'"
+                  "Value": "'Major markets only · pick one, then State details'"
                 }
               }
             },
@@ -177,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

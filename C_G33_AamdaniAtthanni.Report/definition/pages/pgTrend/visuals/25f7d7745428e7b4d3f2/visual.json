@@ -5,7 +5,7 @@
     "x": 10,
     "y": 216,
     "z": 2000,
-    "height": 384,
+    "height": 496,
     "width": 620,
     "tabOrder": 2000
   },
@@ -29,6 +29,20 @@
               "queryRef": "dim_date.year",
               "nativeQueryRef": "year",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "dim_date.month",
+              "nativeQueryRef": "month"
             }
           ]
         },
@@ -94,7 +108,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FF5A36'"
+                      "Value": "'#4F46E5'"
                     }
                   }
                 }
@@ -112,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257DE0'"
+                      "Value": "'#06B6D4'"
                     }
                   }
                 }
@@ -159,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average price per year: nominal vs inflation-adjusted'"
+                  "Value": "'Price per year: actual vs after inflation'"
                 }
               }
             },
@@ -175,7 +189,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -204,7 +218,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Real = deflated by India CPI (World Bank), 2015 = 100'"
+                  "Value": "'In 2015 rupees · drill down for months'"
                 }
               }
             },
@@ -213,7 +227,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

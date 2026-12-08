@@ -5,7 +5,7 @@
     "x": 800,
     "y": 210,
     "z": 2000,
-    "height": 390,
+    "height": 502,
     "width": 470,
     "tabOrder": 2000
   },
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4A2C17'"
+                      "Value": "'#4F46E5'"
                     }
                   }
                 }
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'This state''s buying calendar'"
+                  "Value": "'This state''s cheap and dear months'"
                 }
               }
             },
@@ -139,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.00 = the year''s average in this state'"
+                  "Value": "'1.00 = year''s average'"
                 }
               }
             },
@@ -177,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

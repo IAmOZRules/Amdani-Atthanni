@@ -5,7 +5,7 @@
     "x": 10,
     "y": 216,
     "z": 2000,
-    "height": 384,
+    "height": 496,
     "width": 760,
     "tabOrder": 2000
   },
@@ -141,7 +141,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9DB9D8'"
+                      "Value": "'#C7D2FE'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4A2C17'"
+                      "Value": "'#4F46E5'"
                     }
                   }
                 }
@@ -177,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E67E22'"
+                      "Value": "'#F59E0B'"
                     }
                   }
                 }
@@ -195,7 +195,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#EF4444'"
                     }
                   }
                 }
@@ -222,7 +222,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Supply and price vs their seasonal norms (monthly)'"
+                  "Value": "'Supply and price vs normal'"
                 }
               }
             },
@@ -238,7 +238,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'One % scale. Bars: arrivals vs norm. Lines: price vs norm and the +20% / +50% triggers. Supply falls in the same month prices jump: arrivals explain shocks but do not lead them.'"
+                  "Value": "'Bars = arrivals · lines = price, with +20% and +50% marks'"
                 }
               }
             },
@@ -276,7 +276,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

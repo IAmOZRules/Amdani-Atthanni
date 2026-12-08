@@ -5,7 +5,7 @@
     "x": 270,
     "y": 118,
     "z": 2000,
-    "height": 482,
+    "height": 546,
     "width": 480,
     "tabOrder": 2000
   },
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257DE0'"
+                      "Value": "'#06B6D4'"
                     }
                   }
                 }
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mandi price vs national average'"
+                  "Value": "'State price vs national average'"
                 }
               }
             },
@@ -139,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'States with at least 1% of arrivals. Right-click a state > Drill through > State Detail.'"
+                  "Value": "'Major states only · pick one, then State details'"
                 }
               }
             },
@@ -177,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

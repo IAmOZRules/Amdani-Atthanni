@@ -19,20 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kitna Nuksaan?  Cost of shocks + storage simulator",
+                    "value": "Kitna Nuksaan?",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
                       "color": "#FFFFFF",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "   Q4 · FINANCIAL RISK",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#FFC9A8",
                       "fontWeight": "bold"
                     }
                   }
@@ -41,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q4. How much do price shocks cost a catering chain of our size, and would storing onion and potato have cut that cost?",
+                    "value": "In 2024, price shocks added ₹2.2 cr to a 150-kitchen vegetable bill. That is 28% extra.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#F4E6D8"
+                      "fontSize": "11pt",
+                      "color": "#C7D2FE"
                     }
                   }
                 ]
@@ -84,7 +75,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4A2C17'"
+                      "Value": "'#1E1B4B'"
                     }
                   }
                 }
@@ -94,6 +85,32 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

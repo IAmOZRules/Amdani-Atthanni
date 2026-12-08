@@ -3,9 +3,9 @@
   "name": "259474edea7923e6f0e4",
   "position": {
     "x": 640,
-    "y": 410,
+    "y": 468,
     "z": 2200,
-    "height": 190,
+    "height": 244,
     "width": 630,
     "tabOrder": 2200
   },
@@ -29,6 +29,20 @@
               "queryRef": "dim_date.year",
               "nativeQueryRef": "year",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "dim_date.month",
+              "nativeQueryRef": "month"
             }
           ]
         },
@@ -79,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#EF4444'"
                     }
                   }
                 }
@@ -123,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weeks in shock per year'"
+                  "Value": "'Shock weeks per year'"
                 }
               }
             },
@@ -139,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -168,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weeks with price 50%+ above seasonal norm (norm available from 2018)'"
+                  "Value": "'50%+ above normal · data from 2018 · drill down for months'"
                 }
               }
             },
@@ -177,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

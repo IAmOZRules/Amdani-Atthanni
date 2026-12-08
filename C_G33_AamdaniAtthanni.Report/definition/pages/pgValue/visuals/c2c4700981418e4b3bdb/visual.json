@@ -19,12 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "FOR FARMERS AND FPOs: when and where to sell",
+                    "value": "Farmers & FPOs",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "   when and where to sell",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#2E8B57",
-                      "fontWeight": "bold"
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]

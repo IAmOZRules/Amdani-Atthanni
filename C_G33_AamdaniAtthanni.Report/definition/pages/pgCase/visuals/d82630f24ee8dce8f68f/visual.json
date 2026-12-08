@@ -3,9 +3,9 @@
   "name": "d82630f24ee8dce8f68f",
   "position": {
     "x": 10,
-    "y": 458,
+    "y": 514,
     "z": 2000,
-    "height": 142,
+    "height": 198,
     "width": 820,
     "tabOrder": 2000
   },
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257DE0'"
+                      "Value": "'#06B6D4'"
                     }
                   }
                 }
@@ -103,14 +103,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrivals vs norm, same weeks'"
+                  "Value": "'Arrivals vs normal'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -119,7 +119,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }

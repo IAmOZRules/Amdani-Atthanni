@@ -26,27 +26,6 @@
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": "   DRILL-THROUGH",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#FFC9A8",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Drill-through from any state on 'Kahan Se?' or 'Sabka Faayda'. Use the back arrow to return.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#F4E6D8"
-                    }
                   }
                 ]
               }
@@ -84,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4A2C17'"
+                      "Value": "'#1E1B4B'"
                     }
                   }
                 }
@@ -94,6 +73,32 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

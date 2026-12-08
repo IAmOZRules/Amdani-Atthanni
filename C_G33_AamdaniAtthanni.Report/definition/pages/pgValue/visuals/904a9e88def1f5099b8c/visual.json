@@ -5,7 +5,7 @@
     "x": 645,
     "y": 260,
     "z": 2300,
-    "height": 340,
+    "height": 452,
     "width": 625,
     "tabOrder": 2300
   },
@@ -29,6 +29,20 @@
               "queryRef": "dim_date.year",
               "nativeQueryRef": "year",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "dim_date.month",
+              "nativeQueryRef": "month"
             }
           ]
         },
@@ -79,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#EF4444'"
                     }
                   }
                 }
@@ -123,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How often households face a price shock'"
+                  "Value": "'Shock weeks per year'"
                 }
               }
             },
@@ -139,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -168,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weeks per year with price 50%+ above the seasonal norm'"
+                  "Value": "'50%+ above normal · drill down for months'"
                 }
               }
             },
@@ -177,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

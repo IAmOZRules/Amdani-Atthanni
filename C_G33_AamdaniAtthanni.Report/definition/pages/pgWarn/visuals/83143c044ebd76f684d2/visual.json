@@ -5,7 +5,7 @@
     "x": 780,
     "y": 216,
     "z": 2100,
-    "height": 384,
+    "height": 496,
     "width": 490,
     "tabOrder": 2100
   },
@@ -152,7 +152,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Alert log: every AMBER trigger (weekly)'"
+                  "Value": "'Every AMBER week'"
                 }
               }
             },
@@ -168,7 +168,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -197,7 +197,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weeks when price first crossed +20% over norm'"
+                  "Value": "'Price first crossed +20% over normal'"
                 }
               }
             },
@@ -206,7 +206,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

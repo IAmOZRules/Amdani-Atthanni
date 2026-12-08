@@ -5,7 +5,7 @@
     "x": 10,
     "y": 276,
     "z": 1400,
-    "height": 228,
+    "height": 380,
     "width": 1260,
     "tabOrder": 1400
   },
@@ -163,7 +163,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Buying calendar: what to do in each month'"
+                  "Value": "'What to do each month'"
                 }
               }
             },
@@ -179,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -208,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'From the 2015-2024 seasonal index: ≤0.85 = cheap, ≥1.20 = dear. Onion and potato can be stored; tomato cannot.'"
+                  "Value": "'Onion and potato can be stored, tomato can''t'"
                 }
               }
             },
@@ -217,7 +217,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

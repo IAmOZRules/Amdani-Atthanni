@@ -5,7 +5,7 @@
     "x": 840,
     "y": 216,
     "z": 2100,
-    "height": 384,
+    "height": 496,
     "width": 430,
     "tabOrder": 2100
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Timeline",
+                    "value": "How it unfolded",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#4A2C17",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Early June: prices 12-25% BELOW norm; arrivals above normal. GREEN.",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "fontSize": "6pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]
@@ -44,11 +44,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Week of 26 Jun: price +30% over norm, arrivals -11%. AMBER fires.",
+                    "value": "Early Jun     ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "12–25% below normal",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "fontSize": "10.5pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]
@@ -56,47 +65,28 @@
               {
                 "textRuns": [
                   {
-                    "value": "Week of 3 Jul: +130%, arrivals -33%. RED. One week of warning.",
+                    "value": "26 Jun     ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "Week of 7 Aug: peak ₹10,785/qtl, 4.6x the ₹2,338 norm; arrivals -62%.",
+                    "value": "+30%   ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "fontSize": "10.5pt",
+                      "color": "#6B7280"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "Late Aug: back under +100%; by mid-Sep below norm again.",
+                    "value": "AMBER",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "What the playbook would have done",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#4A2C17",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#F59E0B",
                       "fontWeight": "bold"
                     }
                   }
@@ -105,11 +95,29 @@
               {
                 "textRuns": [
                   {
-                    "value": "On AMBER (26 Jun): call off the Feb-Apr fixed-price tomato contract volumes and switch gravies to purée/tamarind bases.",
+                    "value": "3 Jul     ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "+130%   ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "fontSize": "10.5pt",
+                      "color": "#6B7280"
+                    }
+                  },
+                  {
+                    "value": "RED",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#EF4444",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -117,11 +125,115 @@
               {
                 "textRuns": [
                   {
-                    "value": "Result: the 9 shock weeks cost a 150-kitchen chain about ₹0.7 crore at spot prices. The contract cover is what avoids it.",
+                    "value": "7 Aug     ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Peak ₹10,785/qtl, 4.6× normal",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#191919"
+                      "fontSize": "10.5pt",
+                      "color": "#6B7280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mid-Sep     ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Back below normal",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#6B7280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1 week",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "28pt",
+                      "color": "#F59E0B",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "between AMBER and RED",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8pt",
+                      "color": "#6B7280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "₹0.7 cr",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "28pt",
+                      "color": "#EF4444",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "extra spend over 9 shock weeks, 150 kitchens",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]

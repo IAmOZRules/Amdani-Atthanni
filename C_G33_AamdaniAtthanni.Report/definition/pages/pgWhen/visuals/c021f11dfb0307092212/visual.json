@@ -5,7 +5,7 @@
     "x": 220,
     "y": 118,
     "z": 1900,
-    "height": 482,
+    "height": 594,
     "width": 640,
     "tabOrder": 1900
   },
@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Buying calendar: seasonal index by year and month'"
+                  "Value": "'Price by month, every year'"
                 }
               }
             },
@@ -191,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -220,7 +220,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.00 = that year''s average price. Green = cheap, red = dear. Green columns = reliable buying windows.'"
+                  "Value": "'1.00 = that year''s average · green = cheap, red = dear'"
                 }
               }
             },
@@ -229,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

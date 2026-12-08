@@ -86,7 +86,7 @@
               },
               "queryRef": "_Measures.State Volatility (CV)",
               "nativeQueryRef": "State Volatility (CV)",
-              "displayName": "Volatility (CV)"
+              "displayName": "Price swing (CV)"
             }
           ]
         }
@@ -128,7 +128,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cheap and stable sits bottom-left'"
+                  "Value": "'Cheap and stable = bottom-left'"
                 }
               }
             },
@@ -144,7 +144,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bubble size = share of national arrivals'"
+                  "Value": "'Bubble size = share of arrivals'"
                 }
               }
             },
@@ -182,7 +182,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }
