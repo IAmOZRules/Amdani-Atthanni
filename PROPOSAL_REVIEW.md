@@ -48,7 +48,8 @@ Severity:
 ### Khatre ki Ghanti (Q3, early warning)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B9 | Must | **The numbers disagree with the proposal.** Proposal: base rate "about 30% of all weeks"; report measure: chance from a *normal* week (old text said 15%). Proposal: tomato trigger is **30%**; model: one 20% trigger for all vegetables (`Amber Line = 0.2`, `is_trigger_week` in the data). Proposal: lead time "**one to three** weeks"; my header says "1-4 weeks". | Pick one definition for each and make the model and the proposal agree. Either add a per-vegetable trigger (tomato 30%) or change the proposal text. Then fix the header. | Model + data prep |
+| B9 | Resolved | **Checked against the data, 8 Dec.** The report is internally consistent, so no model change was needed. The group decided the submitted proposal is a guide, not binding, so the report keeps one +20% AMBER trigger for all three vegetables. A strict +30% tomato trigger would miss the July 2023 warning (26 Jun was +29.9%). Report numbers to quote from now on (infographic included): onion 6 of 8 triggers → shock (75%) vs 15% from a normal week; tomato 11 of 25 (44%) vs 22%; potato 3 of 8 (38%) vs 7%. Median warning: onion 3 wks, tomato 1, potato 4 (so "1-4 weeks"). The baseline is normal (non-shock) weeks, not all weeks (the proposal's 30%), because trigger weeks are by definition not in shock. Original finding below. | | |
+| B9 (original) | Must | **The numbers disagree with the proposal.** Proposal: base rate "about 30% of all weeks"; report measure: chance from a *normal* week (old text said 15%). Proposal: tomato trigger is **30%**; model: one 20% trigger for all vegetables (`Amber Line = 0.2`, `is_trigger_week` in the data). Proposal: lead time "**one to three** weeks"; my header says "1-4 weeks". | Pick one definition for each and make the model and the proposal agree. Either add a per-vegetable trigger (tomato 30%) or change the proposal text. Then fix the header. | Model + data prep |
 | B10 | Should | Limitations say samples are small (8 onion, 14 tomato episodes). The hit-rate card shows "75%" with no sample size. | Reference label on the hit-rate card: "6 of 8 episodes", using `Trigger Hits` and `Trigger Weeks` | New Card visual |
 | B11 | Should | The proposal says arrivals for Jun-Jul 2024 and part of Dec 2023 are "flagged and excluded". The arrivals bars don't show this to the viewer. | Check that `Arrivals vs Norm %` is blank for those months. If it is, add a short note to the tooltip page ("Arrivals data missing"), or a grey band. | Tooltip page |
 
@@ -84,10 +85,40 @@ Severity:
 
 ---
 
-## C. Suggested order of work
+## D. Cross-check against the project brief
 
-1. **A1, B17.** Course and proposal deliverables with the most visible gaps.
-2. **B9, B15, B16, B2.** Places where the report contradicts or under-delivers the proposal's own findings.
-3. **B5, B6, B12, B18.** Missing visuals and measures for Q2, Q4 and the drill-through.
-4. **A2-A6, B3, B7, B10, B11, B13, B19.** Context, caveats and polish.
-5. **B8, B14, B20, B21.** Scope decisions to settle as a group.
+Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + data + infographic) is due **14 Dec EOD** on LMS.
+
+### What the brief confirms in sections A-B
+| Brief says | Review item | Effect |
+|---|---|---|
+| "Clearly distinguish observations from insights. Insights should explain the business implication" (s.5). "Clearly distinguish between an observation, an insight and a recommendation" (s.10). | A1 | Confirmed **Must**. Done in the working tree (not yet committed). The brief and rubric say "recommendation", so the **ACTION** label should be renamed **RECOMMENDATION**. |
+| "The report should answer the business/decision questions identified in the approved proposal" (s.5). Rubric: Business Question Alignment, 5 marks. | B2, B3, B6, B12, B15, B16, B18 | Confirmed: each is a proposal promise the grader can check |
+| "Insights should be supported by evidence from the data" (s.10). Rubric: Insights & Decision Support, **7 marks**, the largest PBIX criterion. | B9, A5 | **B9 raised to top priority.** Numbers in the report that contradict the proposal undercut the evidence. |
+| "Use only visuals that meaningfully support the analysis… Avoid overcrowding" (s.5). "Every major visual should have a clear analytical purpose" (s.10). | B5, B21 | Add the map (B5) only if it replaces something rather than adding clutter. B21 (Sabka Faayda) is outside the decision-maker's scope, which strengthens the case to cut it. |
+| "Use filters, slicers, drill-through and tooltips where they add genuine analytical value". Interactivity rubric: "without unnecessary complexity" (3 marks). | B17, sidebar | B17 stays (the proposal promised it). Keep the sidebar collapse simple; don't add more toggles. |
+| "Multiple pages/stories where required" (s.2) | B17 | Supports the bookmark story |
+
+### New items the review missed
+| # | Sev | Brief says | Current state | Proposed change |
+|---|---|---|---|---|
+| D1 | Must | "Submit the Power BI (**.pbix**) file along with the underlying/input dataset". Naming: `<Division_Group#>_<Dataset>_<Artifact>`. | The project is a `.pbip` folder | At the end, File > Save as > `.pbix`, named `C_G33_AamdaniAtthanni_PBIX.pbix`. Zip it with the `data` folder. Keep working in `.pbip` until then (it's what lets us edit and track changes). |
+| D2 | Must | The grader must be able to open the file with its data | `DataFolder` points to `C:\Users\shrey\Desktop\...\data\`, which won't exist on the grader's machine | The .pbix keeps the imported data, so it opens and works without a refresh. Add one line to the infographic or submission note: "to refresh, set the DataFolder parameter (Transform data > Edit parameters) to the unzipped data folder". |
+| D3 | Must | "Use separate pages… with **clear page naming**" (s.5). Rubric: "intuitive navigation". | Page names and headers are Hinglish only. The English halves ("When to buy", "Where to buy from"…) were dropped in the redesign. | Rename pages to "Kab Khareedein? · When to buy" etc. so the sidebar shows both. Or keep the Hinglish name and add the English line in the header. |
+| D4 | Should | Data Preparation & Modeling rubric (5 marks): "quality of data cleaning, transformation" | The cleaning (outlier removal, min-max correction, CEDA vs Agmarknet cross-check) happened outside Power BI. The submission only has clean CSVs. | Include the cleaning script or notebook (if the group has it) in the data zip. Summarise the steps in the infographic (s.6 requires "brief description of data preparation"). Optionally add a hidden "Data & method" page listing sources, cleaning steps, row counts and the arrivals gap. |
+| D5 | Should | "Avoid overcrowding" (s.5) | Kitna Nuksaan? has the most visuals: 7 slicers, 6 cards, 2 charts, plus the strip | Group the 4 storage-simulator inputs into one row and move the 3 kitchen inputs into the page's Filters pane, or behind a "Settings" button |
+| D6 | Must | **Project Infographic** (15 marks): problem, decision-maker, questions, data source and prep, 3-5 insights with evidence, recommendations, limitations, executive summary | Not started; not covered by this review | Separate deliverable (PDF). Content can come from the proposal s.9-10 and the O/I/A strips. Build it after the report numbers are final (after B9). |
+| D7 | Nice | Proposal Division/Group row (cover table) | The PDF text extraction shows "Division / Group" with the members' names shifted into the wrong rows; it may only be an extraction artefact | Open the PDF and check the cover table reads correctly. It's already submitted, so this only matters if you re-upload. |
+
+---
+
+## C. Suggested order of work (updated after the brief)
+
+1. **A1** (done, pending your check; rename ACTION → RECOMMENDATION) and **B9** (fix the numbers that disagree with the proposal; insights are worth 7 marks).
+2. **B17, D3.** The promised July 2023 story and clear page names.
+3. **B15, B16, B2, B3.** Make Q1 and Q5 answer what the proposal says.
+4. **B6, B12, B18.** Missing measures and visuals for Q2, Q4 and the drill-through. B5 (map) only if it replaces a visual.
+5. **A2-A6, B7, B10, B11, B13, B19, D5.** Context, caveats, decluttering.
+6. **B8, B14, B20, B21.** Scope decisions to settle as a group.
+7. **D1, D2, D4.** Packaging: .pbix, data zip, cleaning evidence.
+8. **D6.** Infographic, once the numbers are final.
