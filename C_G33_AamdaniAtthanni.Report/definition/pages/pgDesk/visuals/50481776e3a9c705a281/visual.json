@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "50481776e3a9c705a281",
   "position": {
-    "x": 170,
+    "x": 598,
     "y": 92,
     "z": 1300,
-    "height": 236,
-    "width": 830,
+    "height": 330,
+    "width": 832,
     "tabOrder": 1300
   },
   "visual": {
@@ -38,42 +38,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Status Alert (per veg)"
-                }
-              },
-              "queryRef": "_Measures.Status Alert (per veg)",
-              "nativeQueryRef": "Status Alert (per veg)",
-              "displayName": "Status now"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Status Price (₹/kg)"
-                }
-              },
-              "queryRef": "_Measures.Status Price (₹/kg)",
-              "nativeQueryRef": "Status Price (₹/kg)",
-              "displayName": "Price now ₹/kg"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Action This Month"
                 }
               },
               "queryRef": "_Measures.Action This Month",
               "nativeQueryRef": "Action This Month",
-              "displayName": "Call this month"
+              "displayName": "This month"
             },
             {
               "field": {
@@ -103,7 +73,7 @@
               },
               "queryRef": "_Measures.Best Source (last 3 yrs)",
               "nativeQueryRef": "Best Source (last 3 yrs)",
-              "displayName": "Cheapest landed source"
+              "displayName": "Buy from"
             },
             {
               "field": {
@@ -113,27 +83,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cheapest Month (typical)"
+                  "Property": "Status Price (₹/kg)"
                 }
               },
-              "queryRef": "_Measures.Cheapest Month (typical)",
-              "nativeQueryRef": "Cheapest Month (typical)",
-              "displayName": "Cheapest month"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Swing (typical)"
-                }
-              },
-              "queryRef": "_Measures.Swing (typical)",
-              "nativeQueryRef": "Swing (typical)",
-              "displayName": "Year's swing"
+              "queryRef": "_Measures.Status Price (₹/kg)",
+              "nativeQueryRef": "Status Price (₹/kg)",
+              "displayName": "Price now ₹/kg"
             }
           ]
         }
@@ -141,6 +96,17 @@
     },
     "objects": {
       "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        },
         {
           "properties": {
             "fontColor": {
@@ -153,26 +119,22 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Status Colour (per veg)"
+                      "Property": "Action This Month Colour"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Status Alert (per veg)"
-          }
-        },
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "13D"
-                }
-              }
-            }
+            "metadata": "_Measures.Action This Month"
           }
         }
       ],
@@ -215,7 +177,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "18D"
                 }
               }
             },
@@ -251,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where each vegetable stands'"
+                  "Value": "'This month''s plan'"
                 }
               }
             },
@@ -296,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Latest month vs normal'"
+                  "Value": "'From the latest month in the data · Buy from = cheapest after freight, last 3 years'"
                 }
               }
             },

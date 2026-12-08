@@ -3,9 +3,9 @@
   "name": "0c5f8eda7ff991605d12",
   "position": {
     "x": 170,
-    "y": 336,
+    "y": 430,
     "z": 1400,
-    "height": 342,
+    "height": 308,
     "width": 1260,
     "tabOrder": 1400
   },
@@ -132,7 +132,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "10D"
                 }
               }
             }
@@ -165,7 +165,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -185,7 +185,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "12D"
                 }
               }
             },
@@ -205,7 +205,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "14D"
                 }
               }
             }
@@ -227,7 +227,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'What to do each month'"
+                  "Value": "'The plan for the year'"
                 }
               }
             },
@@ -272,7 +272,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onion and potato can be stored, tomato can''t'"
+                  "Value": "'BUY + STORE: cheap, storable  ·  LOCK CONTRACT: cheap, perishable  ·  BUY SPOT: normal month  ·  USE STOCK: dear, draw down stock  ·  SUBSTITUTE: dear, perishable'"
                 }
               }
             },

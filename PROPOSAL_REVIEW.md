@@ -1,7 +1,12 @@
 # Proposal vs report: gap review
 
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
-Nothing in this list has been changed yet.
+
+**Status (8 Dec):**
+- **Done:** A1 (observation / insight / recommendation strip).
+- **Resolved:** B9 (numbers checked; no change needed).
+- **Reworked:** B20 (Aaj Kya Karein? layout).
+- **Everything else:** open.
 
 **Visuals.** Every fix below uses visuals that ship with Power BI. Nothing needs to be installed from AppSource. Two items (Map and Shape map) need a Power BI setting switched on first.
 
@@ -16,7 +21,8 @@ Severity:
 
 | # | Sev | Proposal says | Report does | Proposed change | Visual / setup |
 |---|---|---|---|---|---|
-| A1 | Must | "Each report page will state the observation, the insight and the recommended action separately, in line with the course requirements" (s.8) | Removed in the redesign (the three footer boxes are gone) | Bring them back as three one-liners, at most 15 words each. They would sit in a slim strip at the bottom of each page, with a "Takeaways" button that shows or hides them. The strip is shown by default so graders see it. | Text boxes + 2 bookmarks per page (same pattern as the sidebar) |
+| A1 | **Done** | **Done 8 Dec.** All nine main pages have three cards along the bottom: OBSERVATION, INSIGHT and RECOMMENDATION (the brief's word), one or two lines each. The strip is always visible; a hide button was dropped because Power BI can't regrow the charts into the gap. State Detail and the tooltip page have no strip. The text is still fixed (onion-centred); making it follow the vegetable picker is A5. Original finding: | | | | |
+| A1 (original) | Must | "Each report page will state the observation, the insight and the recommended action separately, in line with the course requirements" (s.8) | Removed in the redesign (the three footer boxes are gone) | Bring them back as three one-liners, at most 15 words each. They would sit in a slim strip at the bottom of each page, with a "Takeaways" button that shows or hides them. The strip is shown by default so graders see it. | Text boxes + 2 bookmarks per page (same pattern as the sidebar) |
 | A2 | Must | "One Vegetable slicer and a Year range slicer are synced across all pages" (s.8) | Vegetable: synced on 8 pages. Year: synced only on Home, When, Where, Warn, Trend. No year slicer on Kitna Nuksaan or Sabka Faayda. | Add the synced year slicer to Kitna Nuksaan and Sabka Faayda. Leave July 2023 (fixed to 2023) and Aaj Kya Karein (uses the latest month) without one, and say so in one line on those pages. | Existing slicer, Sync slicers pane |
 | A3 | Should | Data source, period and CPI source are named (s.5, References) | No page cites the source | Add one small line at the bottom of the sidebar: "Agmarknet (DMI) via CEDA · Jan 2015 to Oct 2025 · CPI: World Bank" | Text box in sidebar |
 | A4 | Should | Limitations (s.10): modal price is a proxy; the nominal 3-year norm makes shock counts upper-end; early warning is association, not prediction | None of this is visible | Add a small "i" button on Kitna Nuksaan, Khatre ki Ghanti and Badhta Khatra. Its hover tooltip shows the 1-2 caveats that apply to that page. This keeps the text off the canvas. | Button with tooltip |
@@ -80,7 +86,7 @@ Severity:
 ### Pages not in the proposal
 | # | Sev | Page | Recommendation |
 |---|---|---|---|
-| B20 | Should | **Aaj Kya Karein?** (decision desk) | Keep: it directly delivers Decisions 1-3 for the Head of Procurement. Add it to the proposal's page table. |
+| B20 | Should | **Aaj Kya Karein?** (decision desk) | Keep: it directly delivers Decisions 1-3 for the Head of Procurement. Add it to the proposal's page table. **Reworked 8 Dec** to read in three steps:<br>1. "How each vegetable stands right now": a bar per vegetable, coloured by alert.<br>2. "This month's plan": a 5-column table with no scrolling; the call is coloured like the calendar.<br>3. "The plan for the year": the calendar, smaller, with the legend in its subtitle.<br>The Total row, "Cheapest month" and "Year's swing" columns, and the separate legend bar were removed. New measure: `Action This Month Colour`. |
 | B21 | Should | **Sabka Faayda** (farmers and policymakers) | Outside the stated decision-maker (s.3). Either move it to the end as an "Also useful for" page and mention it in the proposal, or cut it. As it stands, it dilutes the procurement story. |
 
 ---
@@ -92,7 +98,7 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 ### What the brief confirms in sections A-B
 | Brief says | Review item | Effect |
 |---|---|---|
-| "Clearly distinguish observations from insights. Insights should explain the business implication" (s.5). "Clearly distinguish between an observation, an insight and a recommendation" (s.10). | A1 | Confirmed **Must**. Done in the working tree (not yet committed). The brief and rubric say "recommendation", so the **ACTION** label should be renamed **RECOMMENDATION**. |
+| "Clearly distinguish observations from insights. Insights should explain the business implication" (s.5). "Clearly distinguish between an observation, an insight and a recommendation" (s.10). | A1 | Confirmed **Must**. **Done**, with the label renamed from ACTION to RECOMMENDATION to match the brief. |
 | "The report should answer the business/decision questions identified in the approved proposal" (s.5). Rubric: Business Question Alignment, 5 marks. | B2, B3, B6, B12, B15, B16, B18 | Confirmed: each is a proposal promise the grader can check |
 | "Insights should be supported by evidence from the data" (s.10). Rubric: Insights & Decision Support, **7 marks**, the largest PBIX criterion. | B9, A5 | **B9 raised to top priority.** Numbers in the report that contradict the proposal undercut the evidence. |
 | "Use only visuals that meaningfully support the analysis… Avoid overcrowding" (s.5). "Every major visual should have a clear analytical purpose" (s.10). | B5, B21 | Add the map (B5) only if it replaces something rather than adding clutter. B21 (Sabka Faayda) is outside the decision-maker's scope, which strengthens the case to cut it. |
@@ -114,8 +120,9 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 
 ## C. Suggested order of work (updated after the brief)
 
-1. **A1** (done, pending your check; rename ACTION → RECOMMENDATION) and **B9** (fix the numbers that disagree with the proposal; insights are worth 7 marks).
-2. **B17, D3.** The promised July 2023 story and clear page names.
+1. ~~A1, B9~~ Done or resolved 8 Dec. Aaj Kya Karein? (B20) was reworked at the same time.
+2. **A5.** Make the header lines and observation / insight / recommendation text follow the vegetable picker (requested 8 Dec).
+3. **B17, D3.** The promised July 2023 story and clear page names.
 3. **B15, B16, B2, B3.** Make Q1 and Q5 answer what the proposal says.
 4. **B6, B12, B18.** Missing measures and visuals for Q2, Q4 and the drill-through. B5 (map) only if it replaces a visual.
 5. **A2-A6, B7, B10, B11, B13, B19, D5.** Context, caveats, decluttering.
