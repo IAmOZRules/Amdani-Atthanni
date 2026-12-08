@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Menu closed · Kahan Se?",
+  "name": "bmMenuCloseWhere",
+  "options": {
+    "targetVisualNames": [
+      "sbRailWhere",
+      "sbMenuWhere",
+      "sbPanelWhere",
+      "sbNavWhere",
+      "sbCollapseWhere",
+      "sbVegLabelWhere",
+      "c5a333de1bbb700889ca"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "pgWhere",
+    "sections": {
+      "pgWhere": {
+        "visualContainers": {
+          "sbRailWhere": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbMenuWhere": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbPanelWhere": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbNavWhere": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbCollapseWhere": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbVegLabelWhere": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c5a333de1bbb700889ca": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

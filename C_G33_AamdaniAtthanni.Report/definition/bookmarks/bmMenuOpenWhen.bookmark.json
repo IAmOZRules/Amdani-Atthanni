@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Menu open · Kab Khareedein?",
+  "name": "bmMenuOpenWhen",
+  "options": {
+    "targetVisualNames": [
+      "sbPanelWhen",
+      "sbNavWhen",
+      "sbCollapseWhen",
+      "sbVegLabelWhen",
+      "a6102fbb2894c930ad15",
+      "sbRailWhen",
+      "sbMenuWhen"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "pgWhen",
+    "sections": {
+      "pgWhen": {
+        "visualContainers": {
+          "sbPanelWhen": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbNavWhen": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbCollapseWhen": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbVegLabelWhen": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "a6102fbb2894c930ad15": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbRailWhen": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbMenuWhen": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
   "name": "btnStateDetailValue",
   "position": {
-    "x": 10,
-    "y": 672,
+    "x": 170,
+    "y": 753,
     "z": 9000,
-    "height": 40,
+    "height": 49,
     "width": 625,
     "tabOrder": 9000
   },

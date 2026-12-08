@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Menu open · Kitna Nuksaan?",
+  "name": "bmMenuOpenCost",
+  "options": {
+    "targetVisualNames": [
+      "sbPanelCost",
+      "sbNavCost",
+      "sbCollapseCost",
+      "sbVegLabelCost",
+      "1d996f000e036531a696",
+      "sbRailCost",
+      "sbMenuCost"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "pgCost",
+    "sections": {
+      "pgCost": {
+        "visualContainers": {
+          "sbPanelCost": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbNavCost": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbCollapseCost": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbVegLabelCost": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "1d996f000e036531a696": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbRailCost": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbMenuCost": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

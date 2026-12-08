@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Menu closed · Badhta Khatra?",
+  "name": "bmMenuCloseTrend",
+  "options": {
+    "targetVisualNames": [
+      "sbRailTrend",
+      "sbMenuTrend",
+      "sbPanelTrend",
+      "sbNavTrend",
+      "sbCollapseTrend",
+      "sbVegLabelTrend",
+      "753331ea3fc73a1d0700"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "pgTrend",
+    "sections": {
+      "pgTrend": {
+        "visualContainers": {
+          "sbRailTrend": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbMenuTrend": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbPanelTrend": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbNavTrend": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbCollapseTrend": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbVegLabelTrend": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "753331ea3fc73a1d0700": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Menu open · Khatre ki Ghanti",
+  "name": "bmMenuOpenWarn",
+  "options": {
+    "targetVisualNames": [
+      "sbPanelWarn",
+      "sbNavWarn",
+      "sbCollapseWarn",
+      "sbVegLabelWarn",
+      "30d35dc1ff94e2ef19ac",
+      "sbRailWarn",
+      "sbMenuWarn"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "pgWarn",
+    "sections": {
+      "pgWarn": {
+        "visualContainers": {
+          "sbPanelWarn": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbNavWarn": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbCollapseWarn": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbVegLabelWarn": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "30d35dc1ff94e2ef19ac": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbRailWarn": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbMenuWarn": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

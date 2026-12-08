@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "grpMenu",
+      "displayName": "Menu toggles",
+      "children": [
+        "bmMenuCloseHome",
+        "bmMenuOpenHome",
+        "bmMenuCloseWhen",
+        "bmMenuOpenWhen",
+        "bmMenuCloseWhere",
+        "bmMenuOpenWhere",
+        "bmMenuCloseWarn",
+        "bmMenuOpenWarn",
+        "bmMenuCloseCost",
+        "bmMenuOpenCost",
+        "bmMenuCloseTrend",
+        "bmMenuOpenTrend",
+        "bmMenuCloseCase",
+        "bmMenuOpenCase",
+        "bmMenuCloseDesk",
+        "bmMenuOpenDesk",
+        "bmMenuCloseValue",
+        "bmMenuOpenValue",
+        "bmMenuCloseState",
+        "bmMenuOpenState"
+      ]
+    }
+  ]
+}

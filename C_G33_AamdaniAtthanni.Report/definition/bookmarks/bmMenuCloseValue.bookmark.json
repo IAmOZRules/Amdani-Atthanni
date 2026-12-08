@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Menu closed · Sabka Faayda",
+  "name": "bmMenuCloseValue",
+  "options": {
+    "targetVisualNames": [
+      "sbRailValue",
+      "sbMenuValue",
+      "sbPanelValue",
+      "sbNavValue",
+      "sbCollapseValue",
+      "sbVegLabelValue",
+      "cac56d17a77bd52b2a39"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "pgValue",
+    "sections": {
+      "pgValue": {
+        "visualContainers": {
+          "sbRailValue": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbMenuValue": {
+            "singleVisual": {
+              "display": {
+                "mode": "visible"
+              }
+            }
+          },
+          "sbPanelValue": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbNavValue": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbCollapseValue": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbVegLabelValue": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "cac56d17a77bd52b2a39": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

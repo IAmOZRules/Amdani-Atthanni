@@ -3,8 +3,8 @@
   "name": "pgDesk",
   "displayName": "Aaj Kya Karein?",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280,
+  "height": 810,
+  "width": 1440,
   "objects": {
     "background": [
       {
