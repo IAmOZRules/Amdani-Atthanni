@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu closed · Khatre ki Ghanti",
   "name": "bmMenuCloseWarn",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbRailWarn",
       "sbMenuWarn",
       "sbPanelWarn",
       "sbNavWarn",
-      "sbCollapseWarn",
-      "sbVegLabelWarn",
-      "30d35dc1ff94e2ef19ac"
+      "sbCollapseWarn"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgWarn",
     "sections": {
       "pgWarn": {
@@ -35,47 +33,29 @@
           },
           "sbPanelWarn": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbNavWarn": {
             "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "pageNavigator",
-              "objects": {}
+              }
             }
           },
           "sbCollapseWarn": {
             "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
               "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "sbVegLabelWarn": {
-            "singleVisual": {
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "30d35dc1ff94e2ef19ac": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
-              "visualType": "slicer",
-              "objects": {}
+              }
             }
           }
         }

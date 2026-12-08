@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu closed · Kahan Se?",
   "name": "bmMenuCloseWhere",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbRailWhere",
       "sbMenuWhere",
       "sbPanelWhere",
       "sbNavWhere",
-      "sbCollapseWhere",
-      "sbVegLabelWhere",
-      "c5a333de1bbb700889ca"
+      "sbCollapseWhere"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgWhere",
     "sections": {
       "pgWhere": {
@@ -35,47 +33,29 @@
           },
           "sbPanelWhere": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbNavWhere": {
             "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "pageNavigator",
-              "objects": {}
+              }
             }
           },
           "sbCollapseWhere": {
             "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
               "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "sbVegLabelWhere": {
-            "singleVisual": {
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "c5a333de1bbb700889ca": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
-              "visualType": "slicer",
-              "objects": {}
+              }
             }
           }
         }

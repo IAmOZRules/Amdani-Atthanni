@@ -1,8 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu open · July 2023 ki Kahaani",
   "name": "bmMenuOpenCase",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbPanelCase",
       "sbNavCase",
@@ -10,11 +11,10 @@
       "sbRailCase",
       "sbMenuCase"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgCase",
     "sections": {
       "pgCase": {
@@ -39,20 +39,20 @@
           },
           "sbRailCase": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbMenuCase": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

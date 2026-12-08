@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu open · Khatre ki Ghanti",
   "name": "bmMenuOpenWarn",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbPanelWarn",
       "sbNavWarn",
       "sbCollapseWarn",
-      "sbVegLabelWarn",
-      "30d35dc1ff94e2ef19ac",
       "sbRailWarn",
       "sbMenuWarn"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgWarn",
     "sections": {
       "pgWarn": {
@@ -39,34 +37,22 @@
               "objects": {}
             }
           },
-          "sbVegLabelWarn": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "30d35dc1ff94e2ef19ac": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {}
-            }
-          },
           "sbRailWarn": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbMenuWarn": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

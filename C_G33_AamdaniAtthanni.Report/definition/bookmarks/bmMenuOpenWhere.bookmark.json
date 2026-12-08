@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu open · Kahan Se?",
   "name": "bmMenuOpenWhere",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbPanelWhere",
       "sbNavWhere",
       "sbCollapseWhere",
-      "sbVegLabelWhere",
-      "c5a333de1bbb700889ca",
       "sbRailWhere",
       "sbMenuWhere"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgWhere",
     "sections": {
       "pgWhere": {
@@ -39,34 +37,22 @@
               "objects": {}
             }
           },
-          "sbVegLabelWhere": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "c5a333de1bbb700889ca": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {}
-            }
-          },
           "sbRailWhere": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbMenuWhere": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

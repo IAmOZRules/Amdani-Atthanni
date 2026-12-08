@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu open · Badhta Khatra?",
   "name": "bmMenuOpenTrend",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbPanelTrend",
       "sbNavTrend",
       "sbCollapseTrend",
-      "sbVegLabelTrend",
-      "753331ea3fc73a1d0700",
       "sbRailTrend",
       "sbMenuTrend"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgTrend",
     "sections": {
       "pgTrend": {
@@ -39,34 +37,22 @@
               "objects": {}
             }
           },
-          "sbVegLabelTrend": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "753331ea3fc73a1d0700": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {}
-            }
-          },
           "sbRailTrend": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbMenuTrend": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

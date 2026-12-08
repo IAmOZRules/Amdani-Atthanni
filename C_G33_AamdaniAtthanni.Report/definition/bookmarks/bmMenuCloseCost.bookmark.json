@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu closed · Kitna Nuksaan?",
   "name": "bmMenuCloseCost",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbRailCost",
       "sbMenuCost",
       "sbPanelCost",
       "sbNavCost",
-      "sbCollapseCost",
-      "sbVegLabelCost",
-      "1d996f000e036531a696"
+      "sbCollapseCost"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgCost",
     "sections": {
       "pgCost": {
@@ -35,47 +33,29 @@
           },
           "sbPanelCost": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbNavCost": {
             "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "pageNavigator",
-              "objects": {}
+              }
             }
           },
           "sbCollapseCost": {
             "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
               "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "sbVegLabelCost": {
-            "singleVisual": {
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "1d996f000e036531a696": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
-              "visualType": "slicer",
-              "objects": {}
+              }
             }
           }
         }

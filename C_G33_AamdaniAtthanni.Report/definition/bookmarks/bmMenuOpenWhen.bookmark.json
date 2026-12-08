@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu open · Kab Khareedein?",
   "name": "bmMenuOpenWhen",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbPanelWhen",
       "sbNavWhen",
       "sbCollapseWhen",
-      "sbVegLabelWhen",
-      "a6102fbb2894c930ad15",
       "sbRailWhen",
       "sbMenuWhen"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgWhen",
     "sections": {
       "pgWhen": {
@@ -39,34 +37,22 @@
               "objects": {}
             }
           },
-          "sbVegLabelWhen": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "a6102fbb2894c930ad15": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {}
-            }
-          },
           "sbRailWhen": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbMenuWhen": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

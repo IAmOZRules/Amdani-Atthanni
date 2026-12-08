@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu closed · State Detail",
   "name": "bmMenuCloseState",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbRailState",
       "sbMenuState",
       "sbPanelState",
       "sbNavState",
-      "sbCollapseState",
-      "sbVegLabelState",
-      "52f3996e681108a9649d"
+      "sbCollapseState"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgState",
     "sections": {
       "pgState": {
@@ -35,47 +33,29 @@
           },
           "sbPanelState": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbNavState": {
             "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "pageNavigator",
-              "objects": {}
+              }
             }
           },
           "sbCollapseState": {
             "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
               "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "sbVegLabelState": {
-            "singleVisual": {
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "52f3996e681108a9649d": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              },
-              "visualType": "slicer",
-              "objects": {}
+              }
             }
           }
         }

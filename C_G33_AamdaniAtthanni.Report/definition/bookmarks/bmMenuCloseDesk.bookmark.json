@@ -1,8 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu closed · Aaj Kya Karein?",
   "name": "bmMenuCloseDesk",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbRailDesk",
       "sbMenuDesk",
@@ -10,11 +11,10 @@
       "sbNavDesk",
       "sbCollapseDesk"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgDesk",
     "sections": {
       "pgDesk": {
@@ -33,29 +33,29 @@
           },
           "sbPanelDesk": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbNavDesk": {
             "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "pageNavigator",
-              "objects": {}
+              }
             }
           },
           "sbCollapseDesk": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

@@ -1,22 +1,20 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Menu open · Mehangai Meter",
   "name": "bmMenuOpenHome",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "sbPanelHome",
       "sbNavHome",
       "sbCollapseHome",
-      "sbVegLabelHome",
-      "2bb3e42e05f1d08bfa28",
       "sbRailHome",
       "sbMenuHome"
     ],
-    "applyOnlyToTargetVisuals": true,
     "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "pgHome",
     "sections": {
       "pgHome": {
@@ -39,34 +37,22 @@
               "objects": {}
             }
           },
-          "sbVegLabelHome": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "2bb3e42e05f1d08bfa28": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {}
-            }
-          },
           "sbRailHome": {
             "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "textbox",
-              "objects": {}
+              }
             }
           },
           "sbMenuHome": {
             "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
               "display": {
                 "mode": "hidden"
-              },
-              "visualType": "actionButton",
-              "objects": {}
+              }
             }
           }
         }

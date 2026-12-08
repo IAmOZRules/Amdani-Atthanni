@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9005b8b9421c07ee7cfc",
   "position": {
     "x": 170,
-    "y": 264,
+    "y": 279,
     "z": 2000,
-    "height": 538,
+    "height": 523,
     "width": 612,
     "tabOrder": 2000
   },
@@ -42,26 +42,8 @@
                 }
               },
               "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Extra Cost (₹ cr)"
-                }
-              },
-              "queryRef": "_Measures.Extra Cost (₹ cr)",
-              "nativeQueryRef": "Extra Cost (₹ cr)",
-              "displayName": "Extra cost (₹ cr)"
+              "nativeQueryRef": "month",
+              "active": false
             }
           ]
         },
@@ -81,6 +63,25 @@
               "queryRef": "dim_commodity.vegetable",
               "nativeQueryRef": "vegetable",
               "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Extra Cost (₹ cr)"
+                }
+              },
+              "queryRef": "_Measures.Extra Cost (₹ cr)",
+              "nativeQueryRef": "Extra Cost (₹ cr)",
+              "displayName": "Extra cost (₹ cr)"
             }
           ]
         }

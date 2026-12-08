@@ -1,37 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "0c5f8eda7ff991605d12",
   "position": {
-    "x": 170,
-    "y": 266,
+    "x": 170.05862230486437,
+    "y": 316.57066613674755,
     "z": 1400,
-    "height": 467,
-    "width": 1260,
+    "height": 418.60583951966618,
+    "width": 1259.7419483044953,
     "tabOrder": 1400
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_commodity"
-                    }
-                  },
-                  "Property": "vegetable"
-                }
-              },
-              "queryRef": "dim_commodity.vegetable",
-              "nativeQueryRef": "vegetable",
-              "active": true
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,6 +28,25 @@
               },
               "queryRef": "dim_date.month",
               "nativeQueryRef": "month",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_commodity"
+                    }
+                  },
+                  "Property": "vegetable"
+                }
+              },
+              "queryRef": "dim_commodity.vegetable",
+              "nativeQueryRef": "vegetable",
               "active": true
             }
           ]
