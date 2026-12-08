@@ -3,7 +3,7 @@
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
 
 **Status (8 Dec):**
-- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B3 (cheap-season reliability), B17 (July 2023 story).
+- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names).
 - **Resolved:** B9 (numbers checked; no change needed).
 - **Reworked:** B20 (Aaj Kya Karein? layout).
 - **Everything else:** open.
@@ -40,7 +40,8 @@ Severity:
 ### Kab Khareedein? (Q1, timing)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B2 | Must | Q1 asks "in which **season** is it usually costliest". The proposal also says "the plan treats the expensive period as a season rather than a fixed month" (tomato peaked in July only 3 of 10 years). The report shows a single "Costliest month" card, which contradicts this. | Replace it with "Costliest season" (e.g. Jul-Nov) from a measure over `dim_date[season]`. Add "Peak month varied: July in 3 of 10 yrs". | Card |
+| B2 | **Done** | **Done 8 Dec.** New measures: `Dear Season Start`, `Dear Season`, `Dear Season Hits`, `Dear Season Reliability`. The peak season is the 4 consecutive months with the highest average seasonal index. Its hit rate is how many years (10+ months of prices) had their most expensive month inside it: onion Sep-Dec about 5/10, potato Aug-Nov 7/10, tomato Jul-Oct 7/10. Onion's low rate is itself a finding: its peak moves more than its trough. On When to Buy, the "Costliest month" card became "Peak season and hit rate". The recommendation now targets the peak season, e.g. "Build onion stock in Mar–Jun to cover the Sep–Dec peak season". Original finding: | |
+| B2 (original) | Must | Q1 asks "in which **season** is it usually costliest". The proposal also says "the plan treats the expensive period as a season rather than a fixed month" (tomato peaked in July only 3 of 10 years). The report shows a single "Costliest month" card, which contradicts this. | Replace it with "Costliest season" (e.g. Jul-Nov) from a measure over `dim_date[season]`. Add "Peak month varied: July in 3 of 10 yrs". | Card |
 | B3 | **Done** | **Done 8 Dec.** The cheap season is the 4 consecutive months with the lowest average seasonal index. Reliability is how many full years (all 12 months of prices) had their cheapest month inside it. It reproduces the proposal exactly: onion Mar-Jun 8/10, potato Jan-Apr 10/10; tomato is Jan-Apr 7/10. New measures: `Cheap Season Start`, `Cheap Season`, `Cheap Season Years`, `Cheap Season Hits`, `Cheap Season Reliability`. On Kab Khareedein?, the "Cheapest month index" card (which repeated the chart) became "Cheap season, and how often it held", e.g. "Mar–Jun · 8/10 yrs". It follows the year slider. Original finding: | |
 | B3 (original) | Must | Q1 asks which months are "**reliably** cheapest". Reliability (potato cheapest in Jan-Apr 10/10, onion Mar-Jun 8/10) is never shown as a number. The heatmap only implies it. | Add a "Cheap window hit rate" measure, e.g. "Cheapest in Mar-Jun in 8 of 10 years" | Card |
 | B4 | Nice | The heatmap colours are good, but there is no legend for what green and red mean beyond the subtitle | Add a 5-step colour key under the matrix (≤0.75 … ≥1.30) | Text box |
@@ -71,8 +72,10 @@ Severity:
 ### Badhta Khatra? (Q5, is the risk rising)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B15 | Must | The proposal's Q5 conclusion: "The risk that keeps growing is **volatility**, not the price level" (CV 2022-24 vs 2015-17: tomato 0.40→0.52, potato 0.15→0.23, onion flat). The page has no volatility-change number, and my header only talks about price level. | Add a "Volatility, 2022-24 vs 2015-17" card. Rewrite the header to "Prices after inflation are mostly flat. Swings are getting bigger." | Card |
-| B16 | Must | Q5 asks "**for which vegetable**". The page shows one vegetable at a time, so the comparison isn't visible. | Add a small-multiples line chart (CV by year, one panel per vegetable) that ignores the vegetable slicer (Edit interactions). Or a 3-row table: nominal change, real change, CV change. | Line chart with Small multiples (built-in) |
+| B15 | **Done** | **Done 8 Dec.** New measures: `Volatility 2015-17`, `Volatility 2022-24`, `Volatility Change`. Each is the average of each year's CV of daily prices, which reproduces the proposal (onion 0.34 → 0.34, potato 0.15 → 0.23, tomato 0.40 → 0.51); one CV over each 3-year span does not. They ignore the year slider. On Risk Trend, the "Volatility (CV), selected years" card became "Volatility, 2015–17 → 2022–24". The header now reports both the real-price change and the volatility change. The insight reads the two together, e.g. "Real prices are broadly flat, but volatility is rising: the risk is price swings, not levels". The recommendation favours contracts when either is rising. Original finding: | |
+| B15 (original) | Must | The proposal's Q5 conclusion: "The risk that keeps growing is **volatility**, not the price level" (CV 2022-24 vs 2015-17: tomato 0.40→0.52, potato 0.15→0.23, onion flat). The page has no volatility-change number, and my header only talks about price level. | Add a "Volatility, 2022-24 vs 2015-17" card. Rewrite the header to "Prices after inflation are mostly flat. Swings are getting bigger." | Card |
+| B16 | **Done** | **Done 8 Dec.** On Risk Trend, the single-vegetable volatility column chart became "Volatility by year: all three vegetables", a line chart with one line per vegetable. Its interaction with the vegetable picker is set to None (as for the Cost of Shocks extra-spend chart), so it always compares all three. It still follows the year slider. Original finding: | |
+| B16 (original) | Must | Q5 asks "**for which vegetable**". The page shows one vegetable at a time, so the comparison isn't visible. | Add a small-multiples line chart (CV by year, one panel per vegetable) that ignores the vegetable slicer (Edit interactions). Or a 3-row table: nominal change, real change, CV change. | Line chart with Small multiples (built-in) |
 
 ### July 2023 ki Kahaani (case study)
 | # | Sev | Gap | Proposed change | Visual |
@@ -113,7 +116,8 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 |---|---|---|---|---|
 | D1 | Must | "Submit the Power BI (**.pbix**) file along with the underlying/input dataset". Naming: `<Division_Group#>_<Dataset>_<Artifact>`. | The project is a `.pbip` folder | At the end, File > Save as > `.pbix`, named `C_G33_AamdaniAtthanni_PBIX.pbix`. Zip it with the `data` folder. Keep working in `.pbip` until then (it's what lets us edit and track changes). |
 | D2 | Must | The grader must be able to open the file with its data | `DataFolder` points to `C:\Users\shrey\Desktop\...\data\`, which won't exist on the grader's machine | The .pbix keeps the imported data, so it opens and works without a refresh. Add one line to the infographic or submission note: "to refresh, set the DataFolder parameter (Transform data > Edit parameters) to the unzipped data folder". |
-| D3 | Must | "Use separate pages… with **clear page naming**" (s.5). Rubric: "intuitive navigation". | Page names and headers are Hinglish only. The English halves ("When to buy", "Where to buy from"…) were dropped in the redesign. | Rename pages to "Kab Khareedein? · When to buy" etc. so the sidebar shows both. Or keep the Hinglish name and add the English line in the header. |
+| D3 | **Done** | **Done 8 Dec.** Done as part of the language pass. Sidebar and page names are English (Price Pressure, When to Buy, Where to Buy, Early Warning, Cost of Shocks, Risk Trend, July 2023 Case, Action Plan, Wider Impact, State Detail). Each header shows the English name as the title and the Hinglish name as a small tag. All report text was rewritten in one professional voice, with consistent terms and no em dashes. | | |
+| D3 (original) | Must | "Use separate pages… with **clear page naming**" (s.5). Rubric: "intuitive navigation". | Page names and headers are Hinglish only. The English halves ("When to buy", "Where to buy from"…) were dropped in the redesign. | Rename pages to "Kab Khareedein? · When to buy" etc. so the sidebar shows both. Or keep the Hinglish name and add the English line in the header. |
 | D4 | Should | Data Preparation & Modeling rubric (5 marks): "quality of data cleaning, transformation" | The cleaning (outlier removal, min-max correction, CEDA vs Agmarknet cross-check) happened outside Power BI. The submission only has clean CSVs. | Include the cleaning script or notebook (if the group has it) in the data zip. Summarise the steps in the infographic (s.6 requires "brief description of data preparation"). Optionally add a hidden "Data & method" page listing sources, cleaning steps, row counts and the arrivals gap. |
 | D5 | Should | "Avoid overcrowding" (s.5) | Kitna Nuksaan? has the most visuals: 7 slicers, 6 cards, 2 charts, plus the strip | Group the 4 storage-simulator inputs into one row and move the 3 kitchen inputs into the page's Filters pane, or behind a "Settings" button |
 | D6 | Must | **Project Infographic** (15 marks): problem, decision-maker, questions, data source and prep, 3-5 insights with evidence, recommendations, limitations, executive summary | Not started; not covered by this review | Separate deliverable (PDF). Content can come from the proposal s.9-10 and the O/I/A strips. Build it after the report numbers are final (after B9). |
@@ -125,8 +129,7 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 
 1. ~~A1, B9~~ Done or resolved 8 Dec. Aaj Kya Karein? (B20) was reworked at the same time.
 2. ~~A5, B17, B3~~ Done 8 Dec.
-3. **D3.** Clear page names (add the English halves back).
-3. **B15, B16, B2.** Make Q1 and Q5 answer what the proposal says.
+3. ~~D3, B15, B16, B2~~ Done 8 Dec.
 4. **B6, B12, B18.** Missing measures and visuals for Q2, Q4 and the drill-through. B5 (map) only if it replaces a visual.
 5. **A2-A6, B7, B10, B11, B13, B19, D5.** Context, caveats, decluttering.
 6. **B8, B14, B20, B21.** Scope decisions to settle as a group.

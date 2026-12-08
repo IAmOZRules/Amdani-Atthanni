@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Price Volatility (CV)"
+                  "Property": "Volatility Change"
                 }
               },
-              "queryRef": "_Measures.Price Volatility (CV)",
-              "nativeQueryRef": "Price Volatility (CV)",
-              "displayName": "Volatility (CV), selected years"
+              "queryRef": "_Measures.Volatility Change",
+              "nativeQueryRef": "Volatility Change",
+              "displayName": "Volatility, 2015–17 → 2022–24"
             }
           ]
         }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "18D"
                 }
               }
             },
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price swing, selected years'"
+                  "Value": "'Average within-year volatility (CV of daily prices) in 2015 to 2017 versus 2022 to 2024'"
                 }
               }
             }

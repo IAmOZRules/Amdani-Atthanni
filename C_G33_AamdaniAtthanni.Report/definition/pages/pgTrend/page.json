@@ -47,5 +47,12 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "753331ea3fc73a1d0700",
+      "target": "8a5e83174a7f4a20cda8",
+      "type": "NoFilter"
+    }
+  ]
 }

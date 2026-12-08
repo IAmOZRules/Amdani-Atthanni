@@ -938,8 +938,8 @@ table _Measures
 	measure 'Txt When Rec' =
 			IF (
 			    SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
-			    "Build " & [Veg Lower] & " stock in " & [Cheap Season] & " to cover demand around " & [Costliest Month] & ".",
-			    "Lock fixed-price " & [Veg Lower] & " contracts in " & [Cheap Season] & " to cover the " & [Costliest Month] & " peak."
+			    "Build " & [Veg Lower] & " stock in " & [Cheap Season] & " to cover the " & [Dear Season] & " peak season.",
+			    "Lock fixed-price " & [Veg Lower] & " contracts in " & [Cheap Season] & " to cover the " & [Dear Season] & " peak season."
 			)
 		displayFolder: 9 Story text
 		lineageTag: 4fb92004-67d7-4480-82a8-2da4ec7e5899
@@ -1017,7 +1017,8 @@ table _Measures
 
 	measure 'Txt Trend Header' =
 			"After inflation, " & [Veg Lower] & " is " & FORMAT ( [Real Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" )
-			    & " vs 2015–17 (" & FORMAT ( [Nominal Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" ) & " in nominal terms)."
+			    & " vs 2015–17; volatility moved from " & FORMAT ( [Volatility 2015-17], "0.00" ) & " to "
+			    & FORMAT ( [Volatility 2022-24], "0.00" ) & "."
 		displayFolder: 9 Story text
 		lineageTag: 84d8f38b-4e16-43bd-b088-41b32ff7555f
 
@@ -1027,19 +1028,25 @@ table _Measures
 
 	measure 'Txt Trend Insight' =
 			VAR r = [Real Change 2022-24 vs 2015-17 %]
+			VAR c1 = [Volatility 2015-17]
+			VAR c2 = [Volatility 2022-24]
+			VAR up = c2 > c1 * 1.1
+			VAR down = c2 < c1 * 0.9
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ABS ( r ) < 0.1, "Real prices are broadly flat; the risk lies in volatility, not price levels.",
-			        r > 0, [Veg Name] & " has become structurally more expensive, beyond general inflation.",
-			        [Veg Name] & " is cheaper in real terms; volatility remains the main risk."
+			        r > 0.1 && up, [Veg Name] & " is structurally more expensive and more volatile than in 2015–17.",
+			        r > 0.1, [Veg Name] & " has become structurally more expensive, beyond general inflation.",
+			        up, "Real prices are broadly flat, but volatility is rising: the risk is price swings, not levels.",
+			        down, "Real prices are broadly flat and volatility has eased since 2015–17.",
+			        "Real prices and volatility are broadly unchanged; shocks remain episodic."
 			    )
 		displayFolder: 9 Story text
 		lineageTag: cd903972-72e8-48d9-9ce6-6c3ef09bf952
 
 	measure 'Txt Trend Rec' =
 			IF (
-			    [Real Change 2022-24 vs 2015-17 %] > 0.1,
+			    [Real Change 2022-24 vs 2015-17 %] > 0.1 || [Volatility 2022-24] > [Volatility 2015-17] * 1.1,
 			    "Shift 30–40% of " & [Veg Lower] & " volume to fixed-price or FPO contracts.",
 			    "Retain spot buying for base volume; contract cover for the peak season only."
 			)
@@ -1064,6 +1071,83 @@ table _Measures
 			)
 		displayFolder: 9 Story text
 		lineageTag: 746912ff-3fc0-42e0-be3b-6a9658db2a71
+
+	/// First month of the 4-month window with the highest average seasonal index
+	measure 'Dear Season Start' =
+			VAR w =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS ( GENERATESERIES ( 1, 12, 1 ), "@s", [Value] ),
+			        "@a",
+			            VAR s = [@s]
+			            RETURN
+			                AVERAGEX (
+			                    SELECTCOLUMNS ( GENERATESERIES ( 0, 3, 1 ), "@k", [Value] ),
+			                    VAR mn = MOD ( s - 1 + [@k], 12 ) + 1
+			                    RETURN CALCULATE ( [Avg Seasonal Index], REMOVEFILTERS ( dim_date[month] ), dim_date[month_no] = mn )
+			                )
+			    )
+			RETURN MINX ( TOPN ( 1, w, [@a], DESC ), [@s] )
+		formatString: 0
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 7e17fbd9-64a7-4f47-b828-7d33d8db6616
+
+	measure 'Dear Season' =
+			VAR s = [Dear Season Start]
+			VAR e = MOD ( s + 2, 12 ) + 1
+			RETURN IF ( NOT ISBLANK ( s ), FORMAT ( DATE ( 2000, s, 1 ), "mmm" ) & "–" & FORMAT ( DATE ( 2000, e, 1 ), "mmm" ) )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 74a7fd10-c7c5-4850-a71a-128026fec39b
+
+	/// Years (10+ months of prices) whose most expensive month fell inside the peak season
+	measure 'Dear Season Hits' =
+			VAR s = [Dear Season Start]
+			VAR yrs =
+			    FILTER (
+			        VALUES ( dim_date[year] ),
+			        CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[month_no] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ) ) ) >= 10
+			    )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            yrs,
+			            VAR cm =
+			                CALCULATE (
+			                    MINX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( dim_date[month_no] ), "@i", [Seasonal Index] ), [@i], DESC ), dim_date[month_no] )
+			                )
+			            RETURN MOD ( cm - s + 12, 12 ) <= 3
+			        )
+			    ) + 0
+		formatString: 0
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 478c895f-4937-4da0-adc4-cf1d1d3e59ec
+
+	measure 'Dear Season Reliability' = [Dear Season] & " · " & [Dear Season Hits] & "/" & [Cheap Season Years] & " yrs"
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 342ec98b-06a3-4251-92d2-6095decae3d2
+
+	/// Average within-year volatility (CV of daily prices) over 2015-17; ignores the year slicer
+	measure 'Volatility 2015-17' =
+			AVERAGEX (
+			    FILTER ( ALL ( dim_date[year] ), dim_date[year] IN { 2015, 2016, 2017 } ),
+			    CALCULATE ( [Price Volatility (CV)], REMOVEFILTERS ( dim_date ), dim_date[year] = EARLIER ( dim_date[year] ) )
+			)
+		formatString: 0.00
+		displayFolder: 6 Q5 Trend
+		lineageTag: e0658eb3-ac34-455a-af73-f0a51002dd93
+
+	/// Average within-year volatility (CV of daily prices) over 2022-24; ignores the year slicer
+	measure 'Volatility 2022-24' =
+			AVERAGEX (
+			    FILTER ( ALL ( dim_date[year] ), dim_date[year] IN { 2022, 2023, 2024 } ),
+			    CALCULATE ( [Price Volatility (CV)], REMOVEFILTERS ( dim_date ), dim_date[year] = EARLIER ( dim_date[year] ) )
+			)
+		formatString: 0.00
+		displayFolder: 6 Q5 Trend
+		lineageTag: c07a2a11-c58f-4906-a362-e0b00cb3bca3
+
+	measure 'Volatility Change' = FORMAT ( [Volatility 2015-17], "0.00" ) & " → " & FORMAT ( [Volatility 2022-24], "0.00" )
+		displayFolder: 6 Q5 Trend
+		lineageTag: 942e2a50-a624-45aa-b70f-e8efd96e6973
 
 	column Measures
 		dataType: string

@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Costliest Month"
+                  "Property": "Dear Season Reliability"
                 }
               },
-              "queryRef": "_Measures.Costliest Month",
-              "nativeQueryRef": "Costliest Month",
-              "displayName": "Costliest month"
+              "queryRef": "_Measures.Dear Season Reliability",
+              "nativeQueryRef": "Dear Season Reliability",
+              "displayName": "Peak season and hit rate"
             }
           ]
         }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "17D"
                 }
               }
             },
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costliest month'"
+                  "Value": "'Peak season: the 4 most expensive months on average, and in how many years the most expensive month fell inside it'"
                 }
               }
             }
