@@ -21,37 +21,38 @@
         "visualContainers": {
           "sbPanelCase": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "sbNavCase": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "pageNavigator",
+              "objects": {}
             }
           },
           "sbCollapseCase": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "actionButton",
+              "objects": {}
             }
           },
           "sbRailCase": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"
-              }
+              },
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "sbMenuCase": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"
-              }
+              },
+              "visualType": "actionButton",
+              "objects": {}
             }
           }
         }

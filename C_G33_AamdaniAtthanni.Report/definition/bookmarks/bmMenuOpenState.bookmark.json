@@ -23,51 +23,50 @@
         "visualContainers": {
           "sbPanelState": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "sbNavState": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "pageNavigator",
+              "objects": {}
             }
           },
           "sbCollapseState": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "actionButton",
+              "objects": {}
             }
           },
           "sbVegLabelState": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "52f3996e681108a9649d": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "slicer",
+              "objects": {}
             }
           },
           "sbRailState": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"
-              }
+              },
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "sbMenuState": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"
-              }
+              },
+              "visualType": "actionButton",
+              "objects": {}
             }
           }
         }

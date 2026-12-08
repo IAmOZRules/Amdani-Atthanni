@@ -23,51 +23,50 @@
         "visualContainers": {
           "sbPanelCost": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "sbNavCost": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "pageNavigator",
+              "objects": {}
             }
           },
           "sbCollapseCost": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "actionButton",
+              "objects": {}
             }
           },
           "sbVegLabelCost": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "1d996f000e036531a696": {
             "singleVisual": {
-              "display": {
-                "mode": "visible"
-              }
+              "visualType": "slicer",
+              "objects": {}
             }
           },
           "sbRailCost": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"
-              }
+              },
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "sbMenuCost": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"
-              }
+              },
+              "visualType": "actionButton",
+              "objects": {}
             }
           }
         }
