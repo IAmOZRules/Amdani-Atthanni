@@ -1,0 +1,144 @@
+table fact_weekly_signal
+	lineageTag: c81bdd55-3c99-4ec8-87d4-24a6bc0a32f8
+
+	column week_start
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 877e8024-a2cb-43cb-a404-5c0fe0220070
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column commodity_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9664fdb4-6a7e-49c0-aff6-699aaae45e4e
+		summarizeBy: none
+		sourceColumn: commodity_id
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: cb35daa6-fba4-4408-8c24-9b3abd8d3800
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 432038e8-971e-4611-a8f6-e98a4245a857
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = User
+
+	column modal_price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 326f462d-01bd-464d-b903-48c1aca05730
+		summarizeBy: none
+		sourceColumn: modal_price
+
+		annotation SummarizationSetBy = User
+
+	column price_norm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40d62d63-c884-4dc8-9219-51928d5108fb
+		summarizeBy: none
+		sourceColumn: price_norm
+
+		annotation SummarizationSetBy = User
+
+	column price_vs_norm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8c7e4a16-68a0-48c6-9f4a-999eb9556fd4
+		summarizeBy: none
+		sourceColumn: price_vs_norm
+
+		annotation SummarizationSetBy = User
+
+	column arrivals_per_day
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3b64a6b6-4afc-4b7b-9c12-7a9a436a9a2f
+		summarizeBy: none
+		sourceColumn: arrivals_per_day
+
+		annotation SummarizationSetBy = User
+
+	column arrivals_norm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e7ddc9ca-f988-4b9b-b146-5e420c2ae8d1
+		summarizeBy: none
+		sourceColumn: arrivals_norm
+
+		annotation SummarizationSetBy = User
+
+	column arrivals_vs_norm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 58ab8b8c-9a6a-4146-926c-ea5d14a689df
+		summarizeBy: none
+		sourceColumn: arrivals_vs_norm
+
+		annotation SummarizationSetBy = User
+
+	column is_trigger_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 482dc715-a815-42d9-a2d2-7335c0f2fb29
+		summarizeBy: none
+		sourceColumn: is_trigger_week
+
+		annotation SummarizationSetBy = User
+
+	column shock_next_8w
+		dataType: int64
+		formatString: 0
+		lineageTag: d2b9a3ed-e962-4385-a604-5226c488e32e
+		summarizeBy: none
+		sourceColumn: shock_next_8w
+
+		annotation SummarizationSetBy = User
+
+	column weeks_to_shock
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c76ccb1-38a1-4f35-a5e5-34045881e25a
+		summarizeBy: none
+		sourceColumn: weeks_to_shock
+
+		annotation SummarizationSetBy = User
+
+	column in_shock
+		dataType: int64
+		formatString: 0
+		lineageTag: 863224d0-d627-4d87-9084-c57e3b01a09d
+		summarizeBy: none
+		sourceColumn: in_shock
+
+		annotation SummarizationSetBy = User
+
+	partition fact_weekly_signal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_weekly_signal.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"week_start", type date}, {"commodity_id", Int64.Type}, {"year", Int64.Type}, {"week_of_year", Int64.Type}, {"modal_price", type number}, {"price_norm", type number}, {"price_vs_norm", type number}, {"arrivals_per_day", type number}, {"arrivals_norm", type number}, {"arrivals_vs_norm", type number}, {"is_trigger_week", Int64.Type}, {"shock_next_8w", Int64.Type}, {"weeks_to_shock", Int64.Type}, {"in_shock", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

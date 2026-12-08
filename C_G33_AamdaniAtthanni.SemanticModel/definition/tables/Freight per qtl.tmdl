@@ -1,0 +1,24 @@
+table 'Freight per qtl'
+	lineageTag: 2a77ea35-d576-4baa-a067-3fc393f1bf76
+
+	column 'Freight per qtl'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7db1dda9-ae47-4223-9b0e-4edb815f4e53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Freight per qtl]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Freight per qtl' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 600, 25 ), "Freight per qtl", [Value] )
+
+	annotation PBI_Id = b99c03839e5a4750b961e17b0ce07fd0
+

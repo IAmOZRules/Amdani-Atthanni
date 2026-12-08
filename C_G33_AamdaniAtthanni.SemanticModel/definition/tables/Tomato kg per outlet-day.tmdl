@@ -1,0 +1,24 @@
+table 'Tomato kg per outlet-day'
+	lineageTag: 77e0070c-76eb-49f3-8d6b-d0ba77749761
+
+	column 'Tomato kg per outlet-day'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f5acb66-be1e-4a3e-9599-74d18f78bff0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tomato kg per outlet-day]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Tomato kg per outlet-day' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 5, 50, 1 ), "Tomato kg per outlet-day", [Value] )
+
+	annotation PBI_Id = 73e91d35df094f6cbaef42e5075c30dc
+

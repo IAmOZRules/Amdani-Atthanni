@@ -1,0 +1,30 @@
+table 'Buy Month'
+	lineageTag: 879db601-08e2-4d41-be72-5bc1fbae37e6
+
+	column buy_month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba5af8af-b3e9-4df1-a8e4-96750c0e7797
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [buy_month_no]
+
+		annotation SummarizationSetBy = User
+
+	column 'Buy Month'
+		dataType: string
+		lineageTag: b51c9e16-aeaa-4ba9-be0a-188fed2f3510
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Buy Month]
+		sortByColumn: buy_month_no
+
+		annotation SummarizationSetBy = User
+
+	partition 'Buy Month' = calculated
+		mode: import
+		source = DATATABLE ( "buy_month_no", INTEGER, "Buy Month", STRING, { {1,"Jan"},{2,"Feb"},{3,"Mar"},{4,"Apr"},{5,"May"},{6,"Jun"},{7,"Jul"},{8,"Aug"},{9,"Sep"},{10,"Oct"},{11,"Nov"},{12,"Dec"} } )
+
+	annotation PBI_Id = 962fc7bec87c40b2a89ea783d8d80167
+

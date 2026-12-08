@@ -1,0 +1,24 @@
+table 'Storage cost per qtl-month'
+	lineageTag: 1159db08-5786-47d0-819c-8e63cadd70c9
+
+	column 'Storage cost per qtl-month'
+		dataType: int64
+		formatString: 0
+		lineageTag: c07d59dc-95fa-4f97-86b4-04ba4b018a21
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Storage cost per qtl-month]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Storage cost per qtl-month' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 150, 5 ), "Storage cost per qtl-month", [Value] )
+
+	annotation PBI_Id = ff1472dbcb7847d592720a60fb0eb36a
+

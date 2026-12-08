@@ -1,0 +1,30 @@
+table 'Use Month'
+	lineageTag: 2ba055ff-2229-43c5-9d04-081340d8fbd1
+
+	column use_month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 07837c6e-392c-4c68-9ffd-97056c713cbf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [use_month_no]
+
+		annotation SummarizationSetBy = User
+
+	column 'Use Month'
+		dataType: string
+		lineageTag: a5cb3ee5-d7ce-438c-b5c5-503da3daa7e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Use Month]
+		sortByColumn: use_month_no
+
+		annotation SummarizationSetBy = User
+
+	partition 'Use Month' = calculated
+		mode: import
+		source = DATATABLE ( "use_month_no", INTEGER, "Use Month", STRING, { {1,"Jan"},{2,"Feb"},{3,"Mar"},{4,"Apr"},{5,"May"},{6,"Jun"},{7,"Jul"},{8,"Aug"},{9,"Sep"},{10,"Oct"},{11,"Nov"},{12,"Dec"} } )
+
+	annotation PBI_Id = 4407b8578f524c16b75889b2bd282578
+

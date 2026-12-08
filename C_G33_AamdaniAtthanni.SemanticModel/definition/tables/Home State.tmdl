@@ -1,0 +1,18 @@
+table 'Home State'
+	lineageTag: 8709bc91-2446-4089-ada7-25cef7a793ae
+
+	column 'Home State'
+		dataType: string
+		lineageTag: 7a237277-1d96-4219-9e7b-87d2b018de84
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Home State]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Home State' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( FILTER ( dim_state, dim_state[state_id] > 0 ), "Home State", dim_state[state] )
+
+	annotation PBI_Id = b74df570deaa4e36849ef7c03996353a
+

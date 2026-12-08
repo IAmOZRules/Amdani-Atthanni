@@ -1,0 +1,24 @@
+table Outlets
+	lineageTag: 7bd2568f-8600-4061-9646-b6ce90d21828
+
+	column Outlets
+		dataType: int64
+		formatString: 0
+		lineageTag: 884c8a9f-4bf5-40d0-9d39-5a0fd76b805d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Outlets]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Outlets = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 10, 500, 10 ), "Outlets", [Value] )
+
+	annotation PBI_Id = 5cf0e71e2d52499687bb966c15116258
+

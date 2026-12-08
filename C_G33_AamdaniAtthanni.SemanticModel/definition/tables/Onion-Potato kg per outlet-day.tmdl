@@ -1,0 +1,24 @@
+table 'Onion-Potato kg per outlet-day'
+	lineageTag: caf10617-5782-4ee6-9aca-ccbebe8df388
+
+	column 'Onion-Potato kg per outlet-day'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0527c7f1-cc3e-47cc-a519-3ce456609feb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Onion-Potato kg per outlet-day]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Onion-Potato kg per outlet-day' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 5, 50, 1 ), "Onion-Potato kg per outlet-day", [Value] )
+
+	annotation PBI_Id = a0e5eecf16394abfa7682c85451558ef
+

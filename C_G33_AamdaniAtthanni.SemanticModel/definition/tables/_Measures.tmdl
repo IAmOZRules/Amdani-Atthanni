@@ -1,0 +1,828 @@
+table _Measures
+	lineageTag: b97b4673-5a94-4ffb-8c97-694dd1c69209
+
+	/// All-India average of daily modal mandi price, Rs per quintal (100 kg)
+	measure 'Avg Price (₹/qtl)' = AVERAGE ( fact_national_daily[modal_price] )
+		formatString: \₹#,0
+		displayFolder: 0 Core
+		lineageTag: 05905c3f-b7c7-49d2-99a9-114c1cbcf770
+
+	measure 'Avg Price (₹/kg)' = DIVIDE ( [Avg Price (₹/qtl)], 100 )
+		formatString: \₹#,0.0
+		displayFolder: 0 Core
+		lineageTag: 2694dc45-742d-4832-8753-112a79a0eb8b
+
+	/// Average daily arrivals in tonnes; skips the blanked Jun-Jul 2024 days instead of counting them as zero
+	measure 'Arrivals per Day (t)' = AVERAGE ( fact_national_daily[arrival_qty] )
+		formatString: #,0
+		displayFolder: 0 Core
+		lineageTag: 22408a4a-5430-46ec-a1a7-81b483382ab9
+
+	/// Average price for the same month over the previous 3 years
+	measure 'Seasonal Norm Price' =
+			-- 'normal' price = same calendar month, previous 3 years (needs 3 full years, so from 2018)
+			VAR y = MAX ( dim_date[year] )
+			VAR m = MAX ( dim_date[month_no] )
+			RETURN
+			    IF (
+			        y >= 2018,
+			        CALCULATE (
+			            [Avg Price (₹/qtl)],
+			            REMOVEFILTERS ( dim_date ),
+			            dim_date[year] >= y - 3,
+			            dim_date[year] <= y - 1,
+			            dim_date[month_no] = m
+			        )
+			    )
+		formatString: \₹#,0
+		displayFolder: 0 Core
+		lineageTag: 32e936f6-760e-4c2d-a823-ae19ab2174e5
+
+	measure 'Price vs Norm %' =
+			VAR n = [Seasonal Norm Price]
+			RETURN IF ( NOT ISBLANK ( n ), DIVIDE ( [Avg Price (₹/qtl)], n ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: 0 Core
+		lineageTag: e7c23dcd-89a4-4adf-9da7-760e4ceecade
+
+	measure 'Arrivals Norm per Day (t)' =
+			VAR y = MAX ( dim_date[year] )
+			VAR m = MAX ( dim_date[month_no] )
+			RETURN
+			    IF (
+			        y >= 2018,
+			        CALCULATE (
+			            [Arrivals per Day (t)],
+			            REMOVEFILTERS ( dim_date ),
+			            dim_date[year] >= y - 3,
+			            dim_date[year] <= y - 1,
+			            dim_date[month_no] = m,
+			            dim_date[arrival_month_complete] = "Yes"
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 0 Core
+		lineageTag: f2c16710-d7c1-4488-b944-ec9502148b0e
+
+	/// Blank (not -100%) in months with no arrival data
+	measure 'Arrivals vs Norm %' =
+			VAR n = [Arrivals Norm per Day (t)]
+			RETURN IF ( NOT ISBLANK ( n ), DIVIDE ( [Arrivals per Day (t)], n ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: 0 Core
+		lineageTag: ce8c5b99-66a6-4927-b056-b9bf7f1bc304
+
+	/// AMBER trigger: price 20% above its seasonal norm
+	measure 'Amber Line' = 0.2
+		formatString: +0%;-0%;0%
+		displayFolder: 0 Core
+		lineageTag: 9bb4282d-4055-4868-bbaa-042ea2e7a8ee
+
+	/// RED / shock: price 50% above its seasonal norm
+	measure 'Red Line' = 0.5
+		formatString: +0%;-0%;0%
+		displayFolder: 0 Core
+		lineageTag: d53bedbb-091d-4be2-9a95-72bc40be1078
+
+	measure 'Alert Level' =
+			VAR p = [Price vs Norm %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( p ), "No norm yet",
+			        p >= 0.5, "RED · Shock",
+			        p >= 0.2, "AMBER · Warning",
+			        "GREEN · Normal"
+			    )
+		displayFolder: 0 Core
+		lineageTag: 4f24856d-6173-485b-b044-bb39aba26bb5
+
+	measure 'Alert Colour' =
+			VAR p = [Price vs Norm %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( p ), "#9E9E9E",
+			        p >= 0.5, "#C0392B",
+			        p >= 0.2, "#E67E22",
+			        "#2E8B57"
+			    )
+		displayFolder: 0 Core
+		lineageTag: 7a1de539-23e1-4e69-8900-9117d3a9dc62
+
+	measure 'Selected Vegetable' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable] )
+			RETURN IF ( ISBLANK ( v ), "All three vegetables", v & " (" & SELECTEDVALUE ( dim_commodity[hindi_name] ) & ")" )
+		displayFolder: 0 Core
+		lineageTag: 17fdd17b-b073-4f84-a20f-b81dfb0be9a2
+
+	/// Latest day with data inside the selected period
+	measure 'Status Date' = CALCULATE ( MAX ( fact_national_daily[date] ), REMOVEFILTERS ( dim_commodity ) )
+		formatString: dd mmm yyyy
+		displayFolder: 1 Home status
+		lineageTag: 3717b3ea-3572-4ac1-af83-92d4a69d32d5
+
+	measure 'Status Month' = FORMAT ( [Status Date], "mmm yyyy" )
+		displayFolder: 1 Home status
+		lineageTag: 3b47ac68-f8b3-409b-8efd-f908e8112794
+
+	measure 'Status Price (₹/kg)' =
+			VAR d = [Status Date]
+			RETURN CALCULATE ( [Avg Price (₹/kg)], REMOVEFILTERS ( dim_date ), dim_date[year] = YEAR ( d ), dim_date[month_no] = MONTH ( d ) )
+		formatString: \₹#,0.0
+		displayFolder: 1 Home status
+		lineageTag: 8f3233a8-ccef-4e9a-8b87-4c62a9ad543e
+
+	measure 'Status Price vs Norm %' =
+			VAR d = [Status Date]
+			RETURN CALCULATE ( [Price vs Norm %], REMOVEFILTERS ( dim_date ), dim_date[year] = YEAR ( d ), dim_date[month_no] = MONTH ( d ) )
+		formatString: +0%;-0%;0%
+		displayFolder: 1 Home status
+		lineageTag: 71638434-96eb-41ac-a75f-8478f65ee2af
+
+	measure 'Status Alert' =
+			VAR d = [Status Date]
+			RETURN CALCULATE ( [Alert Level], REMOVEFILTERS ( dim_date ), dim_date[year] = YEAR ( d ), dim_date[month_no] = MONTH ( d ) )
+		displayFolder: 1 Home status
+		lineageTag: 1941cb61-4677-4c95-a160-d63cba4c5870
+
+	measure 'Status Colour' =
+			VAR d = [Status Date]
+			RETURN CALCULATE ( [Alert Colour], REMOVEFILTERS ( dim_date ), dim_date[year] = YEAR ( d ), dim_date[month_no] = MONTH ( d ) )
+		displayFolder: 1 Home status
+		lineageTag: 87ea5f10-fef5-4235-950b-76cbef907abb
+
+	measure 'Status Headline' =
+			VAR p = [Status Price vs Norm %]
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "TOP" )
+			RETURN
+			    v & " in " & [Status Month] & ": " & FORMAT ( [Status Price (₹/kg)], "₹0.0" ) & "/kg, "
+			        & IF ( ISBLANK ( p ), "no seasonal norm yet",
+			              FORMAT ( ABS ( p ), "0%" ) & IF ( p >= 0, " above", " below" ) & " its seasonal norm" )
+		displayFolder: 1 Home status
+		lineageTag: f63904d5-c59a-4979-8469-5bd4f0ff3a7a
+
+	/// Days on which the price was 50% or more above its seasonal norm (select one vegetable)
+	measure 'Shock Days' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( dim_date[date] ),
+			        VAR n = [Seasonal Norm Price]
+			        VAR p = [Avg Price (₹/qtl)]
+			        RETURN n > 0 && p >= 1.5 * n
+			    )
+			)
+		formatString: #,0
+		displayFolder: 1 Home status
+		lineageTag: c193aa54-43f2-42a3-84dd-16ad9e308c4f
+
+	measure 'Seasonal Index' =
+			-- month price / that year's average price: 1.00 = average, 0.65 = 35% cheaper
+			DIVIDE (
+			    [Avg Price (₹/qtl)],
+			    CALCULATE ( [Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), VALUES ( dim_date[year] ) )
+			)
+		formatString: 0.00
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 47b60593-3fbb-4292-bcef-7cf50e54c09e
+
+	/// Average across years of each year's seasonal index (use with month on the axis)
+	measure 'Avg Seasonal Index' = AVERAGEX ( VALUES ( dim_date[year] ), [Seasonal Index] )
+		formatString: 0.00
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 42ca3f73-5b4b-4b68-9305-28f1bd987e42
+
+	/// Seasonal index over the 10 complete years 2015-2024, ignoring the year slicer
+	measure 'Typical Seasonal Index' = CALCULATE ( [Avg Seasonal Index], dim_date[year] >= 2015, dim_date[year] <= 2024 )
+		formatString: 0.00
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 7ad370eb-be79-496b-8422-eee1df1c2bcb
+
+	measure 'Heat Colour' =
+			VAR i = [Seasonal Index]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( i ), BLANK (),
+			        i <= 0.75, "#1E7B4A",
+			        i <= 0.90, "#8CCB9B",
+			        i < 1.10, "#FBF3DC",
+			        i < 1.30, "#F4A582",
+			        "#C0392B"
+			    )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 1d310596-09c1-4b66-b57a-2a56c2024078
+
+	measure 'Heat Font Colour' =
+			VAR i = [Seasonal Index]
+			RETURN IF ( i <= 0.75 || i >= 1.30, "#FFFFFF", "#191919" )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 1f0bd4c4-c58b-4a8e-8ff9-8eddd024cf43
+
+	measure 'Index Bar Colour' =
+			VAR i = [Avg Seasonal Index]
+			RETURN SWITCH ( TRUE (), i <= 0.9, "#2E8B57", i >= 1.1, "#C0392B", "#C9B79C" )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 7bfa0042-b396-457b-9378-c25068a6e487
+
+	measure 'Cheapest Month' =
+			VAR t = ADDCOLUMNS ( VALUES ( dim_date[month] ), "@i", [Avg Seasonal Index] )
+			RETURN MAXX ( TOPN ( 1, t, [@i], ASC ), dim_date[month] )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 03a67878-6d42-41ee-bd1c-7bbc389654c7
+
+	measure 'Costliest Month' =
+			VAR t = ADDCOLUMNS ( VALUES ( dim_date[month] ), "@i", [Avg Seasonal Index] )
+			RETURN MAXX ( TOPN ( 1, t, [@i], DESC ), dim_date[month] )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 9fa2e309-b0ce-431b-9e1e-6ef1e149d431
+
+	measure 'Cheapest Month Index' = MINX ( VALUES ( dim_date[month] ), [Avg Seasonal Index] )
+		formatString: 0.00
+		displayFolder: 2 Q1 When to buy
+		lineageTag: e9020152-3a85-41a1-aa59-3958080d80e3
+
+	measure 'Costliest Month Index' = MAXX ( VALUES ( dim_date[month] ), [Avg Seasonal Index] )
+		formatString: 0.00
+		displayFolder: 2 Q1 When to buy
+		lineageTag: edc4970a-0822-4b51-a4a2-8cf4ef6935f5
+
+	/// How many times dearer the costliest month is than the cheapest
+	measure 'Peak-to-Trough Swing' = DIVIDE ( [Costliest Month Index], [Cheapest Month Index] )
+		formatString: 0.0\x
+		displayFolder: 2 Q1 When to buy
+		lineageTag: 6ab9ff14-5ec2-414d-ba1a-5e9d44b54dd8
+
+	measure 'Cheapest Month (typical)' = CALCULATE ( [Cheapest Month], dim_date[year] >= 2015, dim_date[year] <= 2024 )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: a8b0249f-57ce-4413-bf21-05438e250641
+
+	measure 'Costliest Month (typical)' = CALCULATE ( [Costliest Month], dim_date[year] >= 2015, dim_date[year] <= 2024 )
+		displayFolder: 2 Q1 When to buy
+		lineageTag: cd6b3784-216f-4b77-880b-77ad0668dbbe
+
+	measure 'Swing (typical)' = CALCULATE ( [Peak-to-Trough Swing], dim_date[year] >= 2015, dim_date[year] <= 2024 )
+		formatString: 0.0\x
+		displayFolder: 2 Q1 When to buy
+		lineageTag: ee4cadda-8686-4aa9-a7d7-d8d6ed0214fe
+
+	measure 'State Avg Price (₹/qtl)' = AVERAGE ( fact_state_daily[modal_price] )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 582d4f79-5c9b-4b3a-bbef-baf9c389e4be
+
+	measure 'State Arrivals (t)' = SUM ( fact_state_daily[arrival_qty] )
+		formatString: #,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 9814c516-557e-48a8-b426-c9c18bc0c595
+
+	/// State's share of all-India arrivals in the selected period
+	measure 'Arrival Share %' = DIVIDE ( [State Arrivals (t)], CALCULATE ( [State Arrivals (t)], REMOVEFILTERS ( dim_state ) ) )
+		formatString: 0.0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 06240c0d-fce2-4e1a-acad-cb7316231682
+
+	/// 1 if the state handles at least 1% of arrivals (used as a visual filter)
+	measure 'Is Major Source' = IF ( [Arrival Share %] >= 0.01, 1, 0 )
+		formatString: 0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 0c13177f-28e6-4937-8d58-8792693dc637
+
+	measure 'State vs National %' = DIVIDE ( [State Avg Price (₹/qtl)], [Avg Price (₹/qtl)] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 577c177e-4fb1-4d29-813d-42d8b088daa7
+
+	/// Coefficient of variation of daily prices: lower = more stable
+	measure 'State Volatility (CV)' =
+			VAR d = ADDCOLUMNS ( VALUES ( dim_date[date] ), "@p", [State Avg Price (₹/qtl)] )
+			VAR f = FILTER ( d, NOT ISBLANK ( [@p] ) )
+			RETURN DIVIDE ( STDEVX.P ( f, [@p] ), AVERAGEX ( f, [@p] ) )
+		formatString: 0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: c91cbe8c-803f-4da6-9f2f-651eab9505ca
+
+	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 250 )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 1b0b9f11-c03f-4914-a799-e19db049624c
+
+	/// Local wholesale price where the kitchens are (national average if no home state is picked)
+	measure 'Home State Price (₹/qtl)' =
+			VAR h = SELECTEDVALUE ( 'Home State'[Home State] )
+			RETURN
+			    IF (
+			        ISBLANK ( h ),
+			        [Avg Price (₹/qtl)],
+			        CALCULATE ( [State Avg Price (₹/qtl)], REMOVEFILTERS ( dim_state ), dim_state[state] = h )
+			    )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: c9ee792f-4b0d-408b-a8b1-9d8aa92d9927
+
+	/// Mandi price plus freight (no freight if the state is your home state)
+	measure 'Landed Price incl. Freight' =
+			VAR s = SELECTEDVALUE ( dim_state[state] )
+			VAR h = SELECTEDVALUE ( 'Home State'[Home State] )
+			VAR p = [State Avg Price (₹/qtl)]
+			RETURN IF ( NOT ISBLANK ( p ), p + IF ( s = h, 0, [Freight Value] ) )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: cf6fcf17-2d9e-4a9e-afb2-d9652e257a2b
+
+	measure 'Landed vs Home %' = DIVIDE ( [Landed Price incl. Freight], [Home State Price (₹/qtl)] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: f0036891-1533-48cd-a342-3b96ba5ad61d
+
+	measure 'Saving per Tonne vs Home (₹)' = ( [Home State Price (₹/qtl)] - [Landed Price incl. Freight] ) * 10
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 0fda0c93-bcd3-45ec-9bfd-58444f9b8e13
+
+	measure 'Landed Bar Colour' =
+			VAR x = [Landed vs Home %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#9E9E9E", x <= -0.05, "#2E8B57", x < 0.05, "#C9B79C", "#C0392B" )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: da4e4670-494d-44e1-a64f-c6a34b92067a
+
+	/// Cheapest landed source among states with at least 1% of arrivals
+	measure 'Best Source State' =
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@l", [Landed Price incl. Freight], "@s", [Arrival Share %] ),
+			        [@s] >= 0.01 && NOT ISBLANK ( [@l] )
+			    )
+			RETURN MAXX ( TOPN ( 1, t, [@l], ASC ), dim_state[state] )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 9fc976b7-12c1-4f13-98cb-498e087bc3fa
+
+	measure 'Best Source Saving %' =
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@l", [Landed Price incl. Freight], "@s", [Arrival Share %] ),
+			        [@s] >= 0.01 && NOT ISBLANK ( [@l] )
+			    )
+			RETURN DIVIDE ( MINX ( t, [@l] ), [Home State Price (₹/qtl)] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 14d4c066-9f2c-4b34-a884-7db98e1c9afe
+
+	/// For farmers / FPOs: the major market paying the most
+	measure 'Highest-Paying State' =
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@p", [State Avg Price (₹/qtl)], "@s", [Arrival Share %] ),
+			        [@s] >= 0.01 && NOT ISBLANK ( [@p] )
+			    )
+			RETURN MAXX ( TOPN ( 1, t, [@p], DESC ), dim_state[state] )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: bcaef5fb-79e7-4217-ae29-f5b655e61b90
+
+	measure 'State Seasonal Index' =
+			DIVIDE (
+			    [State Avg Price (₹/qtl)],
+			    CALCULATE ( [State Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), VALUES ( dim_date[year] ) )
+			)
+		formatString: 0.00
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: bc560315-0c58-4552-b1b8-f95fb048ec9b
+
+	measure 'State Avg Seasonal Index' = AVERAGEX ( VALUES ( dim_date[year] ), [State Seasonal Index] )
+		formatString: 0.00
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 895308aa-8d21-4677-9e87-95a84c89c1e0
+
+	measure 'Drill State Title' = "State detail: " & SELECTEDVALUE ( dim_state[state], "pick a state" ) & " · " & [Selected Vegetable]
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: d5927541-e972-43d6-90e9-7193602d8dee
+
+	measure 'Wk Price (₹/qtl)' = AVERAGE ( fact_weekly_signal[modal_price] )
+		formatString: \₹#,0
+		displayFolder: 4 Q3 Early warning
+		lineageTag: f87ece5c-e14f-4284-a8a9-f50810282223
+
+	measure 'Wk Norm (₹/qtl)' = AVERAGE ( fact_weekly_signal[price_norm] )
+		formatString: \₹#,0
+		displayFolder: 4 Q3 Early warning
+		lineageTag: c70761a5-ac98-4be3-877f-19add691dc20
+
+	measure 'Wk Price vs Norm %' = AVERAGE ( fact_weekly_signal[price_vs_norm] )
+		formatString: +0%;-0%;0%
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 9db1686d-a61b-464d-8c87-f64f072304b2
+
+	measure 'Wk Arrivals vs Norm %' = AVERAGE ( fact_weekly_signal[arrivals_vs_norm] )
+		formatString: +0%;-0%;0%
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 9660d687-ac57-4ac9-ac5a-1cee916e26e7
+
+	measure 'Wk Arrivals per Day (t)' = AVERAGE ( fact_weekly_signal[arrivals_per_day] )
+		formatString: #,0
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 0ef0933a-fbdb-4a84-b221-b9c03a39247f
+
+	measure 'Wk Alert Level' =
+			VAR p = [Wk Price vs Norm %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 0.5, "RED · Shock", p >= 0.2, "AMBER · Warning", "GREEN · Normal" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: ea04c47b-2ae8-4076-8c41-c06f2b735c7c
+
+	measure 'Wk Alert Colour' =
+			VAR p = [Wk Price vs Norm %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#9E9E9E", p >= 0.5, "#C0392B", p >= 0.2, "#E67E22", "#2E8B57" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 397d38ee-5e5b-46be-85ae-ee4f20a0e9cd
+
+	/// Weeks in which the price first crossed +20% over its norm (without already being in shock)
+	measure 'Trigger Weeks' = SUM ( fact_weekly_signal[is_trigger_week] )
+		formatString: 0
+		displayFolder: 4 Q3 Early warning
+		lineageTag: bb4d1fd6-e083-4d9a-8100-5a90956f9b90
+
+	measure 'Trigger Hits' = CALCULATE ( SUM ( fact_weekly_signal[shock_next_8w] ), fact_weekly_signal[is_trigger_week] = 1 )
+		formatString: 0
+		displayFolder: 4 Q3 Early warning
+		lineageTag: f551cf61-8281-4518-868f-8fc01af3fab5
+
+	/// Share of AMBER triggers followed by a full shock (+50%) within 8 weeks
+	measure 'Trigger Hit Rate %' = DIVIDE ( [Trigger Hits], [Trigger Weeks] )
+		formatString: 0%
+		displayFolder: 4 Q3 Early warning
+		lineageTag: cd98c5ee-351d-44bb-9820-326a7e35941c
+
+	/// Chance of a shock within 8 weeks from any normal week
+	measure 'Base Shock Rate %' = CALCULATE ( AVERAGE ( fact_weekly_signal[shock_next_8w] ), fact_weekly_signal[in_shock] = 0 )
+		formatString: 0%
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 04be9f38-2159-4e38-9d1c-14ffa835af1d
+
+	measure 'Trigger Odds Multiplier' = DIVIDE ( [Trigger Hit Rate %], [Base Shock Rate %] )
+		formatString: 0.0\x
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 73b9a137-fb2a-4372-86c5-b73599425acd
+
+	measure 'Median Warning Weeks' = CALCULATE ( MEDIAN ( fact_weekly_signal[weeks_to_shock] ), fact_weekly_signal[is_trigger_week] = 1 )
+		formatString: 0\ \w\k\s
+		displayFolder: 4 Q3 Early warning
+		lineageTag: a3dcb0ea-b0f2-4c28-9404-3e3c04b4097d
+
+	measure 'Shock Weeks' = SUM ( fact_weekly_signal[in_shock] )
+		formatString: 0
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 65c2a330-34c7-4890-bfcc-785a112227db
+
+	/// Same-week correlation between arrival shortfall and price deviation (negative = less supply, higher price)
+	measure 'Arrival-Price Correlation' =
+			VAR t =
+			    FILTER (
+			        fact_weekly_signal,
+			        NOT ISBLANK ( fact_weekly_signal[price_vs_norm] ) && NOT ISBLANK ( fact_weekly_signal[arrivals_vs_norm] )
+			    )
+			VAR mx = AVERAGEX ( t, fact_weekly_signal[arrivals_vs_norm] )
+			VAR my = AVERAGEX ( t, fact_weekly_signal[price_vs_norm] )
+			VAR cov = SUMX ( t, ( fact_weekly_signal[arrivals_vs_norm] - mx ) * ( fact_weekly_signal[price_vs_norm] - my ) )
+			VAR vx = SUMX ( t, ( fact_weekly_signal[arrivals_vs_norm] - mx ) ^ 2 )
+			VAR vy = SUMX ( t, ( fact_weekly_signal[price_vs_norm] - my ) ^ 2 )
+			RETURN DIVIDE ( cov, SQRT ( vx * vy ) )
+		formatString: 0.00
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 7ee01230-7558-4c3a-9595-4bce0d6346c0
+
+	measure 'Outlets Value' = SELECTEDVALUE ( Outlets[Outlets], 150 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 9f410bed-c4af-4864-b0b9-2456e1ef608f
+
+	measure 'Tomato kg Value' = SELECTEDVALUE ( 'Tomato kg per outlet-day'[Tomato kg per outlet-day], 15 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: ea6e5f26-7697-4efa-b7fc-4e7f470ae6ea
+
+	measure 'Onion Potato kg Value' = SELECTEDVALUE ( 'Onion-Potato kg per outlet-day'[Onion-Potato kg per outlet-day], 20 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: d896fd94-aa44-4546-ba06-319780dbc173
+
+	/// Extra spend versus the seasonal norm on shock days, for the chain size set by the sliders
+	measure 'Extra Cost in Shock Days (₹)' =
+			-- for each vegetable, each shock day: (price - norm) x daily need
+			SUMX (
+			    VALUES ( dim_commodity[commodity_id] ),
+			    VAR kg = IF ( CALCULATE ( SELECTEDVALUE ( dim_commodity[vegetable] ) ) = "Tomato", [Tomato kg Value], [Onion Potato kg Value] )
+			    VAR needKg = kg * [Outlets Value]
+			    RETURN
+			        SUMX (
+			            VALUES ( dim_date[date] ),
+			            VAR n = [Seasonal Norm Price]
+			            VAR p = [Avg Price (₹/qtl)]
+			            RETURN IF ( n > 0 && p >= 1.5 * n, ( p - n ) / 100 * needKg )
+			        )
+			)
+		formatString: \₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 501d2c4a-b292-4c96-b7c9-fd68676d3ca3
+
+	measure 'Spend at Mandi Price (₹)' =
+			SUMX (
+			    VALUES ( dim_commodity[commodity_id] ),
+			    VAR kg = IF ( CALCULATE ( SELECTEDVALUE ( dim_commodity[vegetable] ) ) = "Tomato", [Tomato kg Value], [Onion Potato kg Value] )
+			    RETURN CALCULATE ( SUM ( fact_national_daily[modal_price] ) ) / 100 * kg * [Outlets Value]
+			)
+		formatString: \₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 3407bb9e-ad6d-40df-b686-25711f99f864
+
+	measure 'Extra Cost (₹ cr)' = DIVIDE ( [Extra Cost in Shock Days (₹)], 10000000 )
+		formatString: \₹#,0.00\ \c\r
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 56c04cf4-67a8-473f-ad61-36208a3c60ac
+
+	measure 'Spend (₹ cr)' = DIVIDE ( [Spend at Mandi Price (₹)], 10000000 )
+		formatString: \₹#,0.00\ \c\r
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 0e32b9e2-3c5b-4c04-b192-277972392e07
+
+	measure 'Shock Cost % of Spend' = DIVIDE ( [Extra Cost in Shock Days (₹)], [Spend at Mandi Price (₹)] )
+		formatString: 0%
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 87e2508f-3143-4d59-b603-a7562a493491
+
+	/// Shock cost per outlet per day over the selected period
+	measure 'Risk Buffer per Plate-Day (₹)' =
+			-- average yearly shock cost spread over every outlet-day: the buffer to price into a per-plate fee
+			VAR days = COUNTROWS ( VALUES ( dim_date[date] ) )
+			RETURN DIVIDE ( [Extra Cost in Shock Days (₹)], [Outlets Value] * days )
+		formatString: \₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 8c0c1751-5d5f-4093-9c7c-8219ca941faa
+
+	measure 'Buy Month No' = SELECTEDVALUE ( 'Buy Month'[buy_month_no], 4 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 69ed0d0b-fe64-48da-a417-56f9813fee5a
+
+	measure 'Use Month No' = SELECTEDVALUE ( 'Use Month'[use_month_no], 10 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 5adf7f11-51f7-488c-8e61-d6145bddae22
+
+	measure 'Storage Loss Value' = SELECTEDVALUE ( 'Storage loss %'[Storage loss %], 30 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: a9e38fe9-3712-4cbc-9e60-ab220e7d6443
+
+	measure 'Storage Cost Value' = SELECTEDVALUE ( 'Storage cost per qtl-month'[Storage cost per qtl-month], 50 )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 27015940-f44a-478c-8819-fa5026738029
+
+	measure 'Months Held' =
+			VAR b = [Buy Month No]
+			VAR u = [Use Month No]
+			RETURN IF ( u > b, u - b )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: b590d7a7-5fe2-4a1e-875b-557ee9d4dfae
+
+	measure 'Buy Price' =
+			VAR b = [Buy Month No]
+			RETURN CALCULATE ( [Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), VALUES ( dim_date[year] ), dim_date[month_no] = b )
+		formatString: \₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 49306895-0b4f-4599-ae98-a0507a2fa20e
+
+	measure 'Use Price' =
+			VAR u = [Use Month No]
+			RETURN CALCULATE ( [Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), VALUES ( dim_date[year] ), dim_date[month_no] = u )
+		formatString: \₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 7baefc1f-e288-47d5-a686-c47080a95b02
+
+	/// Buy price grossed up for storage loss, plus storage cost for the months held
+	measure 'Effective Stored Cost' =
+			VAR h = [Months Held]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( h ) && SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
+			        DIVIDE ( [Buy Price], 1 - [Storage Loss Value] / 100 ) + [Storage Cost Value] * h
+			    )
+		formatString: \₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 9fc69b56-ccd1-4ecc-8fee-d410ea4917b5
+
+	measure 'Storage Gain %' = DIVIDE ( [Use Price], [Effective Stored Cost] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 43ca53a4-72c0-4cdc-8c8e-4bae40d433dc
+
+	measure 'Saving per Tonne (₹)' = IF ( NOT ISBLANK ( [Effective Stored Cost] ), ( [Use Price] - [Effective Stored Cost] ) * 10 )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 1010a89c-c7a2-45ee-b1a1-0105366c91b4
+
+	measure 'Storage Gain Colour' = IF ( [Storage Gain %] > 0, "#2E8B57", "#C0392B" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: ba0fbad2-2edd-4af6-8094-7efe9ecd0b88
+
+	measure 'Years Storage Paid Off' = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), [Storage Gain %] > 0 ) )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 2ca40c8c-482b-4aec-91ba-bc177c9de9eb
+
+	measure 'Years Tested' = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [Storage Gain %] ) ) )
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: c72f0a32-0c5a-49ef-9959-a3948b2876db
+
+	measure 'Storage Win Rate' =
+			VAR t = [Years Tested]
+			RETURN IF ( t > 0, [Years Storage Paid Off] & " of " & t & " years" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 9ff12170-adde-48b1-a233-67846ec6e845
+
+	measure 'Avg Storage Gain %' = AVERAGEX ( FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [Storage Gain %] ) ), [Storage Gain %] )
+		formatString: +0%;-0%;0%
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: dc5a0b60-e019-4983-88a3-b52fe9f1747d
+
+	measure 'Storage Verdict' =
+			VAR st = SELECTEDVALUE ( dim_commodity[storable] )
+			VAR w = DIVIDE ( [Years Storage Paid Off], [Years Tested] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( st ), "Pick one vegetable",
+			        st = "No", "Tomato cannot be stored: lock fixed-price contracts in Feb-Apr instead",
+			        ISBLANK ( [Months Held] ), "Pick a use month later than the buy month",
+			        w >= 0.7, "Store part of the need (40-60%): it paid off in most years",
+			        w >= 0.5, "Store a small share only: a coin-flip bet",
+			        "Do not store for this window: it lost money in most years"
+			    )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 51359d3e-13d0-445e-946e-e5215c7aee77
+
+	measure 'Real Avg Price (2015 ₹/qtl)' =
+			-- deflate each year's price by CPI so 2015 and 2025 rupees compare fairly
+			AVERAGEX (
+			    VALUES ( dim_date[year] ),
+			    VAR y = dim_date[year]
+			    VAR cpi = LOOKUPVALUE ( dim_cpi[cpi_2015_100], dim_cpi[year], y )
+			    RETURN DIVIDE ( CALCULATE ( [Avg Price (₹/qtl)] ) * 100, cpi )
+			)
+		formatString: \₹#,0
+		displayFolder: 6 Q5 Trend
+		lineageTag: 0e3571f1-9036-453c-a67d-04df49fd3669
+
+	measure 'Nominal Change 2022-24 vs 2015-17 %' =
+			VAR late = CALCULATE ( [Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), dim_date[year] IN { 2022, 2023, 2024 } )
+			VAR early = CALCULATE ( [Avg Price (₹/qtl)], REMOVEFILTERS ( dim_date ), dim_date[year] IN { 2015, 2016, 2017 } )
+			RETURN DIVIDE ( late, early ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 6 Q5 Trend
+		lineageTag: 900a9544-2756-43a5-882f-d58ca67125b7
+
+	measure 'Real Change 2022-24 vs 2015-17 %' =
+			VAR late = CALCULATE ( [Real Avg Price (2015 ₹/qtl)], REMOVEFILTERS ( dim_date ), dim_date[year] IN { 2022, 2023, 2024 } )
+			VAR early = CALCULATE ( [Real Avg Price (2015 ₹/qtl)], REMOVEFILTERS ( dim_date ), dim_date[year] IN { 2015, 2016, 2017 } )
+			RETURN DIVIDE ( late, early ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 6 Q5 Trend
+		lineageTag: 76e4614a-5e5c-4b92-b371-a921587867c4
+
+	measure 'Price Volatility (CV)' =
+			VAR d = ADDCOLUMNS ( VALUES ( dim_date[date] ), "@p", [Avg Price (₹/qtl)] )
+			VAR f = FILTER ( d, NOT ISBLANK ( [@p] ) )
+			RETURN DIVIDE ( STDEVX.P ( f, [@p] ), AVERAGEX ( f, [@p] ) )
+		formatString: 0%
+		displayFolder: 6 Q5 Trend
+		lineageTag: 5f312e3c-ccf9-4937-9547-4c171b434920
+
+	measure 'Max / Min Price Ratio' =
+			VAR d = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[date] ), "@p", [Avg Price (₹/qtl)] ), NOT ISBLANK ( [@p] ) )
+			RETURN DIVIDE ( MAXX ( d, [@p] ), MINX ( d, [@p] ) )
+		formatString: 0.0\x
+		displayFolder: 6 Q5 Trend
+		lineageTag: b74e5762-18f2-4d06-b5fb-843a88561cf2
+
+	measure 'Worst Year' =
+			VAR t = ADDCOLUMNS ( VALUES ( dim_date[year] ), "@r", [Max / Min Price Ratio] )
+			RETURN MAXX ( TOPN ( 1, t, [@r], DESC ), dim_date[year] )
+		formatString: 0
+		displayFolder: 6 Q5 Trend
+		lineageTag: a442dd3f-ce77-4dac-945f-76f0dd2f3e41
+
+	measure 'Worst Year Ratio' = MAXX ( VALUES ( dim_date[year] ), [Max / Min Price Ratio] )
+		formatString: 0.0\x
+		displayFolder: 6 Q5 Trend
+		lineageTag: c5a6ea98-7b7c-4de1-93d5-1ffa9c1fc1bf
+
+	measure 'Peak Weekly Price (₹/kg)' = DIVIDE ( MAXX ( VALUES ( fact_weekly_signal[week_start] ), [Wk Price (₹/qtl)] ), 100 )
+		formatString: \₹#,0
+		displayFolder: 7 Case study
+		lineageTag: b8c8cc94-c00f-4400-92aa-d5c3bb7b7e46
+
+	measure 'Peak Multiple of Norm' = MAXX ( VALUES ( fact_weekly_signal[week_start] ), DIVIDE ( [Wk Price (₹/qtl)], [Wk Norm (₹/qtl)] ) )
+		formatString: 0.0\x
+		displayFolder: 7 Case study
+		lineageTag: c59b32fc-ac9d-4363-93d6-45dc073cb844
+
+	measure 'First Amber Week' =
+			VAR t = FILTER ( VALUES ( fact_weekly_signal[week_start] ), [Wk Price vs Norm %] >= 0.2 )
+			RETURN FORMAT ( MINX ( t, fact_weekly_signal[week_start] ), "dd mmm yyyy" )
+		displayFolder: 7 Case study
+		lineageTag: bfc77be3-33b3-4d88-bb1e-c9a569646521
+
+	measure 'Worst Arrival Drop %' = MINX ( VALUES ( fact_weekly_signal[week_start] ), [Wk Arrivals vs Norm %] )
+		formatString: +0%;-0%;0%
+		displayFolder: 7 Case study
+		lineageTag: f4b02818-f61f-4f4d-9be7-20e92bd717c8
+
+	/// Monthly playbook from the 2015-2024 seasonal index: <=0.85 cheap, >=1.20 dear
+	measure 'Action Call' =
+			VAR i = [Typical Seasonal Index]
+			VAR st = SELECTEDVALUE ( dim_commodity[storable] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( i ) || ISBLANK ( st ), BLANK (),
+			        i <= 0.85 && st = "Yes", "BUY + STORE",
+			        i <= 0.85, "LOCK CONTRACT",
+			        i >= 1.20 && st = "Yes", "USE STOCK",
+			        i >= 1.20, "SUBSTITUTE",
+			        "BUY SPOT"
+			    )
+		displayFolder: 8 Decision desk
+		lineageTag: 881ffcce-27df-4ca7-aa69-ac5ee32e8a65
+
+	measure 'Action Colour' =
+			VAR a = [Action Call]
+			RETURN
+			    SWITCH (
+			        a,
+			        "BUY + STORE", "#1E7B4A",
+			        "LOCK CONTRACT", "#2E8B57",
+			        "USE STOCK", "#E67E22",
+			        "SUBSTITUTE", "#C0392B",
+			        "BUY SPOT", "#EFE6D6",
+			        BLANK ()
+			    )
+		displayFolder: 8 Decision desk
+		lineageTag: ecb3ca47-5366-4722-b06d-cb7f992d3a92
+
+	measure 'Action Font Colour' = IF ( [Action Call] = "BUY SPOT", "#4A2C17", "#FFFFFF" )
+		displayFolder: 8 Decision desk
+		lineageTag: 67832528-f04d-4855-af8c-94d180e8f4af
+
+	measure 'Action This Month' =
+			VAR d = [Status Date]
+			RETURN CALCULATE ( [Action Call], REMOVEFILTERS ( dim_date ), dim_date[month_no] = MONTH ( d ) )
+		displayFolder: 8 Decision desk
+		lineageTag: 08c2713c-042d-479b-9540-78f744e25593
+
+	measure 'Next Month Call' =
+			VAR d = EDATE ( [Status Date], 1 )
+			RETURN FORMAT ( d, "mmm" ) & ": " & CALCULATE ( [Action Call], REMOVEFILTERS ( dim_date ), dim_date[month_no] = MONTH ( d ) )
+		displayFolder: 8 Decision desk
+		lineageTag: 13b658a0-ec2d-48f6-8560-b4e862102daa
+
+	measure 'Status Alert (per veg)' =
+			VAR d = CALCULATE ( MAX ( fact_national_daily[date] ), REMOVEFILTERS ( dim_date ) )
+			RETURN CALCULATE ( [Alert Level], REMOVEFILTERS ( dim_date ), dim_date[year] = YEAR ( d ), dim_date[month_no] = MONTH ( d ) )
+		displayFolder: 8 Decision desk
+		lineageTag: cf4bf95d-de5b-4256-8f93-1a976f1fb102
+
+	measure 'Status Colour (per veg)' =
+			VAR d = CALCULATE ( MAX ( fact_national_daily[date] ), REMOVEFILTERS ( dim_date ) )
+			RETURN CALCULATE ( [Alert Colour], REMOVEFILTERS ( dim_date ), dim_date[year] = YEAR ( d ), dim_date[month_no] = MONTH ( d ) )
+		displayFolder: 8 Decision desk
+		lineageTag: 90afd858-c173-4109-9527-439765ccd5c3
+
+	measure 'Best Source (last 3 yrs)' =
+			VAR d = CALCULATE ( MAX ( fact_national_daily[date] ), REMOVEFILTERS ( dim_date ) )
+			RETURN CALCULATE ( [Best Source State], REMOVEFILTERS ( dim_date ), dim_date[year] >= YEAR ( d ) - 2 )
+		displayFolder: 8 Decision desk
+		lineageTag: 3bb0a027-9af4-459a-a36a-2dccbe198df1
+
+	measure 'Shock Odds Note' =
+			"AMBER means a " & FORMAT ( [Trigger Hit Rate %], "0%" ) & " chance of a full shock within 8 weeks (vs "
+			    & FORMAT ( [Base Shock Rate %], "0%" ) & " normally)"
+		displayFolder: 8 Decision desk
+		lineageTag: 587ec540-b48b-4983-9724-92109e200fd3
+
+	column Measures
+		dataType: string
+		isHidden
+		lineageTag: 7a6e259e-ff28-4133-b693-aa2ed126e768
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Measures]
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Measures", BLANK () )
+
+	annotation PBI_Id = d36965ce8ee246b4a5fc573ce6285ee9
+

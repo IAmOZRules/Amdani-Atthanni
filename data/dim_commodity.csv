@@ -1,0 +1,4 @@
+commodity_id,vegetable,storable,typical_storage_months
+23,Onion,Yes,5
+24,Potato,Yes,8
+78,Tomato,No,0

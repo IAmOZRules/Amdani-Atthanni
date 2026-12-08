@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\shrey\Desktop\SPJIMR Stuff\Acads\Term 2\Data Visualization\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5c20dc7e-454e-4d50-85ba-e74e171726a3
+
+	annotation PBI_ResultType = Text
+

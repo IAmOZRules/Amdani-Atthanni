@@ -1,0 +1,24 @@
+table 'Storage loss %'
+	lineageTag: 9863a355-a4c2-42f8-bd4a-884050b99b8f
+
+	column 'Storage loss %'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b8bac28-8d3c-4871-b01c-18479eb10d83
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Storage loss %]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Storage loss %' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 1 ), "Storage loss %", [Value] )
+
+	annotation PBI_Id = 28dd6846b60546ba8b74af8b920ef297
+

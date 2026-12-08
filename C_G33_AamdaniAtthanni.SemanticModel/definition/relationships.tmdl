@@ -1,0 +1,28 @@
+relationship caae885c-b22c-4482-972c-ec5f7acec137
+	fromColumn: fact_national_daily.date
+	toColumn: dim_date.date
+
+relationship 28a6be4c-09b1-48a7-a2ec-39b7ec4c3463
+	fromColumn: fact_national_daily.commodity_id
+	toColumn: dim_commodity.commodity_id
+
+relationship fb83c8ac-8a78-493e-bb6b-9451705f9b05
+	fromColumn: fact_state_daily.date
+	toColumn: dim_date.date
+
+relationship 14f79006-fc92-442d-84b5-c0581299068c
+	fromColumn: fact_state_daily.commodity_id
+	toColumn: dim_commodity.commodity_id
+
+relationship 37a9324c-80e6-41fc-9eed-2f36a9f2bb97
+	fromColumn: fact_state_daily.state_id
+	toColumn: dim_state.state_id
+
+relationship fb0c2bc3-07f3-4c6e-973a-4a0da6e86af6
+	fromColumn: fact_weekly_signal.week_start
+	toColumn: dim_date.date
+
+relationship ba47d38e-10d9-4954-a209-14badb3bd6ef
+	fromColumn: fact_weekly_signal.commodity_id
+	toColumn: dim_commodity.commodity_id
+

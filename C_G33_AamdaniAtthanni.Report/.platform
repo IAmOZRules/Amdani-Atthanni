@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "C_G33_AamdaniAtthanni"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "faec4dc6-89f8-4852-a873-a22ebef98b02"
+  }
+}

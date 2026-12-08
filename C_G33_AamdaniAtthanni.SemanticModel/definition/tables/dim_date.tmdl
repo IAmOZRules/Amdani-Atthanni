@@ -1,0 +1,128 @@
+table dim_date
+	lineageTag: 6fb8f503-2ada-4021-bf8b-922fc9b348e6
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: a67c2cd0-655c-4fb0-a6ab-0cdc5df485cf
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: eb3dc6be-af2f-4d6b-9267-cb3d75c95000
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 03756456-0992-4fc4-b66f-a8fcd80bdcb8
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: string
+		lineageTag: 9de6e25b-db6d-42c2-a1b9-46409ec72c26
+		summarizeBy: none
+		sourceColumn: month
+		sortByColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: string
+		lineageTag: ec9f4e45-2b3a-4877-943f-0f3ef3aa1de9
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 924d8586-03d7-443c-9bd8-ddb11885ffba
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = User
+
+	column season
+		dataType: string
+		lineageTag: ae50a2ea-5541-4b84-97c5-837084ef1e7b
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = User
+
+	column arrivals_reported
+		dataType: string
+		lineageTag: be31858e-164c-4c26-93a8-ee5b9c2e90c6
+		summarizeBy: none
+		sourceColumn: arrivals_reported
+
+		annotation SummarizationSetBy = User
+
+	column arrival_month_complete
+		dataType: string
+		lineageTag: dbde1698-7286-425a-8a3e-55c1b613fa2a
+		summarizeBy: none
+		sourceColumn: arrival_month_complete
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: fc617e41-7750-4b0c-9bbc-e3a42508efa8
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column ym_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e2f813d2-cc2b-494e-bd38-5561fa407b13
+		summarizeBy: none
+		sourceColumn: ym_key
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: 5e5115e8-e8b8-4bf7-8cc0-6b5762dd1efa
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: ym_key
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"year", Int64.Type}, {"month_no", Int64.Type}, {"month", type text}, {"quarter", type text}, {"week_of_year", Int64.Type}, {"season", type text}, {"arrivals_reported", type text}, {"arrival_month_complete", type text}}, "en-US"),
+				    #"Added month_start" = Table.AddColumn(#"Changed Type", "month_start", each Date.StartOfMonth([date]), type date),
+				    #"Added ym_key" = Table.AddColumn(#"Added month_start", "ym_key", each [year]*100+[month_no], Int64.Type),
+				    #"Added year_month" = Table.AddColumn(#"Added ym_key", "year_month", each Date.ToText([date], "MMM yyyy", "en-US"), type text)
+				in
+				    #"Added year_month"
+
+	annotation PBI_ResultType = Table
+

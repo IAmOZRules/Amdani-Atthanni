@@ -1,0 +1,37 @@
+state_id,state,region
+1,Jammu & Kashmir,North
+2,Himachal Pradesh,North
+3,Punjab,North
+4,Chandigarh,North
+5,Uttarakhand,North
+6,Haryana,North
+7,NCT of Delhi,North
+8,Rajasthan,North
+9,Uttar Pradesh,North
+10,Bihar,East
+11,Sikkim,North-East
+12,Arunachal Pradesh,North-East
+13,Nagaland,North-East
+14,Manipur,North-East
+15,Mizoram,North-East
+16,Tripura,North-East
+17,Meghalaya,North-East
+18,Assam,North-East
+19,West Bengal,East
+20,Jharkhand,East
+21,Odisha,East
+22,Chhattisgarh,Central
+23,Madhya Pradesh,Central
+24,Gujarat,West
+25,Daman & Diu,West
+26,Dadra & Nagar Haveli,West
+27,Maharashtra,West
+28,Andhra Pradesh,South
+29,Karnataka,South
+30,Goa,West
+31,Lakshadweep,South
+32,Kerala,South
+33,Tamil Nadu,South
+34,Puducherry,South
+35,Andaman & Nicobar Islands,East
+36,Telangana,South
