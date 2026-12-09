@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "pgWhere",
   "displayName": "Where to Buy",
   "displayOption": "FitToPage",
@@ -47,5 +47,67 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "713623b303cd63dda700",
+      "target": "03ffc51ea3ababf2907f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "62f1149dcefe379a01e2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "9202d21d97649fd98b2c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "7aa4a6197e2f2ce8a1eb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "whereBackupSource",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "8532504803deb56d7aa9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "dynWhereObservation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "oiaInsightWhere",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "dynWhereAction",
+      "type": "NoFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "2f83d3fedaf2bc3e69d6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "c5a333de1bbb700889ca",
+      "type": "DataFilter"
+    },
+    {
+      "source": "713623b303cd63dda700",
+      "target": "dynWhereHeader",
+      "type": "NoFilter"
+    }
+  ]
 }

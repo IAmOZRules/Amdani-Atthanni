@@ -3,7 +3,7 @@
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
 
 **Status (8 Dec):**
-- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail).
+- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail), B5 (state map).
 - **Resolved:** B9 (numbers checked; no change needed).
 - **Reworked:** B20 (Aaj Kya Karein? layout).
 - **Everything else:** open.
@@ -49,7 +49,7 @@ Severity:
 ### Kahan Se? (Q2, sourcing)
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
-| B5 | Must | The proposal lists a **State map**. The report has none. | Add a map of states coloured by price vs national average, with drill-through to State Detail. Two options: **Filled map** with `dim_state[map_location]`, or **Shape map** with an India-states TopoJSON (more reliable for Indian state names). | Filled map: turn on "Use Map and Filled Map visuals" (Options > Security). Shape map: preview feature, turn on in Options > Preview features, then load an India states TopoJSON file. |
+| B5 | **Done** | **Done 9 Dec.** On Where to Buy, the "State price vs national average" bar chart was replaced by a Shape map (India states TopoJSON, current boundaries incl. Telangana; source file in `maps/india_states.json`, names matched to `dim_state`). States are coloured by `State Map Colour`: five muted steps from 15%+ cheaper to 15%+ dearer than national, near-white for states with under 1% of arrivals, with a colour key on the map. Hover shows price vs national, landed price and arrival share; right-click drills through to State Detail. Map clicks no longer filter the other visuals (interactions set to None). Needs the Shape map preview feature switched on in Desktop (add to D2 hand-in notes). Original finding: | The proposal lists a **State map**. The report has none. | Add a map of states coloured by price vs national average, with drill-through to State Detail. Two options: **Filled map** with `dim_state[map_location]`, or **Shape map** with an India-states TopoJSON (more reliable for Indian state names). | Filled map: turn on "Use Map and Filled Map visuals" (Options > Security). Shape map: preview feature, turn on in Options > Preview features, then load an India states TopoJSON file. |
 | B6 | **Done** | **Done 8 Dec.** New measure `Backup Source State`: the state with the second-lowest landed cost among major markets (1%+ of arrivals). It follows the vegetable, home state, freight and season pickers. On Where to Buy, the left column is now Best landed source, Backup source (2nd lowest landed cost) and Saving vs home-state price. The observation and recommendation name both states, e.g. "Source onion primarily from X, with Y qualified as the backup supplier". Original finding: | Q2 asks which states "can serve as **backup sources**". Decision 2 also says "which to hold as backup sources". The report shows only "Best source". | Add a rank column to the landed-cost table and a "Backup source" card (second-best landed price). Optionally a "Best in each season" matrix: season x vegetable, value = best state. | Card + table column; Matrix |
 | B7 | Should | The proposal calls it a "price-volatility **quadrant** chart". The scatter has no quadrant lines. | Add an average line on X (price) and on Y (CV). Label the bottom-left quadrant "Cheap & stable". | Scatter, Analytics pane |
 | B8 | Nice | `dim_state[region]` is a key variable (s.6) but isn't used anywhere | Region → state drill-down on the bar chart, or a region legend on the scatter. Otherwise drop it from s.6. | Existing visuals |
@@ -130,7 +130,7 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 1. ~~A1, B9~~ Done or resolved 8 Dec. Aaj Kya Karein? (B20) was reworked at the same time.
 2. ~~A5, B17, B3~~ Done 8 Dec.
 3. ~~D3, B15, B16, B2~~ Done 8 Dec.
-4. ~~B6, B12, B18~~ Done 8 Dec. B5 (map) still open, only if it replaces a visual.
+4. ~~B6, B12, B18~~ Done 8 Dec. ~~B5~~ Done 9 Dec: the map replaced the state bar chart.
 5. **A2-A6, B7, B10, B11, B13, B19, D5.** Context, caveats, decluttering.
 6. **B8, B14, B20, B21.** Scope decisions to settle as a group.
 7. **D1, D2, D4.** Packaging: .pbix, data zip, cleaning evidence.

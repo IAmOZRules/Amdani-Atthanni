@@ -21,19 +21,19 @@
                   {
                     "value": "Where to Buy",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   },
                   {
                     "value": "    KAHAN SE?",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9pt",
-                      "color": "#A5B4FC",
-                      "fontWeight": "bold"
+                      "color": "#a5b4fc"
                     }
                   }
                 ]

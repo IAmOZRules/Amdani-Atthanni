@@ -10,7 +10,7 @@
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "shapeMap",
     "query": {
       "queryState": {
         "Category": {
@@ -32,7 +32,7 @@
             }
           ]
         },
-        "Y": {
+        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -48,26 +48,39 @@
               "queryRef": "_Measures.State vs National %",
               "nativeQueryRef": "State vs National %",
               "displayName": "Price vs national average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Landed Price incl. Freight"
+                }
+              },
+              "queryRef": "_Measures.Landed Price incl. Freight",
+              "nativeQueryRef": "Landed Price incl. Freight",
+              "displayName": "Landed price incl. freight"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Arrival Share %"
+                }
+              },
+              "queryRef": "_Measures.Arrival Share %",
+              "nativeQueryRef": "Arrival Share %",
+              "displayName": "Share of national arrivals"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "State vs National %"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -78,30 +91,110 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#06B6D4'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "State Map Colour"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "labels": [
+      "shape": [
         {
           "properties": {
-            "show": {
+            "datasourceType": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'file_upload'"
                 }
               }
             },
-            "fontSize": {
+            "map": {
+              "geoJson": {
+                "type": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'packaged'"
+                    }
+                  }
+                },
+                "name": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'india_states.json'"
+                    }
+                  }
+                },
+                "content": {
+                  "expr": {
+                    "ResourcePackageItem": {
+                      "PackageName": "RegisteredResources",
+                      "PackageType": 1,
+                      "ItemName": "india_states8695746872886562.json"
+                    }
+                  }
+                }
+              }
+            },
+            "projectionEnum": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "'orthographic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "zoom": [
+        {
+          "properties": {
+            "manualZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "defaultColors": [
+        {
+          "properties": {
+            "borderThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -123,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'State price vs national average'"
+                  "Value": "'Where prices sit vs the national average'"
                 }
               }
             },
@@ -168,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'States with ≥1% of national arrivals · select a state for details'"
+                  "Value": "'Price vs national average · right-click a state for details'"
                 }
               }
             },
@@ -199,7 +292,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'State price vs national average. States with ≥1% of national arrivals · select a state for details'"
+                  "Value": "'Map of Indian states coloured by price versus the national average: green cheaper, red dearer, grey for states with under 1% of arrivals'"
                 }
               }
             }
@@ -208,57 +301,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "60a15d360eed6dfc1691",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Is Major Source"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "m",
-              "Entity": "_Measures",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 0,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "m"
-                        }
-                      },
-                      "Property": "Is Major Source"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "1L"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

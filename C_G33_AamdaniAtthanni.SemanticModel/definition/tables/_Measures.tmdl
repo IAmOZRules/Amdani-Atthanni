@@ -302,11 +302,6 @@ table _Measures
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: c91cbe8c-803f-4da6-9f2f-651eab9505ca
 
-	/// Secondary-axis maximum for the State Detail supply chart: highest monthly index plus headroom for its label
-	measure 'Supply Index Axis Max' = MAXX ( VALUES ( dim_date[month] ), [State Avg Seasonal Index] ) * 1.12
-		formatString: 0.00
-		displayFolder: 3 Q2 Where to buy
-
 	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 250 )
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
@@ -1265,6 +1260,28 @@ table _Measures
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 8a8a8194-eb8f-4803-8c7e-06159de0687a
+
+	/// Secondary-axis maximum for the State Detail supply chart: highest monthly index plus headroom for its label
+	measure 'Supply Index Axis Max' = MAXX ( VALUES ( dim_date[month] ), [State Avg Seasonal Index] ) * 1.12
+		formatString: 0.00
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 42019c7f-d04a-41c3-909c-23a4ee016ec6
+
+	/// Map fill on Where to Buy: green = cheaper than national, red = dearer, by 5% / 15% steps; grey for small markets
+	measure 'State Map Colour' =
+			VAR v = [State vs National %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ) || [Is Major Source] = 0, "#F3F4F6",
+			        v <= -0.15, "#4FA88A",
+			        v <= -0.05, "#B5DECF",
+			        v < 0.05, "#CBD5E1",
+			        v < 0.15, "#F3C1C1",
+			        "#D97C7C"
+			    )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 6653b93a-c034-4604-8928-ad59468fb99d
 
 	column Measures
 		dataType: string
