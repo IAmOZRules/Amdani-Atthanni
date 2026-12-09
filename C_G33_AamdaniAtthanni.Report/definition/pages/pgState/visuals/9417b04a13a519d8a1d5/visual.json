@@ -110,6 +110,25 @@
               "displayName": "State, 12-month average"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Daily Spread %"
+                }
+              },
+              "queryRef": "_Measures.Avg Daily Spread %",
+              "nativeQueryRef": "Avg Daily Spread %",
+              "displayName": "State daily spread (max − min)"
+            }
+          ]
         }
       },
       "sortDefinition": {

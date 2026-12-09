@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "78c5e4db6d116df86d8f",
   "position": {
-    "x": 376,
-    "y": 92,
-    "z": 2000,
+    "x": 380,
+    "y": 206,
+    "z": 30101,
     "height": 67,
-    "width": 200,
+    "width": 188,
     "tabOrder": 2000
   },
   "visual": {
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tomato kg / kitchen / day'"
+                  "Value": "'Tomato kg'"
                 }
               }
             },
@@ -163,5 +163,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

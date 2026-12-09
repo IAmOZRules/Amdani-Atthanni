@@ -139,7 +139,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Extra cost of shocks (all TOP)": {
+			          "Extra cost": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -868,7 +868,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Share of TOP spend": {
+			          "Share of spend": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -952,7 +952,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Risk buffer per kitchen-day": {
+			          "Per kitchen-day": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1961,19 +1961,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Shock Length Summary"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Shock length, selected vegetable": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.state_vs_national_volatility": {
 			      "Definition": {
@@ -2037,6 +2025,100 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "State, 12-month average": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.avg_daily_spread_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Avg Daily Spread %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Daily spread": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "State daily spread (max − min)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.escalation_triggers": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Escalation Triggers"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Escalation triggers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.shock_length_typical": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Shock Length Typical"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Typical shock": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.arrivals_vs_norm_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Arrivals vs Norm Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Arrivals vs norm": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

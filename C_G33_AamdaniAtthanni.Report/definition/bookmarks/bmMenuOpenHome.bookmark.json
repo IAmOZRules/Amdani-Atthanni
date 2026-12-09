@@ -9,7 +9,8 @@
       "sbNavHome",
       "sbCollapseHome",
       "sbRailHome",
-      "sbMenuHome"
+      "sbMenuHome",
+      "sbSourceHome"
     ],
     "suppressData": true
   },
@@ -53,6 +54,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "sbSourceHome": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           }
         }

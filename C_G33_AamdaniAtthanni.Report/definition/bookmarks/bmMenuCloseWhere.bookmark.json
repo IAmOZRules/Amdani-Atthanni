@@ -9,7 +9,8 @@
       "sbMenuWhere",
       "sbPanelWhere",
       "sbNavWhere",
-      "sbCollapseWhere"
+      "sbCollapseWhere",
+      "sbSourceWhere"
     ],
     "suppressData": true
   },
@@ -52,6 +53,15 @@
           "sbCollapseWhere": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbSourceWhere": {
+            "singleVisual": {
+              "visualType": "textbox",
               "objects": {},
               "display": {
                 "mode": "hidden"

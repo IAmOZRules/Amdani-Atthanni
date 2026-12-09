@@ -37,6 +37,14 @@
         "bmMenuCloseState",
         "bmMenuOpenState"
       ]
+    },
+    {
+      "name": "grpCostSettings",
+      "displayName": "Kitchen settings",
+      "children": [
+        "bmCostSettingsOpen",
+        "bmCostSettingsClose"
+      ]
     }
   ]
 }

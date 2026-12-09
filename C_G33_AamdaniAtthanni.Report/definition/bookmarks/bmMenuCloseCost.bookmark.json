@@ -9,7 +9,8 @@
       "sbMenuCost",
       "sbPanelCost",
       "sbNavCost",
-      "sbCollapseCost"
+      "sbCollapseCost",
+      "sbSourceCost"
     ],
     "suppressData": true
   },
@@ -52,6 +53,15 @@
           "sbCollapseCost": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbSourceCost": {
+            "singleVisual": {
+              "visualType": "textbox",
               "objects": {},
               "display": {
                 "mode": "hidden"

@@ -9,7 +9,8 @@
       "sbMenuState",
       "sbPanelState",
       "sbNavState",
-      "sbCollapseState"
+      "sbCollapseState",
+      "sbSourceState"
     ],
     "suppressData": true
   },
@@ -52,6 +53,15 @@
           "sbCollapseState": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbSourceState": {
+            "singleVisual": {
+              "visualType": "textbox",
               "objects": {},
               "display": {
                 "mode": "hidden"

@@ -9,7 +9,8 @@
       "sbNavCost",
       "sbCollapseCost",
       "sbRailCost",
-      "sbMenuCost"
+      "sbMenuCost",
+      "sbSourceCost"
     ],
     "suppressData": true
   },
@@ -53,6 +54,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "sbSourceCost": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           }
         }

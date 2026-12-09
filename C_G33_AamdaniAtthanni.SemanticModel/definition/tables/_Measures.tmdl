@@ -67,7 +67,11 @@ table _Measures
 	/// Blank (not -100%) in months with no arrival data
 	measure 'Arrivals vs Norm %' =
 			VAR n = [Arrivals Norm per Day (t)]
-			RETURN IF ( NOT ISBLANK ( n ), DIVIDE ( [Arrivals per Day (t)], n ) - 1 )
+			VAR a = [Arrivals per Day (t)]
+			VAR partMonth =
+			    HASONEVALUE ( dim_date[ym_key] )
+			        && CALCULATE ( COUNTROWS ( dim_date ), dim_date[arrival_month_complete] = "No" ) > 0
+			RETURN IF ( NOT ISBLANK ( n ) && NOT ISBLANK ( a ) && NOT partMonth, DIVIDE ( a, n ) - 1 )
 		formatString: +0%;-0%;0%
 		displayFolder: 0 Core
 		lineageTag: ce8c5b99-66a6-4927-b056-b9bf7f1bc304
@@ -1282,6 +1286,84 @@ table _Measures
 			    )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 6653b93a-c034-4604-8928-ad59468fb99d
+
+	/// Tooltip text: arrivals vs norm, or a note when the month's arrivals were not (fully) reported
+	measure 'Arrivals vs Norm Txt' =
+			VAR missing =
+			    HASONEVALUE ( dim_date[ym_key] )
+			        && CALCULATE ( COUNTROWS ( dim_date ), dim_date[arrival_month_complete] = "No" ) > 0
+			RETURN IF ( missing, "Not reported", FORMAT ( [Arrivals vs Norm %], "+0%;-0%;0%" ) )
+		displayFolder: 0 Core
+		lineageTag: ac5d8f8c-74d5-4a7d-8e16-d2bd57d730ac
+
+	/// B13: times the price stayed 50%+ above its seasonal norm for 2+ consecutive weeks (escalation clause trigger)
+	measure 'Escalation Triggers' = SUM ( fact_weekly_signal[escalation_trigger] ) + 0
+		formatString: 0
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 0a0f0d84-7dae-486d-81a8-8a751570d4db
+
+	/// B19: average daily price spread, (max - min) / modal, across state mandi records
+	measure 'Avg Daily Spread %' =
+			AVERAGEX (
+			    FILTER ( fact_state_daily, fact_state_daily[modal_price] > 0 && NOT ISBLANK ( fact_state_daily[max_price] ) ),
+			    DIVIDE ( fact_state_daily[max_price] - fact_state_daily[min_price], fact_state_daily[modal_price] )
+			)
+		formatString: 0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: afcd124a-0767-4b5d-832e-53a5cbe4b103
+
+	/// B7: average price across major source states (scatter reference line)
+	measure 'Major State Avg Price' = AVERAGEX ( FILTER ( VALUES ( dim_state[state] ), [Is Major Source] = 1 ), [State Avg Price (₹/qtl)] )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 117f4434-cfe5-47a7-a122-bf1fb8c12a57
+
+	/// B7: average volatility across major source states (scatter reference line)
+	measure 'Major State Avg CV' = AVERAGEX ( FILTER ( VALUES ( dim_state[state] ), [Is Major Source] = 1 ), [State Volatility (CV)] )
+		formatString: 0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 7fc090fa-8af0-408a-ac93-bf2e992c23da
+
+	/// D5: label for the Kitchen settings button on Cost of Shocks
+	measure 'Kitchen Settings Txt' = "⚙  Adjust kitchen setup (" & [Outlets Value] & " kitchens)  ›"
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: b20d6d7f-3c14-465e-ad2b-9de255495e02
+
+	/// A6: years with price data in the current selection
+	measure 'Years in View' = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ) )
+		formatString: 0
+		displayFolder: 9 Story text
+		lineageTag: 2d1261ec-fe04-4eed-aba1-3abba24c17c0
+
+	/// A6 / B10 reference label: sample behind the hit rate
+	measure 'Ref Trigger Sample' = FORMAT ( [Trigger Hits], "0" ) & " of " & FORMAT ( [Trigger Weeks], "0" ) & " triggers"
+		displayFolder: 9 Story text
+		lineageTag: ef47a4cf-097c-451a-9fed-a4211fa7f2d6
+
+	/// A6 reference label: shock days per year
+	measure 'Ref Shock Days per Year' = "≈ " & FORMAT ( DIVIDE ( [Shock Days], [Years in View] ), "0" ) & " a year"
+		displayFolder: 9 Story text
+		lineageTag: 79e134c3-49fb-4533-b34c-9afb21a611ee
+
+	/// A6 reference label: extra cost per year
+	measure 'Ref Extra Cost per Year' = "≈ ₹" & FORMAT ( DIVIDE ( [Extra Cost (₹ cr)], [Years in View] ), "0.00" ) & " cr a year"
+		displayFolder: 9 Story text
+		lineageTag: 5d96b323-7211-4fca-b669-be32910d96a3
+
+	/// A6 reference label: total spend the shock share is taken from
+	measure 'Ref Total Spend' = "of ₹" & FORMAT ( [Spend (₹ cr)], "#,0" ) & " cr total spend"
+		displayFolder: 9 Story text
+		lineageTag: 48cc7b1c-ee13-4ffe-853b-593a38dc650e
+
+	/// Median shock length as short card text, e.g. "4.5 wks"
+	measure 'Shock Length Typical' = VAR m = [Median Shock Length (wks)] RETURN IF ( NOT ISBLANK ( m ), FORMAT ( m, IF ( INT ( m ) = m, "0", "0.0" ) ) & " wks" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 012ebf31-647c-44a2-b01c-bbe9a55e8945
+
+	/// Reference label for the shock length card
+	measure 'Ref Longest Shock' = "longest " & FORMAT ( [Longest Shock (wks)], "0" ) & " wks"
+		displayFolder: 9 Story text
+		lineageTag: ad7f646c-a539-4dbc-b8f3-de5863c00ba2
 
 	column Measures
 		dataType: string

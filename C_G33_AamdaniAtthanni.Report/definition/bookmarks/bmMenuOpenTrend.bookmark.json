@@ -9,7 +9,8 @@
       "sbNavTrend",
       "sbCollapseTrend",
       "sbRailTrend",
-      "sbMenuTrend"
+      "sbMenuTrend",
+      "sbSourceTrend"
     ],
     "suppressData": true
   },
@@ -53,6 +54,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "sbSourceTrend": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           }
         }

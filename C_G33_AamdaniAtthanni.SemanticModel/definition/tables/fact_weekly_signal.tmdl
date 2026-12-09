@@ -160,6 +160,17 @@ table fact_weekly_signal
 		lineageTag: 1f84eacf-f013-473e-a812-398cd8a5de6a
 		summarizeBy: none
 
+	/// 1 in the week a RED run (price 50%+ above norm) reaches 2 consecutive weeks: the escalation clause trigger
+	column escalation_trigger =
+			VAR c = fact_weekly_signal[commodity_id]
+			VAR w = fact_weekly_signal[week_start]
+			VAR p1 = LOOKUPVALUE ( fact_weekly_signal[price_vs_norm], fact_weekly_signal[commodity_id], c, fact_weekly_signal[week_start], w - 7 )
+			VAR p2 = LOOKUPVALUE ( fact_weekly_signal[price_vs_norm], fact_weekly_signal[commodity_id], c, fact_weekly_signal[week_start], w - 14 )
+			RETURN IF ( fact_weekly_signal[price_vs_norm] >= 0.5 && p1 >= 0.5 && NOT ( p2 >= 0.5 ), 1, 0 )
+		formatString: 0
+		lineageTag: 33b22c93-ccd5-43fe-ae2d-90eebec2aa98
+		summarizeBy: sum
+
 	partition fact_weekly_signal = m
 		mode: import
 		source =

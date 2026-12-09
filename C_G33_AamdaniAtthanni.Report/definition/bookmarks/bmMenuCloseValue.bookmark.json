@@ -9,7 +9,8 @@
       "sbMenuValue",
       "sbPanelValue",
       "sbNavValue",
-      "sbCollapseValue"
+      "sbCollapseValue",
+      "sbSourceValue"
     ],
     "suppressData": true
   },
@@ -52,6 +53,15 @@
           "sbCollapseValue": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbSourceValue": {
+            "singleVisual": {
+              "visualType": "textbox",
               "objects": {},
               "display": {
                 "mode": "hidden"

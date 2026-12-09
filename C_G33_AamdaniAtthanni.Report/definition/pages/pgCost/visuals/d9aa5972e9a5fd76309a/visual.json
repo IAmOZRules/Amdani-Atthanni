@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "d9aa5972e9a5fd76309a",
   "position": {
-    "x": 582,
-    "y": 92,
-    "z": 3000,
+    "x": 576,
+    "y": 206,
+    "z": 30102,
     "height": 67,
-    "width": 200,
+    "width": 188,
     "tabOrder": 3000
   },
   "visual": {
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onion & potato kg / kitchen / day'"
+                  "Value": "'Onion & potato kg'"
                 }
               }
             },
@@ -163,5 +163,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

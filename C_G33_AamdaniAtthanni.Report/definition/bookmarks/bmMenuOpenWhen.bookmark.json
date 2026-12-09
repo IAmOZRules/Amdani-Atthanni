@@ -9,7 +9,8 @@
       "sbNavWhen",
       "sbCollapseWhen",
       "sbRailWhen",
-      "sbMenuWhen"
+      "sbMenuWhen",
+      "sbSourceWhen"
     ],
     "suppressData": true
   },
@@ -53,6 +54,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "sbSourceWhen": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           }
         }

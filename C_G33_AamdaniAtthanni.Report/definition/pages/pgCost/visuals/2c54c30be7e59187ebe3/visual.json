@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "2c54c30be7e59187ebe3",
   "position": {
-    "x": 170,
-    "y": 92,
-    "z": 1000,
+    "x": 184,
+    "y": 206,
+    "z": 30100,
     "height": 67,
-    "width": 200,
+    "width": 188,
     "tabOrder": 1000
   },
   "visual": {
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kitchens (outlets)'"
+                  "Value": "'Kitchens'"
                 }
               }
             },
@@ -163,5 +163,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

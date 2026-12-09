@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Arrivals vs Norm %"
+                  "Property": "Arrivals vs Norm Txt"
                 }
               },
-              "queryRef": "_Measures.Arrivals vs Norm %",
-              "nativeQueryRef": "Arrivals vs Norm %",
+              "queryRef": "_Measures.Arrivals vs Norm Txt",
+              "nativeQueryRef": "Arrivals vs Norm Txt",
               "displayName": "Arrivals vs norm"
             }
           ]
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },

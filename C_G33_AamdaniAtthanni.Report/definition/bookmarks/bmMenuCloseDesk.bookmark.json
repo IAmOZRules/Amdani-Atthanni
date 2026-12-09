@@ -9,7 +9,8 @@
       "sbMenuDesk",
       "sbPanelDesk",
       "sbNavDesk",
-      "sbCollapseDesk"
+      "sbCollapseDesk",
+      "sbSourceDesk"
     ],
     "suppressData": true
   },
@@ -52,6 +53,15 @@
           "sbCollapseDesk": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sbSourceDesk": {
+            "singleVisual": {
+              "visualType": "textbox",
               "objects": {},
               "display": {
                 "mode": "hidden"

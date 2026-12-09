@@ -9,7 +9,8 @@
       "sbNavCase",
       "sbCollapseCase",
       "sbRailCase",
-      "sbMenuCase"
+      "sbMenuCase",
+      "sbSourceCase"
     ],
     "suppressData": true
   },
@@ -53,6 +54,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "sbSourceCase": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           }
         }

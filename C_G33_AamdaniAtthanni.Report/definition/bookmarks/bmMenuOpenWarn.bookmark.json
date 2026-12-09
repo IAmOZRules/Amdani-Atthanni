@@ -9,7 +9,8 @@
       "sbNavWarn",
       "sbCollapseWarn",
       "sbRailWarn",
-      "sbMenuWarn"
+      "sbMenuWarn",
+      "sbSourceWarn"
     ],
     "suppressData": true
   },
@@ -53,6 +54,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "sbSourceWarn": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           }
         }
