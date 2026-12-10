@@ -40,7 +40,8 @@ table _Measures
 
 	measure 'Price vs Norm %' =
 			VAR n = [Seasonal Norm Price]
-			RETURN IF ( NOT ISBLANK ( n ), DIVIDE ( [Avg Price (₹/qtl)], n ) - 1 )
+			VAR pr = [Avg Price (₹/qtl)]
+			RETURN IF ( NOT ISBLANK ( n ) && NOT ISBLANK ( pr ), DIVIDE ( pr, n ) - 1 )
 		formatString: +0%;-0%;0%
 		displayFolder: 0 Core
 		lineageTag: e7c23dcd-89a4-4adf-9da7-760e4ceecade
@@ -416,7 +417,7 @@ table _Measures
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 9db1686d-a61b-464d-8c87-f64f072304b2
 
-	measure 'Wk Arrivals vs Norm %' = AVERAGE ( fact_weekly_signal[arrivals_vs_norm] )
+	measure 'Wk Arrivals vs Norm %' = ROUND ( AVERAGE ( fact_weekly_signal[arrivals_vs_norm] ), 2 )
 		formatString: +0%;-0%;0%
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 9660d687-ac57-4ac9-ac5a-1cee916e26e7
@@ -1446,6 +1447,73 @@ table _Measures
 	measure 'Use In Border Colour' = IF ( [Storage Input Error], "#DC2626", "#FFFFFF" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 63f499e3-4d39-4881-9603-8833f8b7da59
+
+	/// Shaded band on the Early Warning chart: full height in months with a shock week, 0 otherwise
+	measure 'Warn Shock Band' =
+			VAR p = [Price vs Norm %]
+			VAR inShock = CALCULATE ( SUM ( fact_weekly_signal[in_shock] ) ) > 0
+			VAR peak = MAXX ( ALLSELECTED ( dim_date[month_start] ), [Price vs Norm %] )
+			RETURN IF ( NOT ISBLANK ( p ), IF ( inShock, MAX ( peak * 1.05, 0.6 ), 0 ) )
+		formatString: +0%;-0%;0%
+		displayFolder: 4 Q3 Early warning
+		lineageTag: c2467e71-b39c-4c0c-a720-e134e0aa5c91
+
+	/// Dot on the price line in months with an AMBER trigger week
+	measure 'Warn Trigger Marker' = IF ( CALCULATE ( SUM ( fact_weekly_signal[is_trigger_week] ) ) > 0, [Price vs Norm %] )
+		formatString: +0%;-0%;0%
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 29aea1df-18f7-4642-8abc-a29ed43850e3
+
+	/// Takeaway title for the Early Warning chart
+	measure 'Txt Warn Chart Title' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
+			VAR w = [Median Warning Weeks]
+			RETURN
+			    IF (
+			        ISBLANK ( w ),
+			        v & ": AMBER crossings and the shocks that followed",
+			        v & ": crossing AMBER gave about " & FORMAT ( w, "0" ) & IF ( w = 1, " week", " weeks" ) & " of warning before a shock"
+			    )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 6c428ba1-36a7-48d1-9cee-8c3daeea5bfc
+
+	/// Trigger log: did a shock (+50%) follow within 8 weeks
+	measure 'Trigger Outcome Txt' = IF ( [Trigger Weeks] > 0, IF ( [Trigger Hits] > 0, "Yes", "No" ) )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: f1c3d3c0-b5cb-405a-99bf-f4d00b1a53f1
+
+	/// Red when a shock followed, green when it did not
+	measure 'Trigger Outcome Colour' = SWITCH ( [Trigger Outcome Txt], "Yes", "#DC2626", "No", "#047857" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 5bac7a3f-6787-43bc-ae82-2f6b080a264b
+
+	/// Green when AMBER at least doubles the shock odds
+	measure 'Odds Uplift Colour' =
+			VAR x = [Trigger Odds Multiplier]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x >= 2, "#047857", "#B45309" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 63d766b2-0b5f-4117-b598-b9f92c3629b9
+
+	/// Green at 2+ weeks of warning, amber below
+	measure 'Lead Time Colour' =
+			VAR w = [Median Warning Weeks]
+			RETURN SWITCH ( TRUE (), ISBLANK ( w ), "#475569", w >= 2, "#047857", "#B45309" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: 228e3fc1-62aa-411c-aa52-4b400e326a72
+
+	/// Trigger log: red at RED (+50%), amber at AMBER (+20%)
+	measure 'Wk Price Colour' =
+			VAR x = [Wk Price vs Norm %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x >= 0.5, "#DC2626", x >= 0.2, "#B45309", "#475569" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: ba381682-8975-4004-8f65-7102135d9692
+
+	/// Trigger log: red when arrivals are 10%+ below norm (supply squeeze), green when 10%+ above
+	measure 'Wk Arrivals Colour' =
+			VAR x = [Wk Arrivals vs Norm %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x <= -0.1, "#DC2626", x >= 0.1, "#047857", "#475569" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: a5a8169a-d66d-482d-82cc-f527be4499d5
 
 	column Measures
 		dataType: string

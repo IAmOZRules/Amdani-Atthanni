@@ -45,6 +45,14 @@
         "bmCostSettingsOpen",
         "bmCostSettingsClose"
       ]
+    },
+    {
+      "name": "grpWarnLog",
+      "displayName": "Trigger log",
+      "children": [
+        "bmWarnLogOpen",
+        "bmWarnLogClose"
+      ]
     }
   ]
 }

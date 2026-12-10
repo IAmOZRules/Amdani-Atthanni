@@ -6,11 +6,11 @@
     "y": 195,
     "z": 7000,
     "height": 523,
-    "width": 760,
+    "width": 1260,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "dim_date"
                     }
                   },
-                  "Property": "year_month"
+                  "Property": "month_start"
                 }
               },
-              "queryRef": "dim_date.year_month",
-              "nativeQueryRef": "year_month",
+              "queryRef": "dim_date.month_start",
+              "nativeQueryRef": "month_start",
               "active": true
             }
           ]
@@ -42,17 +42,13 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Arrivals vs Norm %"
+                  "Property": "Warn Shock Band"
                 }
               },
-              "queryRef": "_Measures.Arrivals vs Norm %",
-              "nativeQueryRef": "Arrivals vs Norm %",
-              "displayName": "Arrivals vs norm"
-            }
-          ]
-        },
-        "Y2": {
-          "projections": [
+              "queryRef": "_Measures.Warn Shock Band",
+              "nativeQueryRef": "Warn Shock Band",
+              "displayName": "Shock months (+50%)"
+            },
             {
               "field": {
                 "Measure": {
@@ -61,12 +57,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Price vs Norm %"
+                  "Property": "Arrivals vs Norm %"
                 }
               },
-              "queryRef": "_Measures.Price vs Norm %",
-              "nativeQueryRef": "Price vs Norm %",
-              "displayName": "Price vs norm"
+              "queryRef": "_Measures.Arrivals vs Norm %",
+              "nativeQueryRef": "Arrivals vs Norm %",
+              "displayName": "Arrivals vs norm"
             },
             {
               "field": {
@@ -97,6 +93,36 @@
               "queryRef": "_Measures.Red Line",
               "nativeQueryRef": "Red Line",
               "displayName": "RED (+50%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Price vs Norm %"
+                }
+              },
+              "queryRef": "_Measures.Price vs Norm %",
+              "nativeQueryRef": "Price vs Norm %",
+              "displayName": "Price vs norm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Warn Trigger Marker"
+                }
+              },
+              "queryRef": "_Measures.Warn Trigger Marker",
+              "nativeQueryRef": "Warn Trigger Marker",
+              "displayName": "AMBER trigger"
             }
           ]
         }
@@ -111,7 +137,7 @@
                     "Entity": "dim_date"
                   }
                 },
-                "Property": "year_month"
+                "Property": "month_start"
               }
             },
             "direction": "Ascending"
@@ -120,16 +146,272 @@
       }
     },
     "objects": {
-      "valueAxis": [
+      "categoryAxis": [
         {
           "properties": {
-            "secShow": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            },
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'straight'"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "strokeTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Warn Shock Band"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Arrivals vs Norm %"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.5D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Amber Line"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.5D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Red Line"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Price vs Norm %"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "strokeTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Warn Trigger Marker"
           }
         }
       ],
@@ -141,7 +423,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C7D2FE'"
+                      "Value": "'#FECACA'"
                     }
                   }
                 }
@@ -149,7 +431,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Arrivals vs Norm %"
+            "metadata": "_Measures.Warn Shock Band"
           }
         },
         {
@@ -159,7 +441,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F46E5'"
+                      "Value": "'#2BA59A'"
                     }
                   }
                 }
@@ -167,7 +449,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Price vs Norm %"
+            "metadata": "_Measures.Arrivals vs Norm %"
           }
         },
         {
@@ -205,6 +487,83 @@
           "selector": {
             "metadata": "_Measures.Red Line"
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4338CA'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Price vs Norm %"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D97706'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Warn Trigger Marker"
+          }
+        }
+      ],
+      "seriesLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Warn Shock Band"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Warn Trigger Marker"
+          }
         }
       ]
     },
@@ -221,8 +580,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Arrivals and price vs seasonal norm'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Warn Chart Title"
                 }
               }
             },
@@ -267,7 +631,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bars = arrivals · lines = price, with AMBER (+20%) and RED (+50%) thresholds'"
+                  "Value": "'Price vs its seasonal norm, monthly · shaded = shock months · amber dots = AMBER triggers · teal = arrivals vs norm (supply falls as prices rise)'"
                 }
               }
             },
@@ -325,7 +689,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrivals and price vs seasonal norm. Bars = arrivals · lines = price, with AMBER (+20%) and RED (+50%) thresholds'"
+                  "Value": "'Price vs seasonal norm by month, with AMBER and RED thresholds, shock months shaded, AMBER trigger months marked and arrivals vs norm in grey'"
                 }
               }
             }
