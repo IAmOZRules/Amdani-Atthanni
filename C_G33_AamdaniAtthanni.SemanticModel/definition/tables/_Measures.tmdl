@@ -615,7 +615,10 @@ table _Measures
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 9fc69b56-ccd1-4ecc-8fee-d410ea4917b5
 
-	measure 'Storage Gain %' = DIVIDE ( [Use Price], [Effective Stored Cost] ) - 1
+	measure 'Storage Gain %' =
+			VAR c = [Effective Stored Cost]
+			VAR u = [Use Price]
+			RETURN IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( u ), DIVIDE ( u, c ) - 1 )
 		formatString: +0%;-0%;0%
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 43ca53a4-72c0-4cdc-8c8e-4bae40d433dc
@@ -641,7 +644,13 @@ table _Measures
 
 	measure 'Storage Win Rate' =
 			VAR t = [Years Tested]
-			RETURN IF ( t > 0, [Years Storage Paid Off] & " of " & t & " years" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SELECTEDVALUE ( dim_commodity[storable] ) = "No", "Not storable",
+			        [Storage Input Error], "n/a",
+			        t > 0, ( [Years Storage Paid Off] + 0 ) & " of " & t & " years"
+			    )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 9ff12170-adde-48b1-a233-67846ec6e845
 
@@ -658,7 +667,7 @@ table _Measures
 			        TRUE (),
 			        ISBLANK ( st ), "Select one vegetable",
 			        st = "No", "Tomato cannot be stored. Lock fixed-price contracts in Feb–Apr.",
-			        ISBLANK ( [Months Held] ), "Use month must be after the buy month.",
+			        ISBLANK ( [Months Held] ), "Use in (month) must be after Buy in (month).",
 			        w >= 0.7, "Store 40–60% of peak need: storage paid off in most years.",
 			        w >= 0.5, "Store a small share only: results are mixed.",
 			        "Do not store for this window: it lost money in most years."
@@ -1364,6 +1373,79 @@ table _Measures
 	measure 'Ref Longest Shock' = "longest " & FORMAT ( [Longest Shock (wks)], "0" ) & " wks"
 		displayFolder: 9 Story text
 		lineageTag: ad7f646c-a539-4dbc-b8f3-de5863c00ba2
+
+	/// Average storage gain as text; n/a when the vegetable cannot be stored
+	measure 'Avg Storage Gain Txt' =
+			VAR g = [Avg Storage Gain %]
+			RETURN IF ( ISBLANK ( g ), "n/a", FORMAT ( g, "+0%;-0%;0%" ) )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 2f5d4a90-3b7a-4cc5-949a-ed389eab0a24
+
+	/// Short storage verdict that fits the card; full text stays in Storage Verdict
+	measure 'Storage Verdict Short' =
+			VAR st = SELECTEDVALUE ( dim_commodity[storable] )
+			VAR w = DIVIDE ( [Years Storage Paid Off], [Years Tested] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( st ), "Select one vegetable",
+			        st = "No", "Not storable. Contract in Feb–Apr",
+			        ISBLANK ( [Months Held] ), "Use in (month) must be after Buy in (month)",
+			        w >= 0.7, "Store 40–60% of peak need",
+			        w >= 0.5, "Store a small share only",
+			        "Do not store for this window"
+			    )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 73ed3477-ea4d-4ebb-a29e-4e4acc251171
+
+	/// Severity colour for the cost cards: red 15%+ of spend, amber 5-15%, green below
+	measure 'Shock Cost Colour' =
+			VAR s = [Shock Cost % of Spend]
+			RETURN SWITCH ( TRUE (), ISBLANK ( s ), "#475569", s >= 0.15, "#DC2626", s >= 0.05, "#B45309", "#047857" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 12c4aa7e-d901-4d1d-b2b9-d73532d92be8
+
+	/// Red above 6 weeks, amber 3-6, green below 3
+	measure 'Shock Length Colour' =
+			VAR l = [Median Shock Length (wks)]
+			RETURN SWITCH ( TRUE (), ISBLANK ( l ), "#475569", l > 6, "#DC2626", l >= 3, "#B45309", "#047857" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: d3638d68-eb1d-401d-b25d-8d9b27c76310
+
+	/// Red at one or more escalation triggers a year, amber below, green at none
+	measure 'Escalation Colour' =
+			VAR r = DIVIDE ( [Escalation Triggers], [Years in View] )
+			RETURN SWITCH ( TRUE (), [Escalation Triggers] = 0, "#047857", r >= 1, "#DC2626", "#B45309" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 591e41a1-2af2-49c0-b9ca-9e36cd2e6574
+
+	/// Storage win-rate colour: green 70%+ of years, amber 50-70%, red below
+	measure 'Storage Result Colour' =
+			VAR st = SELECTEDVALUE ( dim_commodity[storable] )
+			VAR w = DIVIDE ( [Years Storage Paid Off], [Years Tested] )
+			RETURN SWITCH ( TRUE (), [Storage Input Error], "#DC2626", st <> "Yes" || ISBLANK ( w ), "#475569", w >= 0.7, "#047857", w >= 0.5, "#B45309", "#DC2626" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: bfdfefdc-6631-4ea7-b1f6-c87be714da12
+
+	/// Green when storage gained on average, red when it lost
+	measure 'Storage Gain Card Colour' =
+			VAR g = [Avg Storage Gain %]
+			RETURN SWITCH ( TRUE (), [Storage Input Error], "#DC2626", ISBLANK ( g ), "#475569", g > 0, "#047857", "#DC2626" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 1ac78239-3195-4d32-83de-d36bd5f6d474
+
+	/// True when a storable vegetable is selected and the use month is not after the buy month
+	measure 'Storage Input Error' = SELECTEDVALUE ( dim_commodity[storable] ) = "Yes" && ISBLANK ( [Months Held] )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: d1d201a9-0726-4cc1-8fbc-95075fd2edf3
+
+	measure 'Use In Header Colour' = IF ( [Storage Input Error], "#DC2626", "#4F46E5" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 84e2602f-85ec-44b9-b9cf-9543151834fd
+
+	measure 'Use In Border Colour' = IF ( [Storage Input Error], "#DC2626", "#FFFFFF" )
+		displayFolder: 5 Q4 Cost and storage
+		lineageTag: 63f499e3-4d39-4881-9603-8833f8b7da59
 
 	column Measures
 		dataType: string

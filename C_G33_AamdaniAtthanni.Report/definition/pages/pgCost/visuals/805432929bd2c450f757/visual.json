@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Buy in'"
+                  "Value": "'Buy in (month)'"
                 }
               }
             },
@@ -107,7 +107,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "c",
+                    "Name": "b",
                     "Entity": "Buy Month",
                     "Type": 0
                   }
@@ -121,7 +121,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "c"
+                                  "Source": "b"
                                 }
                               },
                               "Property": "Buy Month"
@@ -132,7 +132,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'May'"
+                                "Value": "'Jan'"
                               }
                             }
                           ]

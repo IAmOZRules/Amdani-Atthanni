@@ -87,7 +87,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "c",
+                    "Name": "s",
                     "Entity": "Storage cost per qtl-month",
                     "Type": 0
                   }
@@ -101,7 +101,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "c"
+                                  "Source": "s"
                                 }
                               },
                               "Property": "Storage cost per qtl-month"
@@ -112,7 +112,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "50L"
+                                "Value": "15L"
                               }
                             }
                           ]

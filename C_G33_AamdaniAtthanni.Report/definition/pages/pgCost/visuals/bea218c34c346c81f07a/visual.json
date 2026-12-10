@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Storage Verdict"
+                  "Property": "Storage Verdict Short"
                 }
               },
-              "queryRef": "_Measures.Storage Verdict",
-              "nativeQueryRef": "Storage Verdict",
+              "queryRef": "_Measures.Storage Verdict Short",
+              "nativeQueryRef": "Storage Verdict Short",
               "displayName": "Storage verdict"
             }
           ]
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Storage Result Colour"
                     }
                   }
                 }

@@ -68,7 +68,7 @@ Severity:
 |---|---|---|---|---|
 | B12 | **Done** | **Done 8 Dec.** Shock episodes come from two calculated columns on `fact_weekly_signal`: `shock_start` (first week of a run of `in_shock` weeks) and `shock_length_wks` (run length). New measures: `Shock Episodes`, `Median Shock Length (wks)`, `Longest Shock (wks)`, `Shock Length Summary`. On Cost of Shocks, a fourth KPI card, "Shock length, selected vegetable", reads e.g. "4.5 wks · max 33" for onion (potato 17.5 / 55, tomato 6 / 9). The observation adds the typical and longest shock. The page's slicers were also made taller so the dropdowns no longer clip. Original finding: | Q4 asks "how often… **how long do they last**". Frequency is shown (shock weeks per year); duration isn't shown anywhere. | Add "Typical shock length" (median run of consecutive `in_shock` weeks) and "Longest shock". Easiest done in data prep as an `episode_id` column on `fact_weekly_signal`, then simple measures. | Card x2 |
 | B13 | **Done** | **Done 9 Dec.** Rule agreed: RED (50%+ above norm) for 2+ consecutive weeks. New column `escalation_trigger` on `fact_weekly_signal` and measure `Escalation Triggers`; an "Escalation triggers" card sits in the top row of Cost of Shocks. Original finding: | Decision 4 mentions the "**price-escalation clause**". The page gives a risk buffer but no clause trigger. | Add a small card: "Escalation trigger: RED (+50% for 2+ weeks)", or whatever rule the group agrees on | Card |
-| B14 | Nice | The extra-spend chart ignores the vegetable picker while the rest of the page follows it | Keep that behaviour, but say "All 3 vegetables" in the title (the subtitle says it now). Or stack by vegetable and highlight the selected one. | Existing |
+| B14 | **Done** | **Done 10 Dec.** Kept as is: the subtitle already says all three vegetables. While checking the page, a storage simulator bug was fixed: for tomato, `Storage Gain %` returned -100% every year (blank stored cost minus 1); it is now blank, and the cards read "Not storable" / "n/a". The storage verdict card uses a short version (`Storage Verdict Short`) so it no longer overflows. All KPI values on the page are colour-coded (red / amber / green by severity or storage win rate). When the use month is not after the buy month, the storage cards and verdict turn red and the "Use in (month)" input is outlined in red. Original finding: | The extra-spend chart ignores the vegetable picker while the rest of the page follows it | Keep that behaviour, but say "All 3 vegetables" in the title (the subtitle says it now). Or stack by vegetable and highlight the selected one. | Existing |
 
 ### Badhta Khatra? (Q5, is the risk rising)
 | # | Sev | Gap | Proposed change | Visual |
@@ -133,6 +133,6 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 3. ~~D3, B15, B16, B2~~ Done 8 Dec.
 4. ~~B6, B12, B18~~ Done 8 Dec. ~~B5~~ Done 9 Dec: the map replaced the state bar chart.
 5. ~~A2-A4, B7, B11, B13, B19, D5~~ Done 9 Dec. A6 and B10 in progress (reference labels).
-6. **B8, B14, B20, B21.** Scope decisions to settle as a group.
+6. **B8, B20, B21.** Scope decisions to settle as a group. ~~B14~~ Done 10 Dec.
 7. **D1, D2, D4.** Packaging: .pbix, data zip, cleaning evidence.
 8. **D6.** Infographic, once the numbers are final.

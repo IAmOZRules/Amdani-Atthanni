@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Storage Gain %"
+                  "Property": "Avg Storage Gain Txt"
                 }
               },
-              "queryRef": "_Measures.Avg Storage Gain %",
-              "nativeQueryRef": "Avg Storage Gain %",
+              "queryRef": "_Measures.Avg Storage Gain Txt",
+              "nativeQueryRef": "Avg Storage Gain Txt",
               "displayName": "Average storage gain"
             }
           ]
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Storage Gain Card Colour"
                     }
                   }
                 }

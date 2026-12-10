@@ -886,19 +886,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Avg Storage Gain %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Average storage gain": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.storage_win_rate": {
 			      "Definition": {
@@ -928,19 +916,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Storage Verdict"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Storage verdict": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.risk_buffer_per_plateday_": {
 			      "Definition": {
@@ -2119,6 +2095,48 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Arrivals vs norm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.avg_storage_gain_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Avg Storage Gain Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average storage gain": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.storage_verdict_short": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Storage Verdict Short"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Storage verdict": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
