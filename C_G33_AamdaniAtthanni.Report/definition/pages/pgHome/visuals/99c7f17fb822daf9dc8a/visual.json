@@ -23,11 +23,11 @@
                       "Entity": "dim_date"
                     }
                   },
-                  "Property": "year_month"
+                  "Property": "month_start"
                 }
               },
-              "queryRef": "dim_date.year_month",
-              "nativeQueryRef": "year_month",
+              "queryRef": "dim_date.month_start",
+              "nativeQueryRef": "month_start",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Price (₹/qtl)"
+                  "Property": "Home Shock Band"
                 }
               },
-              "queryRef": "_Measures.Avg Price (₹/qtl)",
-              "nativeQueryRef": "Avg Price (₹/qtl)",
-              "displayName": "Mandi price (₹/qtl)"
+              "queryRef": "_Measures.Home Shock Band",
+              "nativeQueryRef": "Home Shock Band",
+              "displayName": "Shock months"
             },
             {
               "field": {
@@ -62,7 +62,37 @@
               },
               "queryRef": "_Measures.Seasonal Norm Price",
               "nativeQueryRef": "Seasonal Norm Price",
-              "displayName": "Seasonal norm (₹/qtl)"
+              "displayName": "Seasonal norm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Norm RED Price"
+                }
+              },
+              "queryRef": "_Measures.Norm RED Price",
+              "nativeQueryRef": "Norm RED Price",
+              "displayName": "RED line (+50%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Price (₹/qtl)"
+                }
+              },
+              "queryRef": "_Measures.Avg Price (₹/qtl)",
+              "nativeQueryRef": "Avg Price (₹/qtl)",
+              "displayName": "Mandi price"
             }
           ]
         }
@@ -77,7 +107,7 @@
                     "Entity": "dim_date"
                   }
                 },
-                "Property": "year_month"
+                "Property": "month_start"
               }
             },
             "direction": "Ascending"
@@ -86,6 +116,198 @@
       }
     },
     "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'straight'"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "strokeTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Home Shock Band"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Seasonal Norm Price"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.5D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Norm RED Price"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Price (₹/qtl)"
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -94,7 +316,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F46E5'"
+                      "Value": "'#FECACA'"
                     }
                   }
                 }
@@ -102,7 +324,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Avg Price (₹/qtl)"
+            "metadata": "_Measures.Home Shock Band"
           }
         },
         {
@@ -122,18 +344,82 @@
           "selector": {
             "metadata": "_Measures.Seasonal Norm Price"
           }
-        }
-      ],
-      "lineStyles": [
+        },
         {
           "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DC2626'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Norm RED Price"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4338CA'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Price (₹/qtl)"
+          }
+        }
+      ],
+      "seriesLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Home Shock Band"
           }
         }
       ]
@@ -151,8 +437,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Monthly price vs seasonal norm'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Home Chart Title"
                 }
               }
             },
@@ -197,7 +488,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Norm = same month, average of the prior 3 years · hover a month for its alert level'"
+                  "Value": "'Monthly mandi price, ₹/qtl · grey = seasonal norm (same month, prior 3 years, so from 2018) · red dashed = RED line, 50% above norm · shaded = shock months'"
                 }
               }
             },
@@ -255,7 +546,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly price vs seasonal norm. Norm = same month, average of the prior 3 years · hover a month for its alert level'"
+                  "Value": "'Monthly mandi price against its seasonal norm and the RED line at 50% above norm, with shock months shaded'"
                 }
               }
             }

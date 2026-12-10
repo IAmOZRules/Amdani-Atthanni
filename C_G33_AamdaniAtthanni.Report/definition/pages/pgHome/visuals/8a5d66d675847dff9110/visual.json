@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Extra Cost (₹ cr)",
               "nativeQueryRef": "Extra Cost (₹ cr)",
-              "displayName": "Extra cost, 150 kitchens"
+              "displayName": "Extra cost"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Shock Cost Colour"
                     }
                   }
                 }
@@ -66,7 +71,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

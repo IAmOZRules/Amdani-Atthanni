@@ -47,7 +47,8 @@
               },
               "queryRef": "dim_commodity.vegetable",
               "nativeQueryRef": "vegetable",
-              "active": true
+              "active": true,
+              "displayName": "Vegetable"
             }
           ]
         },

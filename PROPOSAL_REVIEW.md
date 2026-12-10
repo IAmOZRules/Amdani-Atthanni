@@ -2,11 +2,10 @@
 
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
 
-**Status (8 Dec):**
-- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail), B5 (state map), A2, A3, A4, B7, B11, B13, B19, D5.
+**Status (10 Dec):**
+- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail), B5 (state map), A2, A3, A4, B7, B11, B13, B19, D5, B14 (storage simulator fixes), B22 (Early Warning redesign), B20 (Action Plan), B23 (Price Pressure chart). Closed: B8 (region).
 - **In progress:** A6 and B10 (cards converted; reference labels pending one Desktop example).
 - **Resolved:** B9 (numbers checked; no change needed).
-- **Reworked:** B20 (Aaj Kya Karein? layout).
 - **Everything else:** open.
 
 **Visuals.** Every fix below uses visuals that ship with Power BI. Nothing needs to be installed from AppSource. Two items (Map and Shape map) need a Power BI setting switched on first.
@@ -37,6 +36,7 @@ Severity:
 | # | Sev | Gap | Proposed change | Visual |
 |---|---|---|---|---|
 | B1 | Nice | The proposal lists the KPIs as price, vs norm, alert, shock days and extra cost. All five are there. But "Status" uses the latest month in the data, while "Shock days" and "Extra cost" follow the year slicer. Mixed periods side by side. | Label the period on each card ("Oct 2025" vs "2015-2025"), or group the status cards and the history cards visually | Card reference labels |
+| B23 | **Done** | **Done 10 Dec.** Price Pressure chart rebuilt to read at a glance: continuous monthly axis (no scrolling), takeaway title (`Txt Home Chart Title`, e.g. "Onion: price went above the RED line in X of Y months"), a dashed RED line at 1.5 x the norm (`Norm RED Price`), shock months shaded (`Home Shock Band`), lines labelled at their ends. KPI values colour-coded (`Status Text Colour`; shock days and extra cost use `Shock Cost Colour`); alert card shows the level only (`Status Alert Short`); truncated labels shortened. | Found in review | |
 
 ### Kab Khareedein? (Q1, timing)
 | # | Sev | Gap | Proposed change | Visual |
@@ -53,7 +53,7 @@ Severity:
 | B5 | **Done** | **Done 9 Dec.** On Where to Buy, the "State price vs national average" bar chart was replaced by a Shape map (India states TopoJSON, current boundaries incl. Telangana; source file in `maps/india_states.json`, names matched to `dim_state`). States are coloured by `State Map Colour`: five muted steps from 15%+ cheaper to 15%+ dearer than national, near-white for states with under 1% of arrivals, with a colour key on the map. Hover shows price vs national, landed price and arrival share; right-click drills through to State Detail. Map clicks no longer filter the other visuals (interactions set to None). Needs the Shape map preview feature switched on in Desktop (add to D2 hand-in notes). Original finding: | The proposal lists a **State map**. The report has none. | Add a map of states coloured by price vs national average, with drill-through to State Detail. Two options: **Filled map** with `dim_state[map_location]`, or **Shape map** with an India-states TopoJSON (more reliable for Indian state names). | Filled map: turn on "Use Map and Filled Map visuals" (Options > Security). Shape map: preview feature, turn on in Options > Preview features, then load an India states TopoJSON file. |
 | B6 | **Done** | **Done 8 Dec.** New measure `Backup Source State`: the state with the second-lowest landed cost among major markets (1%+ of arrivals). It follows the vegetable, home state, freight and season pickers. On Where to Buy, the left column is now Best landed source, Backup source (2nd lowest landed cost) and Saving vs home-state price. The observation and recommendation name both states, e.g. "Source onion primarily from X, with Y qualified as the backup supplier". Original finding: | Q2 asks which states "can serve as **backup sources**". Decision 2 also says "which to hold as backup sources". The report shows only "Best source". | Add a rank column to the landed-cost table and a "Backup source" card (second-best landed price). Optionally a "Best in each season" matrix: season x vegetable, value = best state. | Card + table column; Matrix |
 | B7 | **Done** | **Done 9 Dec.** The Where to Buy scatter has dashed reference lines at the average price and average volatility of major states (`Major State Avg Price`, `Major State Avg CV`) and a "Cheap & stable" tag in the bottom-left quadrant. Original finding: | The proposal calls it a "price-volatility **quadrant** chart". The scatter has no quadrant lines. | Add an average line on X (price) and on Y (CV). Label the bottom-left quadrant "Cheap & stable". | Scatter, Analytics pane |
-| B8 | Nice | `dim_state[region]` is a key variable (s.6) but isn't used anywhere | Region → state drill-down on the bar chart, or a region legend on the scatter. Otherwise drop it from s.6. | Existing visuals |
+| B8 | **Closed** | **Closed 10 Dec, no change.** Region adds little a reader would act on: the map already shows location, and freight (the practical effect of distance) is in the landed-cost table. The column stays in the model. Original finding: | `dim_state[region]` is a key variable (s.6) but isn't used anywhere | Region → state drill-down on the bar chart, or a region legend on the scatter. Otherwise drop it from s.6. | Existing visuals |
 
 ### Khatre ki Ghanti (Q3, early warning)
 | # | Sev | Gap | Proposed change | Visual |
@@ -94,7 +94,7 @@ Severity:
 ### Pages not in the proposal
 | # | Sev | Page | Recommendation |
 |---|---|---|---|
-| B20 | Should | **Aaj Kya Karein?** (decision desk) | Keep: it directly delivers Decisions 1-3 for the Head of Procurement. Add it to the proposal's page table. **Reworked 8 Dec** to read in three steps:<br>1. "How each vegetable stands right now": a bar per vegetable, coloured by alert.<br>2. "This month's plan": a 5-column table with no scrolling; the call is coloured like the calendar.<br>3. "The plan for the year": the calendar, smaller, with the legend in its subtitle.<br>The Total row, "Cheapest month" and "Year's swing" columns, and the separate legend bar were removed. New measure: `Action This Month Colour`. |
+| B20 | **Done** | **Aaj Kya Karein?** (decision desk) | **Done 10 Dec.** Kept. The proposal is already submitted, so instead of editing its page table, the page is listed in the infographic and hand-in notes (D2, D6). The page now dates its "this month" view: titles read "Procurement call for Oct 2025 (latest data)" and "Price vs seasonal norm, Oct 2025" (`Txt Desk Call Title`, `Txt Desk Status Title`). The strip cards are dynamic and evidence-based (`Txt Desk Obs`, `Txt Desk Insight`, `Txt Desk Rec`): each vegetable's latest price vs norm, its cheapest and dearest months, and this month's call. The "This month" call now follows the current price, not just the calendar: 20%+ above norm means use stock or substitute, 15%+ below means buy (Oct 2025: onion and potato BUY + STORE, tomato BUY SPOT, where the calendar alone said USE STOCK / SUBSTITUTE while prices were 18-39% below norm). "Next month" is labelled typical. The call is coloured like the calendar. Original recommendation: Keep: it directly delivers Decisions 1-3 for the Head of Procurement. Add it to the proposal's page table. **Reworked 8 Dec** to read in three steps:<br>1. "How each vegetable stands right now": a bar per vegetable, coloured by alert.<br>2. "This month's plan": a 5-column table with no scrolling; the call is coloured like the calendar.<br>3. "The plan for the year": the calendar, smaller, with the legend in its subtitle.<br>The Total row, "Cheapest month" and "Year's swing" columns, and the separate legend bar were removed. New measure: `Action This Month Colour`. |
 | B21 | Should | **Sabka Faayda** (farmers and policymakers) | Outside the stated decision-maker (s.3). Either move it to the end as an "Also useful for" page and mention it in the proposal, or cut it. As it stands, it dilutes the procurement story. |
 
 ---
@@ -134,6 +134,6 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 3. ~~D3, B15, B16, B2~~ Done 8 Dec.
 4. ~~B6, B12, B18~~ Done 8 Dec. ~~B5~~ Done 9 Dec: the map replaced the state bar chart.
 5. ~~A2-A4, B7, B11, B13, B19, D5~~ Done 9 Dec. A6 and B10 in progress (reference labels).
-6. **B8, B20, B21.** Scope decisions to settle as a group. ~~B14~~ Done 10 Dec.
+6. **B21.** Scope decision to settle as a group. ~~B20~~ Done 10 Dec. ~~B14~~ Done 10 Dec. ~~B8~~ Closed 10 Dec, no change.
 7. **D1, D2, D4.** Packaging: .pbix, data zip, cleaning evidence.
 8. **D6.** Infographic, once the numbers are final.

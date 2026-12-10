@@ -307,6 +307,74 @@ table _Measures
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: c91cbe8c-803f-4da6-9f2f-651eab9505ca
 
+	/// Action Plan observation: latest price vs norm for each vegetable
+	measure 'Txt Desk Obs' =
+			"As of " & FORMAT ( [Status Date], "mmm yyyy" ) & ", prices vs their seasonal norm: onion " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Onion" ), "+0%;-0%;0%" )
+			    & ", potato " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Potato" ), "+0%;-0%;0%" ) & ", tomato " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Tomato" ), "+0%;-0%;0%" ) & "."
+		displayFolder: 9 Story text
+
+	/// Action Plan insight: cheapest and dearest month per vegetable, 2015-2024
+	measure 'Txt Desk Insight' =
+			"Prices follow a yearly calendar: onion is cheapest in " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Onion" ) & " and dearest in " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Onion" )
+			    & "; potato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Potato" ) & " and " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Potato" )
+			    & "; tomato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & " and " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & "."
+		displayFolder: 9 Story text
+
+	/// Action Plan recommendation: this month's call per vegetable
+	measure 'Txt Desk Rec' =
+			"This month: onion " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Onion" ) & ", potato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Potato" ) & ", tomato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Tomato" )
+			    & ". Check status weekly; review the risk buffer each quarter."
+		displayFolder: 9 Story text
+
+	/// Action Plan table title
+	measure 'Txt Desk Call Title' =
+			"Procurement call for " & FORMAT ( [Status Date], "mmm yyyy" ) & " (latest data)"
+		displayFolder: 9 Story text
+
+	/// Action Plan bar chart title
+	measure 'Txt Desk Status Title' =
+			"Price vs seasonal norm, " & FORMAT ( [Status Date], "mmm yyyy" )
+		displayFolder: 9 Story text
+
+	measure 'Action This Month Font' = IF ( [Action This Month] = "BUY SPOT", "#1F2937", "#FFFFFF" )
+		displayFolder: 8 Decision desk
+
+	/// Shaded band on the Home chart: full height in months at or above RED (+50% over norm)
+	measure 'Home Shock Band' =
+			VAR p = [Price vs Norm %]
+			VAR peak = MAXX ( ALLSELECTED ( dim_date[month_start] ), [Avg Price (₹/qtl)] )
+			RETURN IF ( NOT ISBLANK ( p ), IF ( p >= 0.5, peak * 1.05, 0 ) )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+
+	/// Price at which a month turns RED: 1.5 x the seasonal norm
+	measure 'Norm RED Price' =
+			VAR n = [Seasonal Norm Price]
+			RETURN IF ( NOT ISBLANK ( n ), n * 1.5 )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+
+	/// Takeaway title for the Home chart
+	measure 'Txt Home Chart Title' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
+			VAR t = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			VAR r = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.5 ) ) + 0
+			RETURN v & ": price went above the RED line in " & r & " of " & t & " months"
+		displayFolder: 9 Story text
+
+	/// Darker alert colour for card text: red, amber, green
+	measure 'Status Text Colour' =
+			VAR p = [Status Price vs Norm %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#475569", p >= 0.5, "#DC2626", p >= 0.2, "#B45309", "#047857" )
+		displayFolder: 1 Home status
+
+	/// Alert level word only (GREEN / AMBER / RED)
+	measure 'Status Alert Short' =
+			VAR a = [Status Alert]
+			VAR i = SEARCH ( " ·", a, 1, 0 )
+			RETURN IF ( i > 0, LEFT ( a, i - 1 ), a )
+		displayFolder: 1 Home status
+
 	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 250 )
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
@@ -788,9 +856,20 @@ table _Measures
 		displayFolder: 8 Decision desk
 		lineageTag: 67832528-f04d-4855-af8c-94d180e8f4af
 
+	/// Calendar call for the latest month, overridden by the current price: AMBER or worse (+20%) means use stock or substitute; 15%+ below norm means buy
 	measure 'Action This Month' =
 			VAR d = [Status Date]
-			RETURN CALCULATE ( [Action Call], REMOVEFILTERS ( dim_date ), dim_date[month_no] = MONTH ( d ) )
+			VAR cal = CALCULATE ( [Action Call], REMOVEFILTERS ( dim_date ), dim_date[month_no] = MONTH ( d ) )
+			VAR p = [Status Price vs Norm %]
+			VAR st = SELECTEDVALUE ( dim_commodity[storable] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( st ) || ISBLANK ( cal ) || ISBLANK ( p ), cal,
+			        p >= 0.2, IF ( st = "Yes", "USE STOCK", "SUBSTITUTE" ),
+			        p <= -0.15, IF ( st = "Yes", "BUY + STORE", "BUY SPOT" ),
+			        cal
+			    )
 		displayFolder: 8 Decision desk
 		lineageTag: 08c2713c-042d-479b-9540-78f744e25593
 
@@ -824,7 +903,7 @@ table _Measures
 		displayFolder: 8 Decision desk
 		lineageTag: 587ec540-b48b-4983-9724-92109e200fd3
 
-	measure 'Action This Month Colour' = SWITCH ( [Action This Month], "BUY + STORE", "#047857", "LOCK CONTRACT", "#0D9488", "USE STOCK", "#D97706", "SUBSTITUTE", "#DC2626", "#334155" )
+	measure 'Action This Month Colour' = SWITCH ( [Action This Month], "BUY + STORE", "#047857", "LOCK CONTRACT", "#0D9488", "USE STOCK", "#D97706", "SUBSTITUTE", "#DC2626", "BUY SPOT", "#F1F5F9" )
 		displayFolder: 8 Decision desk
 		lineageTag: 48dcd85d-88e2-4b44-a3f3-cb51ff647271
 

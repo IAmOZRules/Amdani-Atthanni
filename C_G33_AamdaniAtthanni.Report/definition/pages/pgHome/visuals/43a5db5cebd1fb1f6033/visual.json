@@ -55,7 +55,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Status Colour"
+                      "Property": "Status Text Colour"
                     }
                   }
                 }
@@ -71,7 +71,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

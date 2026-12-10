@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Next Month Call",
               "nativeQueryRef": "Next Month Call",
-              "displayName": "Next month"
+              "displayName": "Next month (typical)"
             },
             {
               "field": {
@@ -109,7 +109,7 @@
         },
         {
           "properties": {
-            "fontColor": {
+            "backColor": {
               "solid": {
                 "color": {
                   "expr": {
@@ -125,15 +125,38 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Action This Month Font"
+                    }
+                  }
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "14D"
                 }
               }
             }
           },
           "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
             "metadata": "_Measures.Action This Month"
           }
         }
@@ -197,6 +220,78 @@
             }
           }
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_commodity.vegetable"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Action This Month"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "220D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Next Month Call"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Best Source (last 3 yrs)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Status Price (₹/kg)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -212,8 +307,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'This month''s procurement call'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Desk Call Title"
                 }
               }
             },
@@ -258,7 +358,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Based on the latest month in the data · Buy from = lowest landed cost, last 3 years'"
+                  "Value": "'This month = the calendar call, overridden when price is 20%+ above or 15%+ below norm · Buy from = lowest landed cost, last 3 years'"
                 }
               }
             },

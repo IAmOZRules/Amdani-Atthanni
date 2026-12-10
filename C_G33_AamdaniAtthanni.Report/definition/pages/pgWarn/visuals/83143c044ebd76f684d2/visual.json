@@ -4,7 +4,7 @@
   "position": {
     "x": 780,
     "y": 200,
-    "z": 31000,
+    "z": 23000,
     "height": 510,
     "width": 640,
     "tabOrder": 31000
@@ -133,6 +133,13 @@
             }
           },
           "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
             "metadata": "_Measures.Wk Price vs Norm %"
           }
         },
@@ -156,6 +163,13 @@
             }
           },
           "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
             "metadata": "_Measures.Trigger Outcome Txt"
           }
         },
@@ -179,6 +193,13 @@
             }
           },
           "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
             "metadata": "_Measures.Wk Price vs Norm %"
           }
         },
@@ -202,6 +223,13 @@
             }
           },
           "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
             "metadata": "_Measures.Wk Arrivals vs Norm %"
           }
         }

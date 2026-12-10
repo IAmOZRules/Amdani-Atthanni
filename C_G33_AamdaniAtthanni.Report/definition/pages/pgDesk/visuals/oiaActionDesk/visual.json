@@ -19,24 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "RECOMMENDATION",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
-                      "color": "#047857",
+                      "color": "#64748B",
                       "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Weekly: check status. Each order: follow the calendar. Quarterly: review the risk buffer.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1F2937"
                     }
                   }
                 ]
