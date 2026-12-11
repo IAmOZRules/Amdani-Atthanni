@@ -3,9 +3,9 @@
   "name": "oiaActionCost",
   "position": {
     "x": 1014,
-    "y": 726,
+    "y": 690,
     "z": 21000,
-    "height": 76,
+    "height": 112,
     "width": 416,
     "tabOrder": 23000
   },
@@ -21,10 +21,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#047857",
-                      "fontWeight": "bold"
+                      "fontSize": "8pt"
                     }
                   }
                 ]

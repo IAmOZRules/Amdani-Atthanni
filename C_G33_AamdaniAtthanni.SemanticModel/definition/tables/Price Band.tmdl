@@ -1,0 +1,46 @@
+table 'Price Band'
+	lineageTag: 25dfda58-dec8-4659-9b7c-729334ce1175
+
+	column Band
+		dataType: string
+		lineageTag: e566bb4f-39c8-42b5-97a1-d583c0fe191b
+		summarizeBy: none
+		sourceColumn: [Band]
+		sortByColumn: BandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column BandOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5e72c3b-3663-45e7-83f3-d13008ba3728
+		summarizeBy: none
+		sourceColumn: [BandOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lo
+		dataType: double
+		isHidden
+		lineageTag: acd8e0bf-18ec-4b9f-af3c-85bd7923181b
+		summarizeBy: none
+		sourceColumn: [Lo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hi
+		dataType: double
+		isHidden
+		lineageTag: 6321829d-7205-4fde-80e0-e693f055e5c0
+		summarizeBy: none
+		sourceColumn: [Hi]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Price Band' = calculated
+		mode: import
+		source = DATATABLE ( "Band", STRING, "BandOrder", INTEGER, "Lo", DOUBLE, "Hi", DOUBLE, { { "< -20%", 1, -100, -0.2 }, { "-20 to 0%", 2, -0.2, 0 }, { "0 to +20%", 3, 0, 0.2 }, { "+20 to +50%", 4, 0.2, 0.5 }, { "+50% or more", 5, 0.5, 100 } } )
+
+	annotation PBI_Id = 9d1e1d902b364642a25e44e72aaf3238
+

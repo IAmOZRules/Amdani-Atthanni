@@ -3,9 +3,9 @@
   "name": "oiaActionWarn",
   "position": {
     "x": 1014,
-    "y": 726,
+    "y": 690,
     "z": 11000,
-    "height": 76,
+    "height": 112,
     "width": 416,
     "tabOrder": 11000
   },
@@ -19,24 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "RECOMMENDATION",
+                    "value": " ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#047857",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "On AMBER: call off contracted volumes, release stock and switch to substitute recipes.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1F2937"
+                      "fontSize": "8pt"
                     }
                   }
                 ]

@@ -3,9 +3,9 @@
   "name": "oiaInsightCost",
   "position": {
     "x": 592,
-    "y": 726,
+    "y": 690,
     "z": 20000,
-    "height": 76,
+    "height": 112,
     "width": 414,
     "tabOrder": 22000
   },
@@ -21,10 +21,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#4F46E5",
-                      "fontWeight": "bold"
+                      "fontSize": "8pt"
                     }
                   }
                 ]

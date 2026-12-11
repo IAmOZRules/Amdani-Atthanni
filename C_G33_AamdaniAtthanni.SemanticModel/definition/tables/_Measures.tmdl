@@ -307,74 +307,6 @@ table _Measures
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: c91cbe8c-803f-4da6-9f2f-651eab9505ca
 
-	/// Action Plan observation: latest price vs norm for each vegetable
-	measure 'Txt Desk Obs' =
-			"As of " & FORMAT ( [Status Date], "mmm yyyy" ) & ", prices vs their seasonal norm: onion " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Onion" ), "+0%;-0%;0%" )
-			    & ", potato " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Potato" ), "+0%;-0%;0%" ) & ", tomato " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Tomato" ), "+0%;-0%;0%" ) & "."
-		displayFolder: 9 Story text
-
-	/// Action Plan insight: cheapest and dearest month per vegetable, 2015-2024
-	measure 'Txt Desk Insight' =
-			"Prices follow a yearly calendar: onion is cheapest in " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Onion" ) & " and dearest in " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Onion" )
-			    & "; potato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Potato" ) & " and " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Potato" )
-			    & "; tomato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & " and " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & "."
-		displayFolder: 9 Story text
-
-	/// Action Plan recommendation: this month's call per vegetable
-	measure 'Txt Desk Rec' =
-			"This month: onion " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Onion" ) & ", potato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Potato" ) & ", tomato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Tomato" )
-			    & ". Check status weekly; review the risk buffer each quarter."
-		displayFolder: 9 Story text
-
-	/// Action Plan table title
-	measure 'Txt Desk Call Title' =
-			"Procurement call for " & FORMAT ( [Status Date], "mmm yyyy" ) & " (latest data)"
-		displayFolder: 9 Story text
-
-	/// Action Plan bar chart title
-	measure 'Txt Desk Status Title' =
-			"Price vs seasonal norm, " & FORMAT ( [Status Date], "mmm yyyy" )
-		displayFolder: 9 Story text
-
-	measure 'Action This Month Font' = IF ( [Action This Month] = "BUY SPOT", "#1F2937", "#FFFFFF" )
-		displayFolder: 8 Decision desk
-
-	/// Shaded band on the Home chart: full height in months at or above RED (+50% over norm)
-	measure 'Home Shock Band' =
-			VAR p = [Price vs Norm %]
-			VAR peak = MAXX ( ALLSELECTED ( dim_date[month_start] ), [Avg Price (₹/qtl)] )
-			RETURN IF ( NOT ISBLANK ( p ), IF ( p >= 0.5, peak * 1.05, 0 ) )
-		formatString: \₹#,0
-		displayFolder: 1 Home status
-
-	/// Price at which a month turns RED: 1.5 x the seasonal norm
-	measure 'Norm RED Price' =
-			VAR n = [Seasonal Norm Price]
-			RETURN IF ( NOT ISBLANK ( n ), n * 1.5 )
-		formatString: \₹#,0
-		displayFolder: 1 Home status
-
-	/// Takeaway title for the Home chart
-	measure 'Txt Home Chart Title' =
-			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
-			VAR t = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
-			VAR r = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.5 ) ) + 0
-			RETURN v & ": price went above the RED line in " & r & " of " & t & " months"
-		displayFolder: 9 Story text
-
-	/// Darker alert colour for card text: red, amber, green
-	measure 'Status Text Colour' =
-			VAR p = [Status Price vs Norm %]
-			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#475569", p >= 0.5, "#DC2626", p >= 0.2, "#B45309", "#047857" )
-		displayFolder: 1 Home status
-
-	/// Alert level word only (GREEN / AMBER / RED)
-	measure 'Status Alert Short' =
-			VAR a = [Status Alert]
-			VAR i = SEARCH ( " ·", a, 1, 0 )
-			RETURN IF ( i > 0, LEFT ( a, i - 1 ), a )
-		displayFolder: 1 Home status
-
 	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 250 )
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
@@ -1100,16 +1032,16 @@ table _Measures
 			    SELECTEDVALUE ( dim_commodity[storable] ) = "No",
 			    "Tomato cannot be stored; fixed-price contracts are the only hedge.",
 			    "Storing " & [Veg Lower] & " from " & FORMAT ( DATE ( 2000, [Buy Month No], 1 ), "mmm" ) & " to "
-			        & FORMAT ( DATE ( 2000, [Use Month No], 1 ), "mmm" ) & " beat spot buying in " & [Years Storage Paid Off]
+			        & FORMAT ( DATE ( 2000, [Use Month No], 1 ), "mmm" ) & " beat spot buying in " & ( [Years Storage Paid Off] + 0 )
 			        & " of " & [Years Tested] & " years."
 			)
 		displayFolder: 9 Story text
 		lineageTag: 6fdade82-3f86-417e-887a-6bb7f1c4b5ae
 
 	measure 'Txt Cost Rec' =
-			[Storage Verdict] & " Build a ₹"
+			[Storage Verdict] & " Price a ₹"
 			    & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
-			    & " per kitchen-day risk buffer into contract pricing."
+			    & " per kitchen-day buffer into contracts."
 		displayFolder: 9 Story text
 		lineageTag: 39cafa9d-6eaa-49d0-8fa4-440497cdc6ea
 
@@ -1593,6 +1525,410 @@ table _Measures
 			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x <= -0.1, "#DC2626", x >= 0.1, "#047857", "#475569" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: a5a8169a-d66d-482d-82cc-f527be4499d5
+
+	/// Action Plan observation: latest price vs norm for each vegetable
+	measure 'Txt Desk Obs' =
+			"As of " & FORMAT ( [Status Date], "mmm yyyy" ) & ", prices vs their seasonal norm: onion " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Onion" ), "+0%;-0%;0%" )
+			    & ", potato " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Potato" ), "+0%;-0%;0%" ) & ", tomato " & FORMAT ( CALCULATE ( [Status Price vs Norm %], dim_commodity[vegetable] = "Tomato" ), "+0%;-0%;0%" ) & "."
+		displayFolder: 9 Story text
+		lineageTag: c7474788-570b-42e5-850a-7a09cf465617
+
+	/// Action Plan insight: cheapest and dearest month per vegetable, 2015-2024
+	measure 'Txt Desk Insight' =
+			"Cheapest / dearest month: onion " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Onion" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Onion" )
+			    & "; potato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Potato" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Potato" )
+			    & "; tomato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & "."
+		displayFolder: 9 Story text
+		lineageTag: 6faee645-457a-4514-b157-e7ae421245b3
+
+	/// Action Plan recommendation: this month's call per vegetable
+	measure 'Txt Desk Rec' =
+			"This month: onion " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Onion" ) & ", potato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Potato" ) & ", tomato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Tomato" )
+			    & ". Check status weekly; review the risk buffer each quarter."
+		displayFolder: 9 Story text
+		lineageTag: bf11225e-1f25-419f-affb-357606526db3
+
+	/// Action Plan table title
+	measure 'Txt Desk Call Title' = "Procurement call for " & FORMAT ( [Status Date], "mmm yyyy" ) & " (latest data)"
+		displayFolder: 9 Story text
+		lineageTag: ffcc6443-0736-4a3f-a67e-e13f0f8be67a
+
+	/// Action Plan bar chart title
+	measure 'Txt Desk Status Title' = "Price vs seasonal norm, " & FORMAT ( [Status Date], "mmm yyyy" )
+		displayFolder: 9 Story text
+		lineageTag: 7bc12a16-48dd-41d8-9c23-d545e19f7cdf
+
+	measure 'Action This Month Font' = IF ( [Action This Month] = "BUY SPOT", "#1F2937", "#FFFFFF" )
+		displayFolder: 8 Decision desk
+		lineageTag: 00b8afec-2b63-49cb-b79f-613e68119cb3
+
+	/// Shaded band on the Home chart: full height in months at or above RED (+50% over norm)
+	measure 'Home Shock Band' =
+			VAR p = [Price vs Norm %]
+			VAR peak = MAXX ( ALLSELECTED ( dim_date[month_start] ), [Avg Price (₹/qtl)] )
+			RETURN IF ( NOT ISBLANK ( p ), IF ( p >= 0.5, peak * 1.05, 0 ) )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+		lineageTag: d33d4dcb-7a61-47af-8770-f900612f364d
+
+	/// Price at which a month turns RED: 1.5 x the seasonal norm
+	measure 'Norm RED Price' =
+			VAR n = [Seasonal Norm Price]
+			RETURN IF ( NOT ISBLANK ( n ), n * 1.5 )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+		lineageTag: 9cfb11b8-2127-40c6-a0db-aa27e1e18a87
+
+	/// Takeaway title for the Home chart
+	measure 'Txt Home Chart Title' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
+			VAR t = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			VAR r = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.5 ) ) + 0
+			RETURN v & ": price went above the RED line in " & r & " of " & t & " months"
+		displayFolder: 9 Story text
+		lineageTag: fb8f1ab1-ee16-4599-9eb0-f69b62bc8b70
+
+	/// Darker alert colour for card text: red, amber, green
+	measure 'Status Text Colour' =
+			VAR p = [Status Price vs Norm %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#475569", p >= 0.5, "#DC2626", p >= 0.2, "#B45309", "#047857" )
+		displayFolder: 1 Home status
+		lineageTag: 62f480a6-5dac-4a5c-9384-a1faa92ae053
+
+	/// Alert level word only (GREEN / AMBER / RED)
+	measure 'Status Alert Short' =
+			VAR a = [Status Alert]
+			VAR i = SEARCH ( " ·", a, 1, 0 )
+			RETURN IF ( i > 0, LEFT ( a, i - 1 ), a )
+		displayFolder: 1 Home status
+		lineageTag: f0f9a885-89e3-4317-8cdd-a554404f3476
+
+	/// Average monthly price over the years in view, drawn as a flat line
+	measure 'Home Avg Price' =
+			VAR a = AVERAGEX ( ALLSELECTED ( dim_date[month_start] ), [Avg Price (₹/qtl)] )
+			RETURN IF ( NOT ISBLANK ( [Avg Price (₹/qtl)] ), a )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+		lineageTag: 35578093-1ef2-4767-90bd-4a8cfc5b6ddd
+
+	/// Dot on the highest month in view
+	measure 'Home Peak Marker' =
+			VAR p = [Avg Price (₹/qtl)]
+			VAR hi = MAXX ( ALLSELECTED ( dim_date[month_start] ), [Avg Price (₹/qtl)] )
+			RETURN IF ( NOT ISBLANK ( p ) && p = hi, p )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+		lineageTag: fa77fdc1-fa15-405e-a040-aef0dc1218a6
+
+	/// Dot on the lowest month in view
+	measure 'Home Low Marker' =
+			VAR p = [Avg Price (₹/qtl)]
+			VAR lo = MINX ( ALLSELECTED ( dim_date[month_start] ), [Avg Price (₹/qtl)] )
+			RETURN IF ( NOT ISBLANK ( p ) && p = lo, p )
+		formatString: \₹#,0
+		displayFolder: 1 Home status
+		lineageTag: 61221b2f-ed6a-404c-802a-fb7890cfc6ee
+
+	/// Histogram: months whose price vs seasonal norm falls in the band
+	measure 'Months in Band' =
+			VAR lo = SELECTEDVALUE ( 'Price Band'[Lo] )
+			VAR hi = SELECTEDVALUE ( 'Price Band'[Hi] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( dim_date[month_start] ),
+			            VAR p = [Price vs Norm %]
+			            RETURN NOT ISBLANK ( p ) && p >= lo && p < hi
+			        )
+			    ) + 0
+		formatString: 0
+		displayFolder: 1 Home status
+		lineageTag: aedfa429-b29d-45c4-9224-bfc8a0749b5f
+
+	/// Histogram bar colour: green below norm, grey near it, amber and red above
+	measure 'Band Colour' = SWITCH ( SELECTEDVALUE ( 'Price Band'[BandOrder] ), 1, "#047857", 2, "#6EE7B7", 3, "#CBD5E1", 4, "#F59E0B", 5, "#DC2626" )
+		displayFolder: 1 Home status
+		lineageTag: 5212ea9f-450f-4a12-bb9e-9c50f9ff0796
+
+	/// Histogram subtitle
+	measure 'Txt Home Hist Sub' =
+			VAR t = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			VAR h = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.2 ) ) + 0
+			RETURN FORMAT ( DIVIDE ( h, t ), "0%" ) & " of months were AMBER or worse"
+		displayFolder: 9 Story text
+		lineageTag: d81e8be4-97fb-4dee-bf41-ca56da75454d
+
+	/// Home chart subtitle with the peak, low and average month
+	measure 'Txt Home Chart Sub' =
+			VAR t = ADDCOLUMNS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ), "@p", [Avg Price (₹/qtl)] )
+			VAR hi = TOPN ( 1, t, [@p], DESC )
+			VAR lo = TOPN ( 1, t, [@p], ASC )
+			VAR hiP = MAXX ( hi, [@p] )
+			VAR hiM = MAXX ( hi, dim_date[month_start] )
+			VAR loP = MAXX ( lo, [@p] )
+			VAR loM = MAXX ( lo, dim_date[month_start] )
+			VAR avgP = AVERAGEX ( t, [@p] )
+			RETURN
+			    "Monthly mandi price, ₹/qtl · peak " & FORMAT ( hiP, "₹#,0" ) & " in " & FORMAT ( hiM, "mmm yyyy" )
+			        & " · low " & FORMAT ( loP, "₹#,0" ) & " in " & FORMAT ( loM, "mmm yyyy" )
+			        & " · average " & FORMAT ( avgP, "₹#,0" ) & " · norm from 2018"
+		displayFolder: 9 Story text
+		lineageTag: 0fe69bb9-bdbe-4460-9fc7-354af4a241c8
+
+	measure 'Key Home Observation' = FORMAT ( [Extra Cost (₹ cr)], "₹0.0" ) & " cr"
+		displayFolder: 9 Story text
+		lineageTag: 76ace348-08a6-4d68-940d-29d4b9876ab9
+
+	measure 'Key Home Observation Colour' = "#DC2626"
+		displayFolder: 9 Story text
+		lineageTag: 449084da-4294-4e2f-827b-a13a015e2c03
+
+	measure 'Key Home Insight' =
+			VAR y = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), [Shock Days] > 0 ) ) + 0
+			VAR n = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [Seasonal Norm Price] ) ) ) + 0
+			RETURN y & "/" & n & " yrs"
+		displayFolder: 9 Story text
+		lineageTag: ccbba087-22b2-498e-9c2b-56150b02fac2
+
+	measure 'Key Home Insight Colour' = "#DC2626"
+		displayFolder: 9 Story text
+		lineageTag: 8776c987-8cbf-4720-aa6a-3376e51b9cef
+
+	measure 'Txt Home Insight Static' = "Price shocks recur every year. With per-plate fees fixed, each shock comes straight out of margin."
+		displayFolder: 9 Story text
+		lineageTag: 4dc162e6-fa52-4acc-9bcb-0a4837b808a1
+
+	measure 'Key Home Action' = [Status Alert Short]
+		displayFolder: 9 Story text
+		lineageTag: be97df53-0765-4f53-a4b0-bb8d9840a5ed
+
+	measure 'Key Home Action Colour' = [Status Text Colour]
+		displayFolder: 9 Story text
+		lineageTag: 491043a6-2ec8-48cd-a1ff-8effacbb5e98
+
+	measure 'Key When Observation' = FORMAT ( [Peak-to-Trough Swing], "0.0x" )
+		displayFolder: 9 Story text
+		lineageTag: 9fa8c070-b0e6-42f3-849a-e6ebca03737b
+
+	measure 'Key When Observation Colour' = "#B45309"
+		displayFolder: 9 Story text
+		lineageTag: 0ebbc0f5-a26a-4133-8745-b1f1af4673f6
+
+	measure 'Key When Insight' = [Cheap Season Hits] & "/" & [Cheap Season Years] & " yrs"
+		displayFolder: 9 Story text
+		lineageTag: c8b16807-24b9-42f2-a2a1-995abe526188
+
+	measure 'Key When Insight Colour' = IF ( DIVIDE ( [Cheap Season Hits], [Cheap Season Years] ) >= 0.8, "#047857", "#B45309" )
+		displayFolder: 9 Story text
+		lineageTag: bd45e92d-390c-4ef8-a444-dbbafc1639d1
+
+	measure 'Key When Action' = [Cheap Season]
+		displayFolder: 9 Story text
+		lineageTag: e00ac045-7720-4ad9-85d9-998f3ea1aa50
+
+	measure 'Key When Action Colour' = "#047857"
+		displayFolder: 9 Story text
+		lineageTag: d34161a5-cad9-40f3-9cb5-148efa3f9c4d
+
+	measure 'Key Where Observation' = FORMAT ( [Best Source Saving %], "+0%;-0%;0%" )
+		displayFolder: 9 Story text
+		lineageTag: 3213571d-fd6b-433a-a05d-62cf4519d866
+
+	measure 'Key Where Observation Colour' = IF ( [Best Source Saving %] < 0, "#047857", "#DC2626" )
+		displayFolder: 9 Story text
+		lineageTag: d3fde6c5-4040-4a0a-9454-7b428b575f29
+
+	measure 'Key Where Insight' =
+			VAR b = [Best Source State]
+			RETURN FORMAT ( CALCULATE ( [Saving per Tonne vs Home (₹)], dim_state[state] = b ), "₹#,0" )
+		displayFolder: 9 Story text
+		lineageTag: 314bb9d8-a61b-46ef-be89-2eff03c264b4
+
+	measure 'Key Where Insight Colour' = "#047857"
+		displayFolder: 9 Story text
+		lineageTag: b634114a-9daf-4a8e-b789-f0fffb725c9c
+
+	measure 'Txt Where Insight Static' = "Producing-state mandis can undercut local wholesale even after freight. Compare on landed cost."
+		displayFolder: 9 Story text
+		lineageTag: d38ab1d2-8ab5-4cfa-9829-a70a2903f7a6
+
+	measure 'Key Where Action' =
+			VAR b = [Best Source State]
+			RETURN FORMAT ( CALCULATE ( [Landed Price incl. Freight], dim_state[state] = b ), "₹#,0" )
+		displayFolder: 9 Story text
+		lineageTag: e22617ed-6bcf-455c-9cbe-ff756f7e1d69
+
+	measure 'Key Where Action Colour' = "#4338CA"
+		displayFolder: 9 Story text
+		lineageTag: 96d95f87-e560-48b6-ae9f-b5e3c2a4d844
+
+	measure 'Key Warn Observation' = FORMAT ( [Arrival-Price Correlation], "0.00" )
+		displayFolder: 9 Story text
+		lineageTag: d4aabaf1-9dd2-4e49-bc00-3e8b05ac9869
+
+	measure 'Key Warn Observation Colour' = "#475569"
+		displayFolder: 9 Story text
+		lineageTag: 8b02038e-067e-473f-ab36-b21deb6b7d3d
+
+	measure 'Key Warn Insight' = FORMAT ( [Trigger Odds Multiplier], "0.0x" )
+		displayFolder: 9 Story text
+		lineageTag: fa18d989-aee3-4f0c-b6a5-ede86c27b761
+
+	measure 'Key Warn Insight Colour' = "#DC2626"
+		displayFolder: 9 Story text
+		lineageTag: d86b2f3a-a2c0-4906-8ad5-e9eebc1b629b
+
+	measure 'Key Warn Action' = FORMAT ( [Median Warning Weeks], "0" ) & " wks"
+		displayFolder: 9 Story text
+		lineageTag: 1bc811cc-bb9a-4a7b-816d-7cb9ed49cc1d
+
+	measure 'Key Warn Action Colour' = "#B45309"
+		displayFolder: 9 Story text
+		lineageTag: cedfba4a-5f76-4e91-a350-2c1d2104bf11
+
+	measure 'Txt Warn Action Static' = "On AMBER: call off contracted volumes, release stock and switch to substitute recipes."
+		displayFolder: 9 Story text
+		lineageTag: ff9a0bdc-d307-4736-a0f6-26f21190ff95
+
+	measure 'Key Cost Observation' = FORMAT ( CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ), "₹0.0" ) & " cr"
+		displayFolder: 9 Story text
+		lineageTag: 4eb06298-f273-428c-b0ca-76848ef5694c
+
+	measure 'Key Cost Observation Colour' = "#DC2626"
+		displayFolder: 9 Story text
+		lineageTag: 6497be7b-fc47-4740-969d-1cb0df78c6cd
+
+	measure 'Key Cost Insight' = IF ( SELECTEDVALUE ( dim_commodity[storable] ) = "No", "n/a", ( [Years Storage Paid Off] + 0 ) & "/" & [Years Tested] & " yrs" )
+		displayFolder: 9 Story text
+		lineageTag: fb7215ff-23c1-406b-b628-ed12768b1540
+
+	measure 'Key Cost Insight Colour' = [Storage Result Colour]
+		displayFolder: 9 Story text
+		lineageTag: f45da4f2-cb2c-4429-a2c0-7ba9e12db98e
+
+	measure 'Key Cost Action' = "₹" & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
+		displayFolder: 9 Story text
+		lineageTag: d4ad0394-3d0a-4e67-b949-01fcc73c3d09
+
+	measure 'Key Cost Action Colour' = "#B45309"
+		displayFolder: 9 Story text
+		lineageTag: 75ac0e75-76cd-4791-91bd-13ba81df2229
+
+	measure 'Key Trend Observation' = FORMAT ( [Worst Year Ratio], "0.0x" )
+		displayFolder: 9 Story text
+		lineageTag: e52d6158-6532-44fb-896f-f09cf334e8d9
+
+	measure 'Key Trend Observation Colour' = "#DC2626"
+		displayFolder: 9 Story text
+		lineageTag: 75047f98-6592-4e37-ac7a-9a558f0dfb3f
+
+	measure 'Key Trend Insight' = FORMAT ( DIVIDE ( [Volatility 2022-24], [Volatility 2015-17] ) - 1, "+0%;-0%;0%" )
+		displayFolder: 9 Story text
+		lineageTag: 46c21125-cffe-4bf0-85ee-7c7cef231c5f
+
+	measure 'Key Trend Insight Colour' =
+			VAR c = DIVIDE ( [Volatility 2022-24], [Volatility 2015-17] ) - 1
+			RETURN SWITCH ( TRUE (), c > 0.1, "#DC2626", c < -0.1, "#047857", "#475569" )
+		displayFolder: 9 Story text
+		lineageTag: 953538f2-0583-447f-88cd-0182d4e356e7
+
+	measure 'Key Trend Action' = IF ( [Real Change 2022-24 vs 2015-17 %] > 0.1 || [Volatility 2022-24] > [Volatility 2015-17] * 1.1, "30–40%", "Peak only" )
+		displayFolder: 9 Story text
+		lineageTag: 8d6fe355-e08f-4989-9351-c41bd23a9b7d
+
+	measure 'Key Trend Action Colour' = "#4338CA"
+		displayFolder: 9 Story text
+		lineageTag: 3a4fd305-7c46-4001-9ac5-b04d2b922dc5
+
+	measure 'Key Value Observation' =
+			VAR h = [Highest-Paying State]
+			RETURN FORMAT ( CALCULATE ( [State Avg Price (₹/qtl)], dim_state[state] = h ), "₹#,0" )
+		displayFolder: 9 Story text
+		lineageTag: 78ad2ab3-aba3-411d-a78a-e8d3708b5da3
+
+	measure 'Key Value Observation Colour' = "#4338CA"
+		displayFolder: 9 Story text
+		lineageTag: b48aeb0d-c165-4308-9127-8e6afa0a7044
+
+	measure 'Key Value Insight' = FORMAT ( [Peak-to-Trough Swing], "0.0x" )
+		displayFolder: 9 Story text
+		lineageTag: 70184c84-a745-4d0d-8239-f18fe46d24c7
+
+	measure 'Key Value Insight Colour' = "#B45309"
+		displayFolder: 9 Story text
+		lineageTag: 744904cb-3454-4dd4-b733-fed95c565e4a
+
+	measure 'Txt Value Insight Static' = "A buyer's cheapest month is a farmer's weakest. Storage and direct contracts can share the gap."
+		displayFolder: 9 Story text
+		lineageTag: 5f9794fe-ffc5-406f-a1db-7d6da4338595
+
+	measure 'Key Value Action' = [Costliest Month]
+		displayFolder: 9 Story text
+		lineageTag: 1ec5c1de-4406-4a41-af4b-345c78211116
+
+	measure 'Key Value Action Colour' = "#047857"
+		displayFolder: 9 Story text
+		lineageTag: 17b0e334-a1a2-4758-9f12-0ed598c7e906
+
+	measure 'Key Desk Observation' = COUNTROWS ( FILTER ( ALL ( dim_commodity[vegetable] ), [Status Price vs Norm %] < 0 ) ) + 0 & " of 3"
+		displayFolder: 9 Story text
+		lineageTag: 9a661e59-b1a5-441a-9481-185c12d9590b
+
+	measure 'Key Desk Observation Colour' = "#047857"
+		displayFolder: 9 Story text
+		lineageTag: 2acbf675-63e4-40e9-a614-eb7a8261f8b0
+
+	measure 'Key Desk Insight' = FORMAT ( AVERAGEX ( ALL ( dim_commodity[vegetable] ), [Peak-to-Trough Swing] ), "0.0x" )
+		displayFolder: 9 Story text
+		lineageTag: 80b8d1ed-1337-42d0-af44-4a742f6b5558
+
+	measure 'Key Desk Insight Colour' = "#B45309"
+		displayFolder: 9 Story text
+		lineageTag: e082fb6f-4c38-4b85-ab84-f3b3e0cf3eae
+
+	measure 'Key Desk Action' = COUNTROWS ( FILTER ( ALL ( dim_commodity[vegetable] ), LEFT ( [Action This Month], 3 ) = "BUY" ) ) + 0 & " of 3"
+		displayFolder: 9 Story text
+		lineageTag: e225d26b-6835-41c3-9311-40ad1fa3d0f2
+
+	measure 'Key Desk Action Colour' = "#047857"
+		displayFolder: 9 Story text
+		lineageTag: dede4a84-cc03-491f-9d33-188fab970e2c
+
+	measure 'Key Case Observation' = "+130%"
+		displayFolder: 9 Story text
+		lineageTag: 831c22b9-da54-4e94-b8f8-5f5f8d020db6
+
+	measure 'Key Case Observation Colour' = "#DC2626"
+		displayFolder: 9 Story text
+		lineageTag: 012933e6-7829-4609-93ed-74bd22c06205
+
+	measure 'Txt Case Observation Static' = "AMBER triggered on 26 Jun at +30%. A week later prices were +130%, then 9 weeks in shock."
+		displayFolder: 9 Story text
+		lineageTag: 99c4c0f7-0348-48b6-a0e4-1807ac03c90a
+
+	measure 'Key Case Insight' = "1 week"
+		displayFolder: 9 Story text
+		lineageTag: 7f3247df-3b0c-4240-8149-f9afdfd5e5ba
+
+	measure 'Key Case Insight Colour' = "#B45309"
+		displayFolder: 9 Story text
+		lineageTag: dba26926-416e-4ecd-8278-29502a2afb7e
+
+	measure 'Txt Case Insight Static' = "The signal was valid but gave one week's notice; only pre-agreed plans could use it."
+		displayFolder: 9 Story text
+		lineageTag: ccebdcc5-1d52-4639-9a77-2eb6d570accc
+
+	measure 'Key Case Action' = "Jul–Aug"
+		displayFolder: 9 Story text
+		lineageTag: 0904934c-f218-4c0f-8f9d-32d754e1766f
+
+	measure 'Key Case Action Colour' = "#4338CA"
+		displayFolder: 9 Story text
+		lineageTag: 928a8ed2-afec-4458-88a0-583ea80cea7e
+
+	measure 'Txt Case Action Static' = "Budget for this scenario: tomato cover for Jul–Aug, substitute recipes ready by June."
+		displayFolder: 9 Story text
+		lineageTag: 5715d920-3038-471b-a342-2e5f4539362e
 
 	column Measures
 		dataType: string

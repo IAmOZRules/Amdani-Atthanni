@@ -30,6 +30,7 @@ ref table 'Buy Month'
 ref table 'Use Month'
 ref table 'Home State'
 ref table _Measures
+ref table 'Price Band'
 
 ref cultureInfo en-US
 

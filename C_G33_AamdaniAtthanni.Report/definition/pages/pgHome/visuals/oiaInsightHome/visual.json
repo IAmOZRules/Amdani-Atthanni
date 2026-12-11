@@ -3,9 +3,9 @@
   "name": "oiaInsightHome",
   "position": {
     "x": 592,
-    "y": 726,
+    "y": 690,
     "z": 10000,
-    "height": 76,
+    "height": 112,
     "width": 414,
     "tabOrder": 10000
   },
@@ -19,24 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "INSIGHT",
+                    "value": " ",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#4f46e5"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Price shocks recur every year. With per-plate fees fixed, each shock comes straight out of margin.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2937"
+                      "fontSize": "8pt"
                     }
                   }
                 ]

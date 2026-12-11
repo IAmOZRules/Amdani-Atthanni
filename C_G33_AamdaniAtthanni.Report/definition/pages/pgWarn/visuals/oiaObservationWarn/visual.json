@@ -3,9 +3,9 @@
   "name": "oiaObservationWarn",
   "position": {
     "x": 170,
-    "y": 726,
+    "y": 690,
     "z": 9000,
-    "height": 76,
+    "height": 112,
     "width": 414,
     "tabOrder": 9000
   },
@@ -21,10 +21,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#64748B",
-                      "fontWeight": "bold"
+                      "fontSize": "8pt"
                     }
                   }
                 ]

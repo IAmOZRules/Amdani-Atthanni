@@ -3,9 +3,9 @@
   "name": "oiaInsightValue",
   "position": {
     "x": 592,
-    "y": 726,
+    "y": 690,
     "z": 14000,
-    "height": 76,
+    "height": 112,
     "width": 414,
     "tabOrder": 13000
   },
@@ -19,24 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "INSIGHT",
+                    "value": " ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#4F46E5",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "A buyer's cheapest month is a farmer's weakest. Storage and direct contracts can share the gap.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1F2937"
+                      "fontSize": "8pt"
                     }
                   }
                 ]

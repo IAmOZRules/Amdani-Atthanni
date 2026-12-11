@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "dynCostAction",
   "position": {
-    "x": 1018,
-    "y": 730,
+    "x": 1170,
+    "y": 696,
     "z": 24000,
-    "height": 68,
-    "width": 408,
+    "height": 102,
+    "width": 252,
     "tabOrder": 26000
   },
   "visual": {
@@ -63,7 +63,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -141,7 +141,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "11D"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },
@@ -213,7 +213,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "394D"
+                  "Value": "242D"
                 }
               }
             }
