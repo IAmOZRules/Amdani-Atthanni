@@ -2,8 +2,8 @@
 
 Checked: `C_G33_AamdaniAtthanni_Proposal.pdf` against the report as of commit `eb56dc9`.
 
-**Status (10 Dec):**
-- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail), B5 (state map), A2, A3, A4, B7, B11, B13, B19, D5, B14 (storage simulator fixes), B22 (Early Warning redesign), B20 (Action Plan), B23 (Price Pressure chart), D8 (bigger strip with key figures), D9 (visual variety). Closed: B8 (region).
+**Status (11 Dec):**
+- **Done:** A1 (observation / insight / recommendation strip), A5 (text follows the vegetable picker), B2 (peak season), B3 (cheap-season reliability), B15 (volatility trend), B16 (three-vegetable comparison), B17 (July 2023 story), D3 (English page names), B6 (backup source), B12 (shock length), B18 (State Detail), B5 (state map), A2, A3, A4, B7, B11, B13, B19, D5, B14 (storage simulator fixes), B22 (Early Warning redesign), B20 (Action Plan), B23 (Price Pressure chart), D8 (bigger strip with key figures), D9 (visual variety), D10 (visual theme). Closed: B8 (region).
 - **In progress:** A6 and B10 (cards converted; reference labels pending one Desktop example).
 - **Resolved:** B9 (numbers checked; no change needed).
 - **Everything else:** open.
@@ -126,6 +126,7 @@ Source: `Div C-DV_End_Course_Project_PGDM_26-28.pdf`. Final submission (.pbix + 
 | D7 | Nice | Proposal Division/Group row (cover table) | The PDF text extraction shows "Division / Group" with the members' names shifted into the wrong rows; it may only be an extraction artefact | Open the PDF and check the cover table reads correctly. It's already submitted, so this only matters if you re-upload. |
 | D8 | **Done** | Professor feedback (10 Dec): the observation, insight and recommendation text is too small, and the key numbers should stand out | Strip text was 9 pt with no emphasis | **Done 11 Dec.** On all 9 pages each card now leads with a key figure (18 pt, coloured by impact: red bad, amber caution, green good, indigo neutral) with a short caption, and the sentence beside it at 11 pt. 27 `Key <Page> <Slot>` and `Key <Page> <Slot> Colour` measures; fixed-text cards moved to `Txt <Page> <Slot> Static` measures. The strip grew from 76 to 112 px; charts above lost about 36 px. |
 | D9 | **Done** | Professor feedback: use a wider variety of visuals; the report should read as exploratory analysis | Mostly line and column charts | **Done 11 Dec.** Price Pressure: average line, peak and low markers, peak/low/average in the subtitle (`Txt Home Chart Sub`), and a price-vs-norm histogram (`Price Band` table, `Months in Band`). Cost of Shocks: extra-spend chart became a decomposition tree (vegetable, year, season; order to be locked in Desktop). Risk Trend: shock weeks became a ribbon chart across all three vegetables. |
+| D10 | **Done** | Report should look modern and consistent | Default look; mixed card and button styles | **Done 11 Dec.** Restyled after the Cogent HR reference: warm beige pages, transparent page headers with 24 pt dark titles, an inset navy sidebar with a lime pill for the current page, white cards with rounded corners. Status colours remapped across all measures and visuals (red #D94551, green #2F9E6B, amber #C27C0E / #F0A73A, navy #201F32). All 19 action buttons are steel blue #5B7FC7 with white, centred text. Also: Where to Buy and Value key figures show state names again in wider boxes, key-figure padding removed to stop clipping ("7/8 yrs"), strip titles raised to 10 pt. |
 
 ---
 

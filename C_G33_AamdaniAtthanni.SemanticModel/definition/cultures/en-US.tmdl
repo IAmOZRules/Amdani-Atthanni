@@ -2531,7 +2531,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "landed ₹/qtl": {
+			          "primary source": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3119,7 +3119,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "best market ₹/qtl": {
+			          "highest-paying market": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

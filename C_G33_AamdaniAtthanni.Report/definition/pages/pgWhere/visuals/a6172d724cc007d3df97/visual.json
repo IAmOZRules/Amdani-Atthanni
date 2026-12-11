@@ -23,8 +23,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "20pt",
-                      "color": "#ffffff"
+                      "fontSize": "24pt",
+                      "color": "#1D1D1D"
                     }
                   },
                   {
@@ -33,7 +33,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9pt",
-                      "color": "#a5b4fc"
+                      "color": "#8C8A99"
                     }
                   }
                 ]
@@ -63,25 +63,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1E1B4B'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }

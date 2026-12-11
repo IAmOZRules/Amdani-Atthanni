@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "sbPanelCost",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 6,
+    "y": 8,
     "z": 25000,
-    "height": 810,
-    "width": 150,
+    "height": 794,
+    "width": 146,
     "tabOrder": 27000
   },
   "visual": {
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
-                      "color": "#A5B4FC"
+                      "color": "#DAF376"
                     }
                   }
                 ]
@@ -66,7 +66,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F32'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -114,7 +132,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B4B'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }

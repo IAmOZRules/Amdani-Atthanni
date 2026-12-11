@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "sbRailWhere",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 6,
+    "y": 8,
     "z": 21000,
-    "height": 810,
-    "width": 44,
+    "height": 794,
+    "width": 40,
     "tabOrder": 22000
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#1E1B4B"
+                      "color": "#201F32"
                     }
                   }
                 ]
@@ -53,7 +53,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F32'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -101,7 +119,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B4B'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }

@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "7pt",
-                      "color": "#c7d2fe"
+                      "color": "#D8D2C8"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "7pt",
-                      "color": "#a5b4fc"
+                      "color": "#DAF376"
                     }
                   }
                 ]
@@ -48,7 +48,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "7pt",
-                      "color": "#a5b4fc"
+                      "color": "#DAF376"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "7pt",
-                      "color": "#a5b4fc"
+                      "color": "#DAF376"
                     }
                   }
                 ]

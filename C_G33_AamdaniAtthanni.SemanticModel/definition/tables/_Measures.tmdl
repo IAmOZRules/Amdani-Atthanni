@@ -107,10 +107,10 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( p ), "#9CA3AF",
-			        p >= 0.5, "#DC2626",
-			        p >= 0.2, "#F59E0B",
-			        "#10B981"
+			        ISBLANK ( p ), "#A9A59F",
+			        p >= 0.5, "#D94551",
+			        p >= 0.2, "#F0A73A",
+			        "#2F9E6B"
 			    )
 		displayFolder: 0 Core
 		lineageTag: 7a1de539-23e1-4e69-8900-9117d3a9dc62
@@ -209,24 +209,24 @@ table _Measures
 			    SWITCH (
 			        TRUE (),
 			        ISBLANK ( i ), BLANK (),
-			        i <= 0.75, "#047857",
-			        i <= 0.90, "#A7F3D0",
-			        i < 1.10, "#F8FAFC",
-			        i < 1.30, "#FCA5A5",
-			        "#DC2626"
+			        i <= 0.75, "#2F9E6B",
+			        i <= 0.90, "#A8D8BF",
+			        i < 1.10, "#FFFFFF",
+			        i < 1.30, "#F2C2C6",
+			        "#D94551"
 			    )
 		displayFolder: 2 Q1 When to buy
 		lineageTag: 1d310596-09c1-4b66-b57a-2a56c2024078
 
 	measure 'Heat Font Colour' =
 			VAR i = [Seasonal Index]
-			RETURN IF ( i <= 0.75 || i >= 1.30, "#FFFFFF", "#1F2937" )
+			RETURN IF ( i <= 0.75 || i >= 1.30, "#FFFFFF", "#1D1D1D" )
 		displayFolder: 2 Q1 When to buy
 		lineageTag: 1f0bd4c4-c58b-4a8e-8ff9-8eddd024cf43
 
 	measure 'Index Bar Colour' =
 			VAR i = [Avg Seasonal Index]
-			RETURN SWITCH ( TRUE (), i <= 0.9, "#10B981", i >= 1.1, "#DC2626", "#CBD5E1" )
+			RETURN SWITCH ( TRUE (), i <= 0.9, "#2F9E6B", i >= 1.1, "#D94551", "#D8D2C8" )
 		displayFolder: 2 Q1 When to buy
 		lineageTag: 7bfa0042-b396-457b-9378-c25068a6e487
 
@@ -347,7 +347,7 @@ table _Measures
 
 	measure 'Landed Bar Colour' =
 			VAR x = [Landed vs Home %]
-			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#9CA3AF", x <= -0.05, "#10B981", x < 0.05, "#CBD5E1", "#DC2626" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#A9A59F", x <= -0.05, "#2F9E6B", x < 0.05, "#D8D2C8", "#D94551" )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: da4e4670-494d-44e1-a64f-c6a34b92067a
 
@@ -435,7 +435,7 @@ table _Measures
 
 	measure 'Wk Alert Colour' =
 			VAR p = [Wk Price vs Norm %]
-			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#9CA3AF", p >= 0.5, "#DC2626", p >= 0.2, "#F59E0B", "#10B981" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#A9A59F", p >= 0.5, "#D94551", p >= 0.2, "#F0A73A", "#2F9E6B" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 397d38ee-5e5b-46be-85ae-ee4f20a0e9cd
 
@@ -629,7 +629,7 @@ table _Measures
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 1010a89c-c7a2-45ee-b1a1-0105366c91b4
 
-	measure 'Storage Gain Colour' = IF ( [Storage Gain %] > 0, "#10B981", "#DC2626" )
+	measure 'Storage Gain Colour' = IF ( [Storage Gain %] > 0, "#2F9E6B", "#D94551" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: ba0fbad2-2edd-4af6-8094-7efe9ecd0b88
 
@@ -774,17 +774,17 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        a,
-			        "BUY + STORE", "#047857",
-			        "LOCK CONTRACT", "#0D9488",
-			        "USE STOCK", "#D97706",
-			        "SUBSTITUTE", "#DC2626",
-			        "BUY SPOT", "#F1F5F9",
+			        "BUY + STORE", "#2F9E6B",
+			        "LOCK CONTRACT", "#2F6F73",
+			        "USE STOCK", "#E96933",
+			        "SUBSTITUTE", "#D94551",
+			        "BUY SPOT", "#F4EFE8",
 			        BLANK ()
 			    )
 		displayFolder: 8 Decision desk
 		lineageTag: ecb3ca47-5366-4722-b06d-cb7f992d3a92
 
-	measure 'Action Font Colour' = IF ( [Action Call] = "BUY SPOT", "#334155", "#FFFFFF" )
+	measure 'Action Font Colour' = IF ( [Action Call] = "BUY SPOT", "#30302E", "#FFFFFF" )
 		displayFolder: 8 Decision desk
 		lineageTag: 67832528-f04d-4855-af8c-94d180e8f4af
 
@@ -835,7 +835,7 @@ table _Measures
 		displayFolder: 8 Decision desk
 		lineageTag: 587ec540-b48b-4983-9724-92109e200fd3
 
-	measure 'Action This Month Colour' = SWITCH ( [Action This Month], "BUY + STORE", "#047857", "LOCK CONTRACT", "#0D9488", "USE STOCK", "#D97706", "SUBSTITUTE", "#DC2626", "BUY SPOT", "#F1F5F9" )
+	measure 'Action This Month Colour' = SWITCH ( [Action This Month], "BUY + STORE", "#2F9E6B", "LOCK CONTRACT", "#2F6F73", "USE STOCK", "#E96933", "SUBSTITUTE", "#D94551", "BUY SPOT", "#F4EFE8" )
 		displayFolder: 8 Decision desk
 		lineageTag: 48dcd85d-88e2-4b44-a3f3-cb51ff647271
 
@@ -1246,10 +1246,10 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( st ) || ISBLANK ( na ), "#475569",
-			        st > na * 1.1, "#DC2626",
-			        st < na * 0.9, "#047857",
-			        "#475569"
+			        ISBLANK ( st ) || ISBLANK ( na ), "#4A4946",
+			        st > na * 1.1, "#D94551",
+			        st < na * 0.9, "#2F9E6B",
+			        "#4A4946"
 			    )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 64442ef8-364e-46c9-83f6-a9565e28dd1f
@@ -1298,12 +1298,12 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( v ) || [Is Major Source] = 0, "#F3F4F6",
-			        v <= -0.15, "#4FA88A",
-			        v <= -0.05, "#B5DECF",
-			        v < 0.05, "#CBD5E1",
-			        v < 0.15, "#F3C1C1",
-			        "#D97C7C"
+			        ISBLANK ( v ) || [Is Major Source] = 0, "#EEE9E1",
+			        v <= -0.15, "#2F9E6B",
+			        v <= -0.05, "#A8D8BF",
+			        v < 0.05, "#D8D2C8",
+			        v < 0.15, "#F2C2C6",
+			        "#E07A82"
 			    )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 6653b93a-c034-4604-8928-ad59468fb99d
@@ -1413,21 +1413,21 @@ table _Measures
 	/// Severity colour for the cost cards: red 15%+ of spend, amber 5-15%, green below
 	measure 'Shock Cost Colour' =
 			VAR s = [Shock Cost % of Spend]
-			RETURN SWITCH ( TRUE (), ISBLANK ( s ), "#475569", s >= 0.15, "#DC2626", s >= 0.05, "#B45309", "#047857" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( s ), "#4A4946", s >= 0.15, "#D94551", s >= 0.05, "#C27C0E", "#2F9E6B" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 12c4aa7e-d901-4d1d-b2b9-d73532d92be8
 
 	/// Red above 6 weeks, amber 3-6, green below 3
 	measure 'Shock Length Colour' =
 			VAR l = [Median Shock Length (wks)]
-			RETURN SWITCH ( TRUE (), ISBLANK ( l ), "#475569", l > 6, "#DC2626", l >= 3, "#B45309", "#047857" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( l ), "#4A4946", l > 6, "#D94551", l >= 3, "#C27C0E", "#2F9E6B" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: d3638d68-eb1d-401d-b25d-8d9b27c76310
 
 	/// Red at one or more escalation triggers a year, amber below, green at none
 	measure 'Escalation Colour' =
 			VAR r = DIVIDE ( [Escalation Triggers], [Years in View] )
-			RETURN SWITCH ( TRUE (), [Escalation Triggers] = 0, "#047857", r >= 1, "#DC2626", "#B45309" )
+			RETURN SWITCH ( TRUE (), [Escalation Triggers] = 0, "#2F9E6B", r >= 1, "#D94551", "#C27C0E" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 591e41a1-2af2-49c0-b9ca-9e36cd2e6574
 
@@ -1435,14 +1435,14 @@ table _Measures
 	measure 'Storage Result Colour' =
 			VAR st = SELECTEDVALUE ( dim_commodity[storable] )
 			VAR w = DIVIDE ( [Years Storage Paid Off], [Years Tested] )
-			RETURN SWITCH ( TRUE (), [Storage Input Error], "#DC2626", st <> "Yes" || ISBLANK ( w ), "#475569", w >= 0.7, "#047857", w >= 0.5, "#B45309", "#DC2626" )
+			RETURN SWITCH ( TRUE (), [Storage Input Error], "#D94551", st <> "Yes" || ISBLANK ( w ), "#4A4946", w >= 0.7, "#2F9E6B", w >= 0.5, "#C27C0E", "#D94551" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: bfdfefdc-6631-4ea7-b1f6-c87be714da12
 
 	/// Green when storage gained on average, red when it lost
 	measure 'Storage Gain Card Colour' =
 			VAR g = [Avg Storage Gain %]
-			RETURN SWITCH ( TRUE (), [Storage Input Error], "#DC2626", ISBLANK ( g ), "#475569", g > 0, "#047857", "#DC2626" )
+			RETURN SWITCH ( TRUE (), [Storage Input Error], "#D94551", ISBLANK ( g ), "#4A4946", g > 0, "#2F9E6B", "#D94551" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 1ac78239-3195-4d32-83de-d36bd5f6d474
 
@@ -1451,11 +1451,11 @@ table _Measures
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: d1d201a9-0726-4cc1-8fbc-95075fd2edf3
 
-	measure 'Use In Header Colour' = IF ( [Storage Input Error], "#DC2626", "#4F46E5" )
+	measure 'Use In Header Colour' = IF ( [Storage Input Error], "#D94551", "#201F32" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 84e2602f-85ec-44b9-b9cf-9543151834fd
 
-	measure 'Use In Border Colour' = IF ( [Storage Input Error], "#DC2626", "#FFFFFF" )
+	measure 'Use In Border Colour' = IF ( [Storage Input Error], "#D94551", "#FFFFFF" )
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 63f499e3-4d39-4881-9603-8833f8b7da59
 
@@ -1494,35 +1494,35 @@ table _Measures
 		lineageTag: f1c3d3c0-b5cb-405a-99bf-f4d00b1a53f1
 
 	/// Red when a shock followed, green when it did not
-	measure 'Trigger Outcome Colour' = SWITCH ( [Trigger Outcome Txt], "Yes", "#DC2626", "No", "#047857" )
+	measure 'Trigger Outcome Colour' = SWITCH ( [Trigger Outcome Txt], "Yes", "#D94551", "No", "#2F9E6B" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 5bac7a3f-6787-43bc-ae82-2f6b080a264b
 
 	/// Green when AMBER at least doubles the shock odds
 	measure 'Odds Uplift Colour' =
 			VAR x = [Trigger Odds Multiplier]
-			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x >= 2, "#047857", "#B45309" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x >= 2, "#2F9E6B", "#C27C0E" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 63d766b2-0b5f-4117-b598-b9f92c3629b9
 
 	/// Green at 2+ weeks of warning, amber below
 	measure 'Lead Time Colour' =
 			VAR w = [Median Warning Weeks]
-			RETURN SWITCH ( TRUE (), ISBLANK ( w ), "#475569", w >= 2, "#047857", "#B45309" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( w ), "#4A4946", w >= 2, "#2F9E6B", "#C27C0E" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 228e3fc1-62aa-411c-aa52-4b400e326a72
 
 	/// Trigger log: red at RED (+50%), amber at AMBER (+20%)
 	measure 'Wk Price Colour' =
 			VAR x = [Wk Price vs Norm %]
-			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x >= 0.5, "#DC2626", x >= 0.2, "#B45309", "#475569" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x >= 0.5, "#D94551", x >= 0.2, "#C27C0E", "#4A4946" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: ba381682-8975-4004-8f65-7102135d9692
 
 	/// Trigger log: red when arrivals are 10%+ below norm (supply squeeze), green when 10%+ above
 	measure 'Wk Arrivals Colour' =
 			VAR x = [Wk Arrivals vs Norm %]
-			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#475569", x <= -0.1, "#DC2626", x >= 0.1, "#047857", "#475569" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x <= -0.1, "#D94551", x >= 0.1, "#2F9E6B", "#4A4946" )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: a5a8169a-d66d-482d-82cc-f527be4499d5
 
@@ -1558,7 +1558,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 7bc12a16-48dd-41d8-9c23-d545e19f7cdf
 
-	measure 'Action This Month Font' = IF ( [Action This Month] = "BUY SPOT", "#1F2937", "#FFFFFF" )
+	measure 'Action This Month Font' = IF ( [Action This Month] = "BUY SPOT", "#1D1D1D", "#FFFFFF" )
 		displayFolder: 8 Decision desk
 		lineageTag: 00b8afec-2b63-49cb-b79f-613e68119cb3
 
@@ -1591,7 +1591,7 @@ table _Measures
 	/// Darker alert colour for card text: red, amber, green
 	measure 'Status Text Colour' =
 			VAR p = [Status Price vs Norm %]
-			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#475569", p >= 0.5, "#DC2626", p >= 0.2, "#B45309", "#047857" )
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#4A4946", p >= 0.5, "#D94551", p >= 0.2, "#C27C0E", "#2F9E6B" )
 		displayFolder: 1 Home status
 		lineageTag: 62f480a6-5dac-4a5c-9384-a1faa92ae053
 
@@ -1646,7 +1646,7 @@ table _Measures
 		lineageTag: aedfa429-b29d-45c4-9224-bfc8a0749b5f
 
 	/// Histogram bar colour: green below norm, grey near it, amber and red above
-	measure 'Band Colour' = SWITCH ( SELECTEDVALUE ( 'Price Band'[BandOrder] ), 1, "#047857", 2, "#6EE7B7", 3, "#CBD5E1", 4, "#F59E0B", 5, "#DC2626" )
+	measure 'Band Colour' = SWITCH ( SELECTEDVALUE ( 'Price Band'[BandOrder] ), 1, "#2F9E6B", 2, "#A8D8BF", 3, "#D8D2C8", 4, "#F0A73A", 5, "#D94551" )
 		displayFolder: 1 Home status
 		lineageTag: 5212ea9f-450f-4a12-bb9e-9c50f9ff0796
 
@@ -1679,7 +1679,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 76ace348-08a6-4d68-940d-29d4b9876ab9
 
-	measure 'Key Home Observation Colour' = "#DC2626"
+	measure 'Key Home Observation Colour' = "#D94551"
 		displayFolder: 9 Story text
 		lineageTag: 449084da-4294-4e2f-827b-a13a015e2c03
 
@@ -1690,7 +1690,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: ccbba087-22b2-498e-9c2b-56150b02fac2
 
-	measure 'Key Home Insight Colour' = "#DC2626"
+	measure 'Key Home Insight Colour' = "#D94551"
 		displayFolder: 9 Story text
 		lineageTag: 8776c987-8cbf-4720-aa6a-3376e51b9cef
 
@@ -1710,7 +1710,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 9fa8c070-b0e6-42f3-849a-e6ebca03737b
 
-	measure 'Key When Observation Colour' = "#B45309"
+	measure 'Key When Observation Colour' = "#C27C0E"
 		displayFolder: 9 Story text
 		lineageTag: 0ebbc0f5-a26a-4133-8745-b1f1af4673f6
 
@@ -1718,7 +1718,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: c8b16807-24b9-42f2-a2a1-995abe526188
 
-	measure 'Key When Insight Colour' = IF ( DIVIDE ( [Cheap Season Hits], [Cheap Season Years] ) >= 0.8, "#047857", "#B45309" )
+	measure 'Key When Insight Colour' = IF ( DIVIDE ( [Cheap Season Hits], [Cheap Season Years] ) >= 0.8, "#2F9E6B", "#C27C0E" )
 		displayFolder: 9 Story text
 		lineageTag: bd45e92d-390c-4ef8-a444-dbbafc1639d1
 
@@ -1726,7 +1726,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: e00ac045-7720-4ad9-85d9-998f3ea1aa50
 
-	measure 'Key When Action Colour' = "#047857"
+	measure 'Key When Action Colour' = "#2F9E6B"
 		displayFolder: 9 Story text
 		lineageTag: d34161a5-cad9-40f3-9cb5-148efa3f9c4d
 
@@ -1734,7 +1734,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 3213571d-fd6b-433a-a05d-62cf4519d866
 
-	measure 'Key Where Observation Colour' = IF ( [Best Source Saving %] < 0, "#047857", "#DC2626" )
+	measure 'Key Where Observation Colour' = IF ( [Best Source Saving %] < 0, "#2F9E6B", "#D94551" )
 		displayFolder: 9 Story text
 		lineageTag: d3fde6c5-4040-4a0a-9454-7b428b575f29
 
@@ -1744,7 +1744,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 314bb9d8-a61b-46ef-be89-2eff03c264b4
 
-	measure 'Key Where Insight Colour' = "#047857"
+	measure 'Key Where Insight Colour' = "#2F9E6B"
 		displayFolder: 9 Story text
 		lineageTag: b634114a-9daf-4a8e-b789-f0fffb725c9c
 
@@ -1752,13 +1752,11 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: d38ab1d2-8ab5-4cfa-9829-a70a2903f7a6
 
-	measure 'Key Where Action' =
-			VAR b = [Best Source State]
-			RETURN FORMAT ( CALCULATE ( [Landed Price incl. Freight], dim_state[state] = b ), "₹#,0" )
+	measure 'Key Where Action' = [Best Source State]
 		displayFolder: 9 Story text
 		lineageTag: e22617ed-6bcf-455c-9cbe-ff756f7e1d69
 
-	measure 'Key Where Action Colour' = "#4338CA"
+	measure 'Key Where Action Colour' = "#201F32"
 		displayFolder: 9 Story text
 		lineageTag: 96d95f87-e560-48b6-ae9f-b5e3c2a4d844
 
@@ -1766,7 +1764,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: d4aabaf1-9dd2-4e49-bc00-3e8b05ac9869
 
-	measure 'Key Warn Observation Colour' = "#475569"
+	measure 'Key Warn Observation Colour' = "#4A4946"
 		displayFolder: 9 Story text
 		lineageTag: 8b02038e-067e-473f-ab36-b21deb6b7d3d
 
@@ -1774,7 +1772,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: fa18d989-aee3-4f0c-b6a5-ede86c27b761
 
-	measure 'Key Warn Insight Colour' = "#DC2626"
+	measure 'Key Warn Insight Colour' = "#D94551"
 		displayFolder: 9 Story text
 		lineageTag: d86b2f3a-a2c0-4906-8ad5-e9eebc1b629b
 
@@ -1782,7 +1780,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 1bc811cc-bb9a-4a7b-816d-7cb9ed49cc1d
 
-	measure 'Key Warn Action Colour' = "#B45309"
+	measure 'Key Warn Action Colour' = "#C27C0E"
 		displayFolder: 9 Story text
 		lineageTag: cedfba4a-5f76-4e91-a350-2c1d2104bf11
 
@@ -1794,7 +1792,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 4eb06298-f273-428c-b0ca-76848ef5694c
 
-	measure 'Key Cost Observation Colour' = "#DC2626"
+	measure 'Key Cost Observation Colour' = "#D94551"
 		displayFolder: 9 Story text
 		lineageTag: 6497be7b-fc47-4740-969d-1cb0df78c6cd
 
@@ -1810,7 +1808,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: d4ad0394-3d0a-4e67-b949-01fcc73c3d09
 
-	measure 'Key Cost Action Colour' = "#B45309"
+	measure 'Key Cost Action Colour' = "#C27C0E"
 		displayFolder: 9 Story text
 		lineageTag: 75ac0e75-76cd-4791-91bd-13ba81df2229
 
@@ -1818,7 +1816,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: e52d6158-6532-44fb-896f-f09cf334e8d9
 
-	measure 'Key Trend Observation Colour' = "#DC2626"
+	measure 'Key Trend Observation Colour' = "#D94551"
 		displayFolder: 9 Story text
 		lineageTag: 75047f98-6592-4e37-ac7a-9a558f0dfb3f
 
@@ -1828,7 +1826,7 @@ table _Measures
 
 	measure 'Key Trend Insight Colour' =
 			VAR c = DIVIDE ( [Volatility 2022-24], [Volatility 2015-17] ) - 1
-			RETURN SWITCH ( TRUE (), c > 0.1, "#DC2626", c < -0.1, "#047857", "#475569" )
+			RETURN SWITCH ( TRUE (), c > 0.1, "#D94551", c < -0.1, "#2F9E6B", "#4A4946" )
 		displayFolder: 9 Story text
 		lineageTag: 953538f2-0583-447f-88cd-0182d4e356e7
 
@@ -1836,17 +1834,15 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 8d6fe355-e08f-4989-9351-c41bd23a9b7d
 
-	measure 'Key Trend Action Colour' = "#4338CA"
+	measure 'Key Trend Action Colour' = "#201F32"
 		displayFolder: 9 Story text
 		lineageTag: 3a4fd305-7c46-4001-9ac5-b04d2b922dc5
 
-	measure 'Key Value Observation' =
-			VAR h = [Highest-Paying State]
-			RETURN FORMAT ( CALCULATE ( [State Avg Price (₹/qtl)], dim_state[state] = h ), "₹#,0" )
+	measure 'Key Value Observation' = [Highest-Paying State]
 		displayFolder: 9 Story text
 		lineageTag: 78ad2ab3-aba3-411d-a78a-e8d3708b5da3
 
-	measure 'Key Value Observation Colour' = "#4338CA"
+	measure 'Key Value Observation Colour' = "#201F32"
 		displayFolder: 9 Story text
 		lineageTag: b48aeb0d-c165-4308-9127-8e6afa0a7044
 
@@ -1854,7 +1850,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 70184c84-a745-4d0d-8239-f18fe46d24c7
 
-	measure 'Key Value Insight Colour' = "#B45309"
+	measure 'Key Value Insight Colour' = "#C27C0E"
 		displayFolder: 9 Story text
 		lineageTag: 744904cb-3454-4dd4-b733-fed95c565e4a
 
@@ -1866,7 +1862,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 1ec5c1de-4406-4a41-af4b-345c78211116
 
-	measure 'Key Value Action Colour' = "#047857"
+	measure 'Key Value Action Colour' = "#2F9E6B"
 		displayFolder: 9 Story text
 		lineageTag: 17b0e334-a1a2-4758-9f12-0ed598c7e906
 
@@ -1874,7 +1870,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 9a661e59-b1a5-441a-9481-185c12d9590b
 
-	measure 'Key Desk Observation Colour' = "#047857"
+	measure 'Key Desk Observation Colour' = "#2F9E6B"
 		displayFolder: 9 Story text
 		lineageTag: 2acbf675-63e4-40e9-a614-eb7a8261f8b0
 
@@ -1882,7 +1878,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 80b8d1ed-1337-42d0-af44-4a742f6b5558
 
-	measure 'Key Desk Insight Colour' = "#B45309"
+	measure 'Key Desk Insight Colour' = "#C27C0E"
 		displayFolder: 9 Story text
 		lineageTag: e082fb6f-4c38-4b85-ab84-f3b3e0cf3eae
 
@@ -1890,7 +1886,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: e225d26b-6835-41c3-9311-40ad1fa3d0f2
 
-	measure 'Key Desk Action Colour' = "#047857"
+	measure 'Key Desk Action Colour' = "#2F9E6B"
 		displayFolder: 9 Story text
 		lineageTag: dede4a84-cc03-491f-9d33-188fab970e2c
 
@@ -1898,7 +1894,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 831c22b9-da54-4e94-b8f8-5f5f8d020db6
 
-	measure 'Key Case Observation Colour' = "#DC2626"
+	measure 'Key Case Observation Colour' = "#D94551"
 		displayFolder: 9 Story text
 		lineageTag: 012933e6-7829-4609-93ed-74bd22c06205
 
@@ -1910,7 +1906,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 7f3247df-3b0c-4240-8149-f9afdfd5e5ba
 
-	measure 'Key Case Insight Colour' = "#B45309"
+	measure 'Key Case Insight Colour' = "#C27C0E"
 		displayFolder: 9 Story text
 		lineageTag: dba26926-416e-4ecd-8278-29502a2afb7e
 
@@ -1922,7 +1918,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 0904934c-f218-4c0f-8f9d-32d754e1766f
 
-	measure 'Key Case Action Colour' = "#4338CA"
+	measure 'Key Case Action Colour' = "#201F32"
 		displayFolder: 9 Story text
 		lineageTag: 928a8ed2-afec-4458-88a0-583ea80cea7e
 

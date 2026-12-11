@@ -99,7 +99,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B4B'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#312E81'"
+                      "Value": "'#2E2D45'"
                     }
                   }
                 }

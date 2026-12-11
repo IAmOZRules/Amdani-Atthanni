@@ -22,8 +22,8 @@
                     "value": "When to Buy",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "20pt",
-                      "color": "#FFFFFF",
+                      "fontSize": "24pt",
+                      "color": "#1D1D1D",
                       "fontWeight": "bold"
                     }
                   },
@@ -32,7 +32,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9pt",
-                      "color": "#A5B4FC",
+                      "color": "#8C8A99",
                       "fontWeight": "bold"
                     }
                   }
@@ -63,25 +63,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1E1B4B'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }

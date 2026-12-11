@@ -487,7 +487,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FECACA'"
+                      "Value": "'#F6D3D5'"
                     }
                   }
                 }
@@ -505,7 +505,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#8C8A99'"
                     }
                   }
                 }
@@ -523,7 +523,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DC2626'"
+                      "Value": "'#D94551'"
                     }
                   }
                 }
@@ -541,7 +541,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4338CA'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }
@@ -559,7 +559,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#E96933'"
                     }
                   }
                 }
@@ -577,7 +577,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DC2626'"
+                      "Value": "'#D94551'"
                     }
                   }
                 }
@@ -595,7 +595,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#047857'"
+                      "Value": "'#2F9E6B'"
                     }
                   }
                 }
@@ -688,7 +688,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DC2626'"
+                      "Value": "'#D94551'"
                     }
                   }
                 }
@@ -734,7 +734,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#047857'"
+                      "Value": "'#2F9E6B'"
                     }
                   }
                 }
@@ -810,7 +810,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F2937'"
+                      "Value": "'#1D1D1D'"
                     }
                   }
                 }
@@ -846,7 +846,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7280'"
+                      "Value": "'#71716F'"
                     }
                   }
                 }
