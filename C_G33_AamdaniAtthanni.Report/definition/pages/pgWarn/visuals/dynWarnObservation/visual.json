@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "dynWarnObservation",
   "position": {
-    "x": 326,
-    "y": 696,
+    "x": 325.72672973780391,
+    "y": 689.3895043045087,
     "z": 12000,
-    "height": 102,
-    "width": 250,
+    "height": 112.49999500984391,
+    "width": 249.85464008000218,
     "tabOrder": 12000
   },
   "visual": {

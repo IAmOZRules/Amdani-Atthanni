@@ -21,10 +21,10 @@
                   {
                     "value": "Farmers and FPOs",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
-                      "color": "#1D1D1D",
-                      "fontWeight": "bold"
+                      "color": "#1d1d1d"
                     }
                   },
                   {
@@ -32,7 +32,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#71716F"
+                      "color": "#71716f"
                     }
                   }
                 ]

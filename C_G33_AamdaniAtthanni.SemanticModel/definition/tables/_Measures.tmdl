@@ -1011,9 +1011,10 @@ table _Measures
 			VAR wy = MAXX ( w, dim_date[year] )
 			VAR wc = MAXX ( w, [@c] )
 			VAR wp = CALCULATE ( [Shock Cost % of Spend], REMOVEFILTERS ( dim_commodity ), dim_date[year] = wy )
+			VAR ev = CONCATENATEX ( DISTINCT ( SELECTCOLUMNS ( FILTER ( 'Shock Events', 'Shock Events'[Year] = wy ), "@s", 'Shock Events'[Short] ) ), [@s], "; " )
 			RETURN
 			    "Worst year for " & [Outlets Value] & " kitchens: " & wy & ", when shocks added ₹" & FORMAT ( wc, "0.0" )
-			        & " cr (" & FORMAT ( wp, "0%" ) & " of TOP spend)."
+			        & " cr (" & FORMAT ( wp, "0%" ) & " of TOP spend)" & IF ( LEN ( ev ) > 0, ". Cause: " & ev & ".", "." )
 		displayFolder: 9 Story text
 		lineageTag: 4a242b38-4050-4cb7-b0fc-3d79f434ccd5
 
@@ -2063,6 +2064,55 @@ table _Measures
 			    )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 9c38a57f-afc6-468d-9794-51fce3deaa9f
+
+	/// Real-world event behind a shock year, for tooltips (news context)
+	measure 'Shock Event Note' =
+			VAR y = SELECTEDVALUE ( dim_date[year] )
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable] )
+			RETURN
+			    IF ( NOT ISBLANK ( y ), CONCATENATEX ( FILTER ( 'Shock Events', 'Shock Events'[Year] = y && ( ISBLANK ( v ) || 'Shock Events'[Vegetable] = v ) ), 'Shock Events'[Event], "; " ) )
+		displayFolder: 9 Story text
+		lineageTag: a939c476-b6f6-46cc-9fb9-74f9b9fd49de
+
+	/// Action Plan evidence row: chapter 2 rule
+	measure 'Plan Budget Txt' =
+			"2 · BUDGET: price a ₹" & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
+			    & " per kitchen-day shock buffer into client contracts."
+		displayFolder: 9 Story text
+		lineageTag: a43e7baa-ed56-400d-9544-d5b78c2f31c8
+
+	/// Action Plan evidence row: chapter 3 rule
+	measure 'Plan Contracts Txt' =
+			VAR l = CONCATENATEX ( FILTER ( VALUES ( dim_commodity[vegetable] ), [Real Change 2022-24 vs 2015-17 %] > 0.1 || [Volatility 2022-24] > [Volatility 2015-17] * 1.1 ), LOWER ( dim_commodity[vegetable] ), ", " )
+			RETURN
+			    "3 · CONTRACTS: " & IF ( LEN ( l ) > 0, "fix the price on 30–40% of " & l & " volume; spot-buy the rest.", "spot-buy base volume; contract cover for peak months only." )
+		displayFolder: 9 Story text
+		lineageTag: 714807d9-e93f-432e-8dda-7c5e90111cd9
+
+	/// Action Plan evidence row: chapter 4 rule
+	measure 'Plan Timing Txt' =
+			"4 · TIMING: stock onion in " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Onion" )
+			    & " and potato in " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Potato" )
+			    & "; lock tomato contracts in " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Tomato" ) & "."
+		displayFolder: 9 Story text
+		lineageTag: db92c693-6384-4f2b-933d-d939572930b5
+
+	/// Action Plan evidence row: chapter 5 rule
+	measure 'Plan Sourcing Txt' =
+			VAR h = [Home Resolved]
+			VAR o = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Onion" )
+			VAR p = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Potato" )
+			VAR t = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Tomato" )
+			RETURN
+			    "5 · SOURCING for " & h & " kitchens: onion from " & IF ( o = h, "local mandis", o ) & ", potato from " & IF ( p = h, "local mandis", p )
+			        & ", tomato from " & IF ( t = h, "local mandis", t ) & "."
+		displayFolder: 9 Story text
+		lineageTag: d8261bd5-62b7-4700-9ef8-75bc441bb01d
+
+	/// Action Plan evidence row: chapter 6 rule
+	measure 'Plan Signals Txt' = "6 · SIGNALS: act at AMBER, not RED. " & [Trigger Hit Rate Txt] & " of past AMBER crossings became a shock within 8 weeks."
+		displayFolder: 9 Story text
+		lineageTag: 4f66603e-dc1a-4a04-9b0f-e8a5dd9a167e
 
 	column Measures
 		dataType: string

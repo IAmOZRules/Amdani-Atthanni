@@ -77,8 +77,42 @@
               "nativeQueryRef": "season"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shock Event Note"
+                }
+              },
+              "queryRef": "_Measures.Shock Event Note",
+              "nativeQueryRef": "Shock Event Note",
+              "displayName": "What happened (news)"
+            }
+          ]
         }
       }
+    },
+    "objects": {
+      "tree": [
+        {
+          "properties": {
+            "effectiveBarsPerLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

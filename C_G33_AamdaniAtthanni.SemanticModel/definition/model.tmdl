@@ -32,6 +32,7 @@ ref table _Measures
 ref table 'Price Band'
 ref table 'State Route'
 ref table 'Source State'
+ref table 'Shock Events'
 
 ref cultureInfo en-US
 

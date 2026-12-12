@@ -15,6 +15,8 @@ Both were checked against the current report: 9 main pages, 2 hidden pages, 274 
 
 ## 1. The story the dashboard should tell
 
+> **Superseded 12 Dec by section 12** (final story order, no new pages). Kept for the record.
+
 **One-sentence answer:** TOP price shocks are frequent, costly and specific to each vegetable, but the history shows when to buy, where to buy from and which signals to act on, and those levers together make up a procurement plan.
 
 The pages should read as one business argument: situation, stakes, causes, levers, stress test, plan. The suggested order:
@@ -181,3 +183,55 @@ The result is 11 visible pages (9 in the story, 2 or 3 appendices) instead of th
 | 12 Dec | Where to Buy: map | Six-band colour legend (15%+ cheaper to 15%+ dearer than national, plus under 1% of arrivals). |
 | 12 Dec | Layout | Scroll bars removed; overflowing labels and subtitles shortened; buttons centred. |
 | 12 Dec | Packaging | The exported `.pbix` moved to `standalone/`. |
+
+---
+
+## 12. Final story plan (decided 12 Dec)
+
+**Headline:** Price shocks cost a 150-kitchen operator ₹[X] cr over 2015-2025 and show no sign of fading. Three patterns in the history (when to buy, where to buy from, when to act) add up to a procurement plan.
+
+**Verdict on the 11 Dec version.** The pages were strong: dynamic headline sentences, an Observation / Insight / Recommendation strip on every page, about 12 visual types, exploratory framing. The weak points were the order and the ending:
+1. The levers came before the stakes and the diagnosis (Cost and Trend sat at 5 and 6).
+2. The Action Plan never pointed back to the evidence (professor: "the entire story should weave into the action plan").
+3. Shock costs had no real-world causes (professor: "show shocks in cost: Covid, what insights you derive").
+4. There was no sense of position in the story, and no cue for what follows the filters.
+5. The report opened on Early Warning.
+
+### Page order: 2 moves, no new pages
+
+| # | Page | Chapter | Question | Hands off to |
+|---|---|---|---|---|
+| 1 | Price Pressure | The problem | Where are prices against normal, how often do they spike? | ...and that costs money |
+| 2 | Cost of Shocks (was 5) | The stakes | What did shocks cost, in which years, what caused them? Can storage absorb it? | Storage helps onion and potato, not tomato. Is it getting worse? |
+| 3 | Risk Trend (was 6) | The diagnosis | Price level or volatility? | Waiting it out isn't a plan |
+| 4 | When to Buy | Lever 1: timing | Which months were reliably cheap or dear? | Timing alone doesn't beat a bad local market |
+| 5 | Where to Buy | Lever 2: sourcing | Cheapest state after freight from my kitchens? | Neither lever helps if you react late |
+| 6 | Early Warning | Lever 3: signals | What came before past shocks, how often? | Do the levers hold up in a real crisis? |
+| 7 | July 2023 Case | Stress test | How would the levers have played out? | Only a pre-agreed response works, so agree it now |
+| 8 | Action Plan | The plan | What to do this month, and why each rule holds | |
+| A | Wider Impact | Appendix | Farmers and policy | |
+
+State Detail (drill-through) and the alert tooltip stay hidden.
+
+### The five changes
+
+| # | Change | Fixes | Status |
+|---|---|---|---|
+| C1 | Reorder pages; number them in the sidebar ("1 · Price Pressure" ... "8 · Action Plan", "A · Wider Impact") | 1, 4 | Done 12 Dec |
+| C2 | "Why this plan" row on Action Plan: calendar matrix shortened; five buttons (Budget, Contracts, Timing, Sourcing, Signals), each showing the live rule from its chapter and jumping to that page | 2 | Done 12 Dec |
+| C3 | Shock events on Cost of Shocks: `Shock Events` table (6 events checked against our spikes), cause named in the worst-year headline, event shown on hover in the decomposition tree. No new visual | 3 | Done 12 Dec |
+| C4 | Header line on every page: "Chapter N of 8 · <role>" plus "headline and strip follow your filters" | 4 | Done 12 Dec |
+| C5 | Report opens on Price Pressure | 5 | Done 12 Dec |
+
+**Event sources** (for the infographic): onion 2019, Bloomberg Oct 2019 and PIB; potato 2020, Emerald (JADEE-04-2021-0099); tomato 2023, NBC Jul 2023; onion and potato 2024, Business Today Jul 2024. Onion 2020 (rain damage, export ban Sep 2020) still needs a citation.
+
+### Deliberately not doing
+- New pages (Shock Stories, Landed Cost, Thali Meter, Explore): their content folds into existing pages.
+- Previous / Next buttons on every page: the numbered sidebar does the job.
+- LIVE tags, amber outlines, signal pills: one header line covers "highlight dynamic content".
+- More visual types (waterfall, small multiples, quadrant matrix): variety is no longer the gap.
+- Rewriting chart titles as takeaways: page headlines already carry the takeaway.
+
+### Still open, outside the story
+- E2: sample sizes on two Early Warning cards.
+- Data and method write-up goes in the infographic (D6), not a new page.

@@ -1,0 +1,51 @@
+/// Real-world events behind the largest shocks (news context; checked against our shock weeks)
+table 'Shock Events'
+	lineageTag: 898b6f14-39f8-4bee-abdf-3e89a34362fa
+
+	column Year
+		dataType: int64
+		lineageTag: 6323d9e2-2dba-4197-97d1-298210177a9d
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vegetable
+		dataType: string
+		lineageTag: 1001bc37-5b15-4f4c-a7e9-a56968419772
+		summarizeBy: none
+		sourceColumn: [Vegetable]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Event
+		dataType: string
+		lineageTag: aef9f9b9-0d1b-4e6a-8358-8e1a1bec6fa7
+		summarizeBy: none
+		sourceColumn: [Event]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Short
+		dataType: string
+		lineageTag: baf4d6e4-059d-498c-8bea-0f2413defe40
+		summarizeBy: none
+		sourceColumn: [Short]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Shock Events' = calculated
+		mode: import
+		source =
+				DATATABLE (
+					"Year", INTEGER, "Vegetable", STRING, "Event", STRING, "Short", STRING,
+					{
+						{ 2019, "Onion", "Excess monsoon rain damaged the kharif onion crop; exports banned in Sep 2019", "rain-damaged onion crop" },
+						{ 2020, "Onion", "The 2019 shortfall ran into Jan; heavy rain hit the kharif crop again; exports banned in Sep 2020", "rain-hit onion crop" },
+						{ 2020, "Potato", "Covid lockdown disrupted mandis and transport; potato stocks ran short by Nov", "Covid lockdown hit potato supply" },
+						{ 2023, "Tomato", "Heatwave, then heavy monsoon rain damaged tomato crops in key growing states", "heat and rain wrecked the tomato crop" },
+						{ 2024, "Onion", "Extreme heat and lower output kept onion supply tight from Jul", "extreme heat cut onion and potato output" },
+						{ 2024, "Potato", "Extreme heat and lower output kept potato supply tight from Apr", "extreme heat cut onion and potato output" }
+					}
+				)
+
