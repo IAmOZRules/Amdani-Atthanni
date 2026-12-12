@@ -228,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full-year procurement calendar'"
+                  "Value": "'Buying calendar: what to do each month'"
                 }
               }
             },
@@ -273,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'BUY + STORE: low price, storable  ·  LOCK CONTRACT: low price, perishable  ·  BUY SPOT: normal month  ·  USE STOCK: high price, draw down stock  ·  SUBSTITUTE: high price, perishable'"
+                  "Value": "'BUY + STORE: cheap, buy extra and store  ·  LOCK CONTRACT: cheap but perishable, fix the price  ·  BUY SPOT: normal, buy as needed  ·  USE STOCK: dear, use stored stock  ·  SUBSTITUTE: dear, change recipes'"
                 }
               }
             },
@@ -304,7 +304,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full-year procurement calendar. BUY + STORE: low price, storable  ·  LOCK CONTRACT: low price, perishable  ·  BUY SPOT: normal month  ·  USE STOCK: high price, draw down stock  ·  SUBSTITUTE: high price, perishable'"
+                  "Value": "'Buying calendar: what to do each month. BUY + STORE: cheap, buy extra and store  ·  LOCK CONTRACT: cheap but perishable, fix the price  ·  BUY SPOT: normal, buy as needed  ·  USE STOCK: dear, use stored stock  ·  SUBSTITUTE: dear, change recipes'"
                 }
               }
             }

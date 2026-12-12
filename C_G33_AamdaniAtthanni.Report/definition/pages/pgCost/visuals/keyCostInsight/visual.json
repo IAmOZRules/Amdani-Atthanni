@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Cost Insight",
               "nativeQueryRef": "Key Cost Insight",
-              "displayName": "storage paid"
+              "displayName": "years storing paid"
             }
           ]
         }

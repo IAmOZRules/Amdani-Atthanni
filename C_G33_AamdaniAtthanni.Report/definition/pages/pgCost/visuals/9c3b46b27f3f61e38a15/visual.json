@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Extra Cost (₹ cr)",
               "nativeQueryRef": "Extra Cost (₹ cr)",
-              "displayName": "Extra cost"
+              "displayName": "Extra cost from shocks"
             }
           ]
         }

@@ -167,7 +167,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "5D"
                 }
               }
             }
@@ -229,7 +229,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seasonal index by year and month'"
+                  "Value": "'Each month''s price vs that year''s average'"
                 }
               }
             },
@@ -274,7 +274,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.00 = the year''s average price · green = below average, red = above'"
+                  "Value": "'1.00 = the year''s average · green = cheaper than average, red = dearer'"
                 }
               }
             },

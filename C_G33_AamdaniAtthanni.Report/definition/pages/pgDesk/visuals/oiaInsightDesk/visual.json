@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Insight: A fixed calendar converts weekly spot buying into planned procurement.'"
+                  "Value": "'Insight: A fixed calendar turns week-to-week buying into planned buying.'"
                 }
               }
             }

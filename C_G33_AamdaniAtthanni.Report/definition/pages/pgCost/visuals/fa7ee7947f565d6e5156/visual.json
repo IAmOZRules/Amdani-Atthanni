@@ -47,7 +47,7 @@
               },
               "queryRef": "_Measures.Storage Gain %",
               "nativeQueryRef": "Storage Gain %",
-              "displayName": "Gain vs spot buying"
+              "displayName": "Gain vs buying later"
             }
           ]
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Storage back-test by year'"
+                  "Value": "'Did storing pay off? Year by year'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gain vs spot buying, net of storage loss and cost'"
+                  "Value": "'Saving vs buying in the use month, after spoilage and storage cost. Below zero = storing lost money.'"
                 }
               }
             },

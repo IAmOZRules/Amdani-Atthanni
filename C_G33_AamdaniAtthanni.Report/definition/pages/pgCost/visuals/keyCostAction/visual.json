@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Cost Action",
               "nativeQueryRef": "Key Cost Action",
-              "displayName": "buffer per day"
+              "displayName": "buffer per kitchen a day"
             }
           ]
         }

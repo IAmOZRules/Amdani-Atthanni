@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'View trigger log  ›'"
+                  "Value": "'View every alert  ›'"
                 }
               }
             },
@@ -343,7 +343,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Show the week-by-week AMBER trigger log'"
+                  "Value": "'Show every AMBER alert, week by week'"
                 }
               }
             }
@@ -356,7 +356,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Show the week-by-week AMBER trigger log'"
+                  "Value": "'Show every AMBER alert, week by week'"
                 }
               }
             }

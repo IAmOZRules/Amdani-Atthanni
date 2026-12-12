@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recommendation: Weekly: check status. Each order: follow the calendar. Quarterly: review the risk buffer.'"
+                  "Value": "'Recommendation: Check prices every week, follow the calendar for each order and review the shock buffer every quarter.'"
                 }
               }
             }

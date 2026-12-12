@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Storage Win Rate",
               "nativeQueryRef": "Storage Win Rate",
-              "displayName": "Storage paid off in"
+              "displayName": "Years storage paid off"
             }
           ]
         }

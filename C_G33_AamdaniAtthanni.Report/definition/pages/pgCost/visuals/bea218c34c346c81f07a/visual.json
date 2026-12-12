@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Storage Verdict Short",
               "nativeQueryRef": "Storage Verdict Short",
-              "displayName": "Storage verdict"
+              "displayName": "What to do"
             }
           ]
         }

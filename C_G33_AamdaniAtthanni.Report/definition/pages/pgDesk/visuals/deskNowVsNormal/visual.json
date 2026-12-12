@@ -272,7 +272,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'AMBER from +20%, RED from +50%'"
+                  "Value": "'Below zero = cheaper than usual · AMBER at 20% above normal, RED at 50%'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Latest price vs seasonal norm. AMBER from +20%, RED from +50%'"
+                  "Value": "'Latest price vs normal for the month. AMBER at 20% above normal, RED at 50%'"
                 }
               }
             }

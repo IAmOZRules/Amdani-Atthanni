@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Base Shock Rate %",
               "nativeQueryRef": "Base Shock Rate %",
-              "displayName": "Normal week → shock"
+              "displayName": "Normal weeks followed by a shock"
             }
           ]
         }

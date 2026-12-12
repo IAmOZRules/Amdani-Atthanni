@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key When Insight",
               "nativeQueryRef": "Key When Insight",
-              "displayName": "years it held"
+              "displayName": "years the window held"
             }
           ]
         }

@@ -43,7 +43,7 @@
               },
               "queryRef": "_Measures.Action This Month",
               "nativeQueryRef": "Action This Month",
-              "displayName": "Latest month"
+              "displayName": "This month"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Next Month Call",
               "nativeQueryRef": "Next Month Call",
-              "displayName": "Next month: usual call"
+              "displayName": "Next month (usual)"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "_Measures.Status Price (₹/kg)",
               "nativeQueryRef": "Status Price (₹/kg)",
-              "displayName": "Price ₹/kg"
+              "displayName": "Price now, ₹/kg"
             }
           ]
         }
@@ -358,7 +358,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Latest: calendar call, overridden at 20%+ above or 15%+ below norm · Next: usual call, 2015-2025 · Buy from: cheapest landed, last 3 yrs'"
+                  "Value": "'This month: the calendar action, changed if the price is 20%+ above or 15%+ below normal · Next month: the usual action · Buy from: cheapest state after freight, last 3 years'"
                 }
               }
             },
@@ -389,7 +389,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Procurement call for the latest month in the data, with the usual call for the following month · Buy from = lowest landed cost, last 3 years'"
+                  "Value": "'What to do in the latest month, with the usual action for next month and the cheapest state to buy from after freight, last 3 years'"
                 }
               }
             }

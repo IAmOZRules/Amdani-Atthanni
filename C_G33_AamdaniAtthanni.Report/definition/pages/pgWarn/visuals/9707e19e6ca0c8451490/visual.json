@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Median Warning Weeks",
               "nativeQueryRef": "Median Warning Weeks",
-              "displayName": "Median wks to shock"
+              "displayName": "Typical weeks, AMBER to shock"
             }
           ]
         }

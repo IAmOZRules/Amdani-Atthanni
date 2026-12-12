@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Trigger Hit Rate Txt"
+                  "Property": "Trigger Hits Of Txt"
                 }
               },
-              "queryRef": "_Measures.Trigger Hit Rate Txt",
-              "nativeQueryRef": "Trigger Hit Rate Txt",
-              "displayName": "AMBER → shock in 8 wks"
+              "queryRef": "_Measures.Trigger Hits Of Txt",
+              "nativeQueryRef": "Trigger Hits Of Txt",
+              "displayName": "AMBER alerts that became shocks"
             }
           ]
         }

@@ -47,7 +47,7 @@
               },
               "queryRef": "_Measures.Wk Arrivals vs Norm %",
               "nativeQueryRef": "Wk Arrivals vs Norm %",
-              "displayName": "Arrivals vs norm"
+              "displayName": "Supply vs normal"
             }
           ]
         }
@@ -78,13 +78,27 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#8FD3CC'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Case Arrival Colour"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -103,7 +117,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrivals vs seasonal norm'"
+                  "Value": "'Mandi supply vs normal'"
                 }
               }
             },
@@ -141,7 +155,45 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrivals vs seasonal norm'"
+                  "Value": "'Column chart of weekly tomato arrivals against the seasonal norm. Columns are teal above norm, amber down to 20% below, red further below. Arrivals fell for seven weeks before the AMBER signal, hit -62% in the peak price week, and recovered from 4 September.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supply fell for seven weeks before the warning, hit its low (-62%) in the peak price week, and recovered from 4 Sep.'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#71716F'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

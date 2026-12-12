@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Shock Length Typical",
               "nativeQueryRef": "Shock Length Typical",
-              "displayName": "Typical shock"
+              "displayName": "Typical shock length"
             }
           ]
         }

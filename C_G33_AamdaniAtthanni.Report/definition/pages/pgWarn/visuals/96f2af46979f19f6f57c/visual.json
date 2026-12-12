@@ -62,7 +62,7 @@
               },
               "queryRef": "_Measures.Arrivals vs Norm %",
               "nativeQueryRef": "Arrivals vs Norm %",
-              "displayName": "Arrivals vs norm"
+              "displayName": "Supply vs normal"
             },
             {
               "field": {
@@ -107,7 +107,7 @@
               },
               "queryRef": "_Measures.Price vs Norm %",
               "nativeQueryRef": "Price vs Norm %",
-              "displayName": "Price vs norm"
+              "displayName": "Price vs normal"
             },
             {
               "field": {
@@ -122,7 +122,7 @@
               },
               "queryRef": "_Measures.Warn Trigger Marker",
               "nativeQueryRef": "Warn Trigger Marker",
-              "displayName": "AMBER trigger"
+              "displayName": "AMBER alert"
             }
           ]
         }
@@ -631,7 +631,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs its seasonal norm, monthly · shaded = shock months · amber dots = AMBER triggers · teal = arrivals vs norm (supply falls as prices rise)'"
+                  "Value": "'Monthly price and supply vs normal for the season. Orange dots = AMBER alerts, pink bands = shock months. Supply (teal) drops as price (black) rises.'"
                 }
               }
             },
@@ -689,7 +689,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs seasonal norm by month, with AMBER and RED thresholds, shock months shaded, AMBER trigger months marked and arrivals vs norm in teal'"
+                  "Value": "'Monthly price and supply vs normal for the season, with AMBER and RED levels, shock months shaded and AMBER alerts marked'"
                 }
               }
             }

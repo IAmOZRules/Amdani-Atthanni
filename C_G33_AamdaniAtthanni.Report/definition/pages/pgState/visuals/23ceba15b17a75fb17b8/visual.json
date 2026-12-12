@@ -10,7 +10,7 @@
     "tabOrder": 2000
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "lineStackedColumnComboChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,12 +42,42 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Arrival Share %"
+                  "Property": "State Supply Cheap Month"
                 }
               },
-              "queryRef": "_Measures.Arrival Share %",
-              "nativeQueryRef": "Arrival Share %",
-              "displayName": "Share of national arrivals"
+              "queryRef": "_Measures.State Supply Cheap Month",
+              "nativeQueryRef": "State Supply Cheap Month",
+              "displayName": "Cheap month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Supply Normal Month"
+                }
+              },
+              "queryRef": "_Measures.State Supply Normal Month",
+              "nativeQueryRef": "State Supply Normal Month",
+              "displayName": "Normal month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Supply Dear Month"
+                }
+              },
+              "queryRef": "_Measures.State Supply Dear Month",
+              "nativeQueryRef": "State Supply Dear Month",
+              "displayName": "Dear month"
             }
           ]
         },
@@ -66,7 +96,7 @@
               },
               "queryRef": "_Measures.State Avg Seasonal Index",
               "nativeQueryRef": "State Avg Seasonal Index",
-              "displayName": "Seasonal price index"
+              "displayName": "Price vs yearly average"
             }
           ]
         }
@@ -98,6 +128,60 @@
                 "color": {
                   "expr": {
                     "Literal": {
+                      "Value": "'#2F9E6B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.State Supply Cheap Month"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B8B6C2'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.State Supply Normal Month"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D94551'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.State Supply Dear Month"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
                       "Value": "'#201F32'"
                     }
                   }
@@ -106,42 +190,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Arrival Share %"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
             "metadata": "_Measures.State Avg Seasonal Index"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0.4
-                    }
-                  }
-                }
-              }
-            }
           }
         }
       ],
@@ -217,50 +266,18 @@
             "showSeries": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'InsideBase'"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "enableBackground": {
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.State Supply Cheap Month"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -269,7 +286,21 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Arrival Share %"
+            "metadata": "_Measures.State Supply Normal Month"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.State Supply Dear Month"
           }
         },
         {
@@ -478,8 +509,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Supply vs price, by month'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt State Supply Title"
                 }
               }
             },
@@ -524,7 +560,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Columns: share of national arrivals · line: seasonal price index, 1.00 = average'"
+                  "Value": "'Bars: this state's share of national supply · Line: price vs the yearly average (1.00)'"
                 }
               }
             },
@@ -555,7 +591,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'By calendar month, the state''s share of national arrivals as columns and its seasonal price index as a line'"
+                  "Value": "'By calendar month, the state's share of national supply as bars coloured by cheap, normal or dear month, and its price vs the yearly average as a line'"
                 }
               }
             }

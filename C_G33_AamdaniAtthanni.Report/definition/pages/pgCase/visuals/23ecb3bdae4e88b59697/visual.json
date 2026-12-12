@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Peak Multiple of Norm",
               "nativeQueryRef": "Peak Multiple of Norm",
-              "displayName": "Peak vs seasonal norm"
+              "displayName": "Peak price vs normal"
             }
           ]
         }
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#D94551'"
                     }
                   }
                 }

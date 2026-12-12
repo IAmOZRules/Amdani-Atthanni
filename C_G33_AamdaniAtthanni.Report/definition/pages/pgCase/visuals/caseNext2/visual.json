@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "caseNext2",
   "position": {
-    "x": 1290,
-    "y": 647,
+    "x": 1294,
+    "y": 632,
     "z": 15000,
     "height": 35,
-    "width": 128,
+    "width": 120,
     "tabOrder": 21000
   },
   "visual": {

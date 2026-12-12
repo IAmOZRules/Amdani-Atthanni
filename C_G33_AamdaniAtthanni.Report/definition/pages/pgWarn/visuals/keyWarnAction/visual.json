@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Warn Action",
               "nativeQueryRef": "Key Warn Action",
-              "displayName": "AMBER to shock"
+              "displayName": "typical time to act"
             }
           ]
         }

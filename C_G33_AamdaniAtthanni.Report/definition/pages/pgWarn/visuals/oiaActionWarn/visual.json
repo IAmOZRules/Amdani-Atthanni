@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recommendation: On AMBER: call off contracted volumes, release stock and switch to substitute recipes.'"
+                  "Value": "'Recommendation: After AMBER, draw on contract volumes, use stored stock and switch to substitute recipes.'"
                 }
               }
             }

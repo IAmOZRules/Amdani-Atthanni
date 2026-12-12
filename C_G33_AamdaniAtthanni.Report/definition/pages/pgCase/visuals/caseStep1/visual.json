@@ -91,7 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "price vs norm · arrivals above norm",
+                    "value": "price vs normal · supply above normal",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prices below norm. No action required.",
+                    "value": "Prices were below normal and supply was plentiful. Nothing to do yet.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -152,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Buy to the procurement calendar.",
+                    "value": "Buy as the procurement calendar says.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

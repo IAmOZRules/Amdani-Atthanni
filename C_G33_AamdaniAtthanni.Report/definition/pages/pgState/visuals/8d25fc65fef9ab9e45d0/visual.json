@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.State vs National %",
               "nativeQueryRef": "State vs National %",
-              "displayName": "vs national average"
+              "displayName": "vs national price (minus = cheaper)"
             }
           ]
         }

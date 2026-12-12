@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Wk Price vs Norm %",
               "nativeQueryRef": "Wk Price vs Norm %",
-              "displayName": "Price vs norm"
+              "displayName": "Price vs normal"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "_Measures.Wk Arrivals vs Norm %",
               "nativeQueryRef": "Wk Arrivals vs Norm %",
-              "displayName": "Arrivals vs norm"
+              "displayName": "Supply vs normal"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "_Measures.Trigger Outcome Txt",
               "nativeQueryRef": "Trigger Outcome Txt",
-              "displayName": "Shock followed"
+              "displayName": "Shock within 8 weeks?"
             }
           ]
         }
@@ -262,7 +262,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'AMBER trigger log'"
+                  "Value": "'Every AMBER alert'"
                 }
               }
             },
@@ -307,7 +307,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weeks when price first crossed +20% above norm, and whether a shock (+50%) followed within 8 weeks'"
+                  "Value": "'Each week the price first went 20% above normal, and whether a shock (50%+) followed within 8 weeks'"
                 }
               }
             },
@@ -338,7 +338,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'AMBER trigger log. Weeks when price first crossed +20% above norm'"
+                  "Value": "'Every AMBER alert: weeks when the price first went 20% above normal'"
                 }
               }
             }

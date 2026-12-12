@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Shock Days",
               "nativeQueryRef": "Shock Days",
-              "displayName": "Shock days"
+              "displayName": "Days in shock"
             }
           ]
         }

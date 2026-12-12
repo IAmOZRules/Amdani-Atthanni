@@ -47,7 +47,7 @@
               },
               "queryRef": "_Measures.Avg Seasonal Index",
               "nativeQueryRef": "Avg Seasonal Index",
-              "displayName": "Average seasonal index"
+              "displayName": "Price vs yearly average"
             }
           ]
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average seasonal index by month'"
+                  "Value": "'A typical year, month by month'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.00 = the year''s average price'"
+                  "Value": "'Average across the selected years · 1.00 = the year''s average price · green = cheap months, red = dear'"
                 }
               }
             },

@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Trigger Odds Multiplier",
               "nativeQueryRef": "Trigger Odds Multiplier",
-              "displayName": "AMBER vs normal weeks"
+              "displayName": "Higher shock odds after AMBER"
             }
           ]
         }

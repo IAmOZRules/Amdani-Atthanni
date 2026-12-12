@@ -128,7 +128,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Extra spend on shock days'"
+                  "Value": "'Where the extra cost came from'"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All three vegetables · click + on a bar to break it down by vegetable, year or season'"
+                  "Value": "'All three vegetables. Click + on a bar to split it by vegetable, year or season.'"
                 }
               }
             },

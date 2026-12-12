@@ -91,7 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "one week after AMBER · arrivals −33%",
+                    "value": "one week after AMBER · supply 33% below normal",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "RED one week after AMBER: too late to negotiate new terms.",
+                    "value": "Prices more than doubled in a week. It is too late to negotiate new terms.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -152,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Execute pre-agreed measures: contract cover, recipe substitutions, stock release.",
+                    "value": "Run the plan agreed in advance: contract cover, recipe swaps, stock release.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

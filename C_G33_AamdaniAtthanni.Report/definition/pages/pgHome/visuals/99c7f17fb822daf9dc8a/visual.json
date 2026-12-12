@@ -77,7 +77,7 @@
               },
               "queryRef": "_Measures.Seasonal Norm Price",
               "nativeQueryRef": "Seasonal Norm Price",
-              "displayName": "Seasonal norm"
+              "displayName": "Normal for the month"
             },
             {
               "field": {
@@ -92,7 +92,7 @@
               },
               "queryRef": "_Measures.Norm RED Price",
               "nativeQueryRef": "Norm RED Price",
-              "displayName": "RED line (+50%)"
+              "displayName": "RED: 50% above normal"
             },
             {
               "field": {

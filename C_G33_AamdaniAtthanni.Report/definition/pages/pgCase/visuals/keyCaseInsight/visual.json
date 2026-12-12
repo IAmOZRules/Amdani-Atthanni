@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Case Insight",
               "nativeQueryRef": "Key Case Insight",
-              "displayName": "AMBER to RED"
+              "displayName": "from warning to shock"
             }
           ]
         }

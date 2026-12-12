@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.State vs National Volatility",
               "nativeQueryRef": "State vs National Volatility",
-              "displayName": "Volatility (CV): state vs national"
+              "displayName": "Price swings (CV): state vs national"
             }
           ]
         }

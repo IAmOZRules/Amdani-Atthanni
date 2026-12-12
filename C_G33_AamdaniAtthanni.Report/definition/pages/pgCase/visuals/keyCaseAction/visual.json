@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Case Action",
               "nativeQueryRef": "Key Case Action",
-              "displayName": "cover needed"
+              "displayName": "months to cover"
             }
           ]
         }

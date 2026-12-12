@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Peak Weekly Price (₹/kg)",
               "nativeQueryRef": "Peak Weekly Price (₹/kg)",
-              "displayName": "Peak weekly price (₹/kg)"
+              "displayName": "Highest weekly price, ₹/kg"
             }
           ]
         }
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }

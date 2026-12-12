@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Arrival-Price Correlation",
               "nativeQueryRef": "Arrival-Price Correlation",
-              "displayName": "Arrivals-price correlation"
+              "displayName": "Supply-price link (correlation)"
             }
           ]
         }

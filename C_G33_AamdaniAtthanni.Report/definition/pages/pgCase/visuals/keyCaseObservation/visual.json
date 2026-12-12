@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Case Observation",
               "nativeQueryRef": "Key Case Observation",
-              "displayName": "after 1 week"
+              "displayName": "one week later"
             }
           ]
         }

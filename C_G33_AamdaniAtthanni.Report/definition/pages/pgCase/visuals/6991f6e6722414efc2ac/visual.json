@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Worst Arrival Drop %",
               "nativeQueryRef": "Worst Arrival Drop %",
-              "displayName": "Worst arrivals vs norm"
+              "displayName": "Lowest supply vs normal"
             }
           ]
         }
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#D94551'"
                     }
                   }
                 }

@@ -47,7 +47,7 @@
               },
               "queryRef": "_Measures.Wk Price (₹/qtl)",
               "nativeQueryRef": "Wk Price (₹/qtl)",
-              "displayName": "Price (₹/qtl)"
+              "displayName": "Weekly price (₹/qtl)"
             },
             {
               "field": {
@@ -62,7 +62,37 @@
               },
               "queryRef": "_Measures.Wk Norm (₹/qtl)",
               "nativeQueryRef": "Wk Norm (₹/qtl)",
-              "displayName": "Seasonal norm (₹/qtl)"
+              "displayName": "Normal for the season"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Wk Amber Level (₹/qtl)"
+                }
+              },
+              "queryRef": "_Measures.Wk Amber Level (₹/qtl)",
+              "nativeQueryRef": "Wk Amber Level (₹/qtl)",
+              "displayName": "AMBER: 20% above normal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Wk Red Level (₹/qtl)"
+                }
+              },
+              "queryRef": "_Measures.Wk Red Level (₹/qtl)",
+              "nativeQueryRef": "Wk Red Level (₹/qtl)",
+              "displayName": "RED: 50% above normal"
             }
           ]
         }
@@ -94,7 +124,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D94551'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }
@@ -122,6 +152,114 @@
           "selector": {
             "metadata": "_Measures.Wk Norm (₹/qtl)"
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F0A73A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Wk Amber Level (₹/qtl)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D94551'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Wk Red Level (₹/qtl)"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Wk Price (₹/qtl)"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Wk Norm (₹/qtl)"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Wk Amber Level (₹/qtl)"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Wk Red Level (₹/qtl)"
+          }
         }
       ]
     },
@@ -139,7 +277,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tomato weekly price vs seasonal norm, May–Oct 2023'"
+                  "Value": "'Tomato price vs normal, May to Oct 2023'"
                 }
               }
             },
@@ -184,7 +322,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Red = price · grey = seasonal norm'"
+                  "Value": "'Price crossed AMBER on 26 Jun and RED a week later. It peaked at 4.6x normal on 7 Aug, was back to normal by 11 Sep, then fell to half of normal.'"
                 }
               }
             },
@@ -215,7 +353,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tomato weekly price vs seasonal norm, May–Oct 2023. Red = price · grey = seasonal norm'"
+                  "Value": "'Line chart of tomato weekly price, May to October 2023, against the seasonal norm and dashed AMBER (norm +20%) and RED (norm +50%) thresholds. Price crossed AMBER in the week of 26 June and RED a week later, peaked at 4.6 times normal on 7 August, and was back to normal by 11 September.'"
                 }
               }
             }

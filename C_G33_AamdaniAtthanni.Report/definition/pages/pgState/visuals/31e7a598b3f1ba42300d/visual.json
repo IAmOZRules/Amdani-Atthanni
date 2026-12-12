@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Arrival Share %",
               "nativeQueryRef": "Arrival Share %",
-              "displayName": "Share of national arrivals"
+              "displayName": "Share of national supply"
             }
           ]
         }
