@@ -4,10 +4,10 @@
   "position": {
     "x": 438,
     "y": 92,
-    "z": 2000,
+    "z": 5000,
     "height": 95,
     "width": 192,
-    "tabOrder": 2000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Nominal Change 2022-24 vs 2015-17 %",
               "nativeQueryRef": "Nominal Change 2022-24 vs 2015-17 %",
-              "displayName": "Nominal change, 2022–24 vs 2015–17"
+              "displayName": "Nominal, 2022–24 vs 2015–17"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Trend Nominal Colour"
                     }
                   }
                 }

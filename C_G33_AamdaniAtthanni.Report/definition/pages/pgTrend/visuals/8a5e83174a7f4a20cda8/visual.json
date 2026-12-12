@@ -4,10 +4,10 @@
   "position": {
     "x": 800,
     "y": 195,
-    "z": 8000,
+    "z": 12000,
     "height": 257,
     "width": 630,
-    "tabOrder": 8000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "lineChart",
@@ -32,6 +32,58 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_commodity"
+                    }
+                  },
+                  "Property": "vegetable"
+                }
+              },
+              "queryRef": "dim_commodity.vegetable",
+              "nativeQueryRef": "vegetable"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shock Weeks"
+                }
+              },
+              "queryRef": "_Measures.Shock Weeks",
+              "nativeQueryRef": "Shock Weeks",
+              "displayName": "Shock weeks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shock Event Hover"
+                }
+              },
+              "queryRef": "_Measures.Shock Event Hover",
+              "nativeQueryRef": "Shock Event Hover",
+              "displayName": "What happened (news)"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -48,24 +100,6 @@
               "queryRef": "_Measures.Price Volatility (CV)",
               "nativeQueryRef": "Price Volatility (CV)",
               "displayName": "Volatility (CV)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_commodity"
-                    }
-                  },
-                  "Property": "vegetable"
-                }
-              },
-              "queryRef": "dim_commodity.vegetable",
-              "nativeQueryRef": "vegetable"
             }
           ]
         }
@@ -174,6 +208,146 @@
             }
           }
         }
+      ],
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'High volatility (50%+)'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.5D"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D94551'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'front'"
+                }
+              }
+            },
+            "shadeShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "shadeRegion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'after'"
+                }
+              }
+            },
+            "shadeColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D94551'"
+                    }
+                  }
+                }
+              }
+            },
+            "shadeTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D94551'"
+                    }
+                  }
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "0"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -190,7 +364,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Volatility by year: all three vegetables'"
+                  "Value": "'Volatility by year: who enters the red zone'"
                 }
               }
             },
@@ -234,8 +408,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Coefficient of variation of daily prices within each year · not filtered by the vegetable picker'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Trend Vol Sub"
                 }
               }
             },

@@ -1045,9 +1045,19 @@ table _Measures
 		lineageTag: 39cafa9d-6eaa-49d0-8fa4-440497cdc6ea
 
 	measure 'Txt Trend Header' =
-			"After inflation, " & [Veg Lower] & " is " & FORMAT ( [Real Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" )
-			    & " vs 2015–17; volatility moved from " & FORMAT ( [Volatility 2015-17], "0.00" ) & " to "
-			    & FORMAT ( [Volatility 2022-24], "0.00" ) & "."
+			VAR r = [Real Change 2022-24 vs 2015-17 %]
+			VAR n = [Nominal Change 2022-24 vs 2015-17 %]
+			VAR c1 = [Volatility 2015-17]
+			VAR c2 = [Volatility 2022-24]
+			VAR lvl = IF ( ABS ( r ) < 0.03, "about the same as in 2015–17", FORMAT ( ABS ( r ), "0%" ) & IF ( r > 0, " more", " less" ) & " than in 2015–17" )
+			VAR vol =
+			    SWITCH (
+			        TRUE (),
+			        c2 > c1 * 1.1, "volatility rose from " & FORMAT ( c1, "0%" ) & " to " & FORMAT ( c2, "0%" ),
+			        c2 < c1 * 0.9, "volatility fell from " & FORMAT ( c1, "0%" ) & " to " & FORMAT ( c2, "0%" ),
+			        "volatility held near " & FORMAT ( c2, "0%" )
+			    )
+			RETURN "After inflation, " & [Veg Lower] & " costs " & lvl & " (nominal " & FORMAT ( n, "+0%;-0%;0%" ) & "); " & vol & "."
 		displayFolder: 9 Story text
 		lineageTag: 84d8f38b-4e16-43bd-b088-41b32ff7555f
 
@@ -1174,7 +1184,7 @@ table _Measures
 		displayFolder: 6 Q5 Trend
 		lineageTag: c07a2a11-c58f-4906-a362-e0b00cb3bca3
 
-	measure 'Volatility Change' = FORMAT ( [Volatility 2015-17], "0.00" ) & " → " & FORMAT ( [Volatility 2022-24], "0.00" )
+	measure 'Volatility Change' = FORMAT ( [Volatility 2015-17], "0%" ) & " → " & FORMAT ( [Volatility 2022-24], "0%" )
 		displayFolder: 6 Q5 Trend
 		lineageTag: 942e2a50-a624-45aa-b70f-e8efd96e6973
 
@@ -2104,15 +2114,163 @@ table _Measures
 			VAR p = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Potato" )
 			VAR t = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Tomato" )
 			RETURN
-			    "5 · SOURCING for " & h & " kitchens: onion from " & IF ( o = h, "local mandis", o ) & ", potato from " & IF ( p = h, "local mandis", p )
-			        & ", tomato from " & IF ( t = h, "local mandis", t ) & "."
+			    "5 · SOURCING (" & h & " kitchens): onion " & IF ( o = h, "local", o ) & ", potato " & IF ( p = h, "local", p )
+			        & ", tomato " & IF ( t = h, "local", t ) & "."
 		displayFolder: 9 Story text
 		lineageTag: d8261bd5-62b7-4700-9ef8-75bc441bb01d
 
 	/// Action Plan evidence row: chapter 6 rule
-	measure 'Plan Signals Txt' = "6 · SIGNALS: act at AMBER, not RED. " & [Trigger Hit Rate Txt] & " of past AMBER crossings became a shock within 8 weeks."
+	measure 'Plan Signals Txt' = "6 · SIGNALS: act at AMBER, not RED. " & [Trigger Hit Rate Txt] & " of AMBER crossings led to a shock within 8 weeks."
 		displayFolder: 9 Story text
 		lineageTag: 4f66603e-dc1a-4a04-9b0f-e8a5dd9a167e
+
+	/// Nominal change card: amber above +10% (budget pressure, partly inflation), green below -10%, else grey.
+	measure 'Trend Nominal Colour' =
+			VAR x = [Nominal Change 2022-24 vs 2015-17 %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x > 0.1, "#C27C0E", x < -0.1, "#2F9E6B", "#4A4946" )
+		displayFolder: 9 Story text
+		lineageTag: 21ba8da3-765d-45c2-81c1-2a775cf788b2
+
+	/// Real change card: red above +10%, green below -10%, else grey.
+	measure 'Trend Real Colour' =
+			VAR x = [Real Change 2022-24 vs 2015-17 %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x > 0.1, "#D94551", x < -0.1, "#2F9E6B", "#4A4946" )
+		displayFolder: 9 Story text
+		lineageTag: db43bd92-28ce-4093-9011-67e7d39cbb21
+
+	/// Worst-year peak-to-low ratio: red at 4x or more, amber at 2.5x or more, else green.
+	measure 'Trend Swing Colour' =
+			VAR x = [Worst Year Ratio]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x >= 4, "#D94551", x >= 2.5, "#C27C0E", "#2F9E6B" )
+		displayFolder: 9 Story text
+		lineageTag: 34f1f970-9a38-475b-973d-18beab55d61d
+
+	/// Annual price chart subtitle: real price range over the selected years and the sharpest one-year nominal rise.
+	measure 'Txt Trend Price Sub' =
+			VAR slope = [Trend Price Slope]
+			VAR swing = [Trend Price Swing]
+			VAR x = DIVIDE ( swing, slope )
+			RETURN
+			    "In a typical year the price moves ₹" & FORMAT ( swing, "#,0" ) & "/qtl"
+			        & IF ( slope > 0 && x < 20, ", about " & FORMAT ( x, "0" ) & "x its yearly rise", "" )
+			        & "." & IF ( MAX ( dim_date[year] ) = 2025, " 2025 is Jan–Oct.", "" )
+		displayFolder: 9 Story text
+		lineageTag: 873880e4-d528-4cc4-8aba-4710305b3f42
+
+	/// Volatility chart subtitle: most and least volatile vegetable (average yearly CV) and each one's worst year.
+	measure 'Txt Trend Vol Sub' =
+			VAR t =
+			    ADDCOLUMNS (
+			        ALL ( dim_commodity[vegetable] ),
+			        "@n", CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), [Price Volatility (CV)] >= 0.5 ) ) ),
+			        "@y", CALCULATE ( CONCATENATEX ( FILTER ( VALUES ( dim_date[year] ), [Price Volatility (CV)] >= 0.5 ), dim_date[year], ", ", dim_date[year], ASC ) )
+			    )
+			RETURN
+			    "Red zone = swings of 50%+: "
+			        & CONCATENATEX (
+			            t,
+			            LOWER ( dim_commodity[vegetable] ) & " "
+			                & SWITCH ( TRUE (), [@n] + 0 = 0, "never", [@n] = 1, "once (" & [@y] & ")", [@n] & " times (" & [@y] & ")" ),
+			            ", ",
+			            [@n] + 0, DESC
+			        ) & ". Avg " & FORMAT ( [Trend Avg CV], "0%" ) & "."
+		displayFolder: 9 Story text
+		lineageTag: 101f8d53-d6ed-4242-9d02-254167af1ae9
+
+	/// Shock-weeks chart subtitle: share of shock weeks in the two worst years and the vegetable with the most shock weeks.
+	measure 'Txt Trend Shock Sub' =
+			VAR yrs = ADDCOLUMNS ( VALUES ( dim_date[year] ), "@w", CALCULATE ( [Shock Weeks], ALL ( dim_commodity ) ) )
+			VAR yf = FILTER ( yrs, NOT ISBLANK ( [@w] ) )
+			VAR tot = SUMX ( yf, [@w] )
+			VAR top2 = TOPN ( 2, FILTER ( yf, [@w] > 0 ), [@w], DESC )
+			VAR vt =
+			    ADDCOLUMNS (
+			        ALL ( dim_commodity[vegetable] ),
+			        "@v", CALCULATE ( [Shock Weeks] ),
+			        "@cv", CALCULATE ( AVERAGEX ( VALUES ( dim_date[year] ), [Price Volatility (CV)] ) )
+			    )
+			VAR most = TOPN ( 1, vt, [@v], DESC )
+			VAR calm = TOPN ( 1, FILTER ( vt, NOT ISBLANK ( [@cv] ) ), [@cv], ASC )
+			VAR mostVeg = MAXX ( most, dim_commodity[vegetable] )
+			RETURN
+			    IF (
+			        tot > 0,
+			        "Avg " & FORMAT ( DIVIDE ( tot, COUNTROWS ( yf ) ), "0" ) & " a year. " & CONCATENATEX ( top2, dim_date[year], " and ", dim_date[year], ASC ) & " hold "
+			            & FORMAT ( DIVIDE ( SUMX ( top2, [@w] ), tot ), "0%" ) & " of all " & FORMAT ( tot, "0" ) & ". " & mostVeg & " led (" & FORMAT ( MAXX ( most, [@v] ), "0" ) & ")"
+			            & IF ( mostVeg = MAXX ( calm, dim_commodity[vegetable] ), " despite the steadiest prices.", "." )
+			    )
+		displayFolder: 9 Story text
+		lineageTag: e94947f4-1685-45c9-a526-1fdf5c324987
+
+	/// Average yearly volatility (CV) across all three vegetables over the selected years; dashed reference line on the Risk Trend volatility chart.
+	measure 'Trend Avg CV' = AVERAGEX ( CROSSJOIN ( ALL ( dim_commodity[vegetable] ), VALUES ( dim_date[year] ) ), CALCULATE ( [Price Volatility (CV)] ) )
+		formatString: 0%
+		displayFolder: 6 Q5 Trend
+		lineageTag: 704cf8b3-0648-445e-ba5a-87f5c20bea55
+
+	/// Tooltip text: the recorded news event for the hovered year and vegetable, or "None recorded".
+	measure 'Shock Event Hover' =
+			VAR n = [Shock Event Note]
+			RETURN IF ( ISBLANK ( n ) || n = "", "None recorded", n )
+		displayFolder: 9 Story text
+		lineageTag: 7f96fdb4-f42e-4a75-88f9-b20f756d5bb5
+
+	/// Risk Trend price chart title: linear trend of the rupee price per year (LINESTX) and the average absolute year-on-year move, over the selected years.
+	measure 'Txt Trend Price Title' =
+			VAR r = [Trend Real Slope %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( r ), "Annual price: what you pay vs after inflation",
+			        r > 0.02, [Veg Name] & " is getting dearer, even after inflation",
+			        r < -0.02, [Veg Name] & " is getting cheaper once inflation is removed",
+			        [Veg Name] & " prices rise only with inflation; the swings are the risk"
+			    )
+		displayFolder: 9 Story text
+		lineageTag: a392ee3a-5d88-489b-8699-9ed8eef9f6d3
+
+	/// Rupee price trend, ₹/qtl per year, over the selected years (LINESTX on yearly averages).
+	measure 'Trend Price Slope' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[year] ), "@n", [Avg Price (₹/qtl)] ), NOT ISBLANK ( [@n] ) )
+			RETURN IF ( COUNTROWS ( t ) > 2, MAXX ( LINESTX ( t, [@n], dim_date[year] ), [Slope1] ) )
+		formatString: \₹#,0
+		displayFolder: 6 Q5 Trend
+		lineageTag: 82df5945-47fb-4f01-9896-5c2fe87c4a21
+
+	/// Real (2015 ₹) price trend per year as a share of the average real price, over the selected years.
+	measure 'Trend Real Slope %' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[year] ), "@r", [Real Avg Price (2015 ₹/qtl)] ), NOT ISBLANK ( [@r] ) )
+			RETURN IF ( COUNTROWS ( t ) > 2, DIVIDE ( MAXX ( LINESTX ( t, [@r], dim_date[year] ), [Slope1] ), AVERAGEX ( t, [@r] ) ) )
+		formatString: 0.0%
+		displayFolder: 6 Q5 Trend
+		lineageTag: 79f53e11-e147-4658-b733-9c20ce069926
+
+	/// Typical year-to-year move in the rupee price: average absolute change between consecutive selected years, ₹/qtl.
+	measure 'Trend Price Swing' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[year] ), "@n", [Avg Price (₹/qtl)] ), NOT ISBLANK ( [@n] ) )
+			VAR m =
+			    FILTER (
+			        ADDCOLUMNS ( t, "@m", VAR y = dim_date[year] RETURN ABS ( [@n] - MAXX ( FILTER ( t, dim_date[year] = y - 1 ), [@n] ) ) ),
+			        dim_date[year] > MINX ( t, dim_date[year] )
+			    )
+			RETURN AVERAGEX ( m, [@m] )
+		formatString: \₹#,0
+		displayFolder: 6 Q5 Trend
+		lineageTag: 2cad3ccc-f743-4582-af91-4569bee437f0
+
+	/// Risk Trend price chart callout: the gap between rupee and real price is general inflation (CPI growth a year over the selected years).
+	measure 'Txt Trend Gap Note' =
+			VAR y0 = MIN ( dim_date[year] )
+			VAR y1 = MAX ( dim_date[year] )
+			VAR c0 = LOOKUPVALUE ( dim_cpi[cpi_2015_100], dim_cpi[year], y0 )
+			VAR c1 = LOOKUPVALUE ( dim_cpi[cpi_2015_100], dim_cpi[year], y1 )
+			VAR rate = IF ( y1 > y0, POWER ( DIVIDE ( c1, c0 ), 1 / ( y1 - y0 ) ) - 1 )
+			VAR r = [Trend Real Slope %]
+			RETURN
+			    "↘ The gap between grey and teal is general inflation, about " & FORMAT ( rate, "0%" ) & " a year. "
+			        & IF ( r > 0.02, [Veg Name] & " also rose faster than inflation.", [Veg Name] & " itself is not getting dearer." )
+		displayFolder: 9 Story text
+		lineageTag: dbbf91cf-cbd9-4819-be72-913386980c3c
 
 	column Measures
 		dataType: string

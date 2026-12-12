@@ -4,10 +4,10 @@
   "position": {
     "x": 800,
     "y": 460,
-    "z": 9000,
+    "z": 13000,
     "height": 222,
     "width": 630,
-    "tabOrder": 9000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "ribbonChart",
@@ -48,6 +48,25 @@
               "queryRef": "dim_commodity.vegetable",
               "nativeQueryRef": "vegetable",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shock Event Hover"
+                }
+              },
+              "queryRef": "_Measures.Shock Event Hover",
+              "nativeQueryRef": "Shock Event Hover",
+              "displayName": "What happened (news)"
             }
           ]
         },
@@ -103,10 +122,110 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F32'"
+                    }
+                  }
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_commodity"
+                          }
+                        },
+                        "Property": "vegetable"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Onion'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_commodity"
+                          }
+                        },
+                        "Property": "vegetable"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Tomato'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ],
@@ -185,7 +304,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shock weeks per year: which vegetable led'"
+                  "Value": "'Shock weeks: price 50%+ above its seasonal norm'"
                 }
               }
             },
@@ -229,8 +348,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Weeks 50%+ above norm, all three vegetables · ribbons reorder each year, largest on top · norm available from 2018'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Trend Shock Sub"
                 }
               }
             },
@@ -261,7 +385,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ribbon chart of shock weeks per year by vegetable, ranked each year'"
+                  "Value": "'Ribbon chart of shock weeks per year by vegetable. A shock week is a week when the price ran 50% or more above the same month in the previous three years. The tallest band each year sits on top.'"
                 }
               }
             }

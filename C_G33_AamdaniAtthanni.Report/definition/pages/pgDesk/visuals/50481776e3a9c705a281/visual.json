@@ -5,7 +5,7 @@
     "x": 598,
     "y": 92,
     "z": 1000,
-    "height": 320,
+    "height": 236,
     "width": 832,
     "tabOrder": 1000
   },
@@ -200,7 +200,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
                 }
               }
             },

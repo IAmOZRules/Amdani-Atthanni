@@ -150,6 +150,8 @@ The result is 11 visible pages (9 in the story, 2 or 3 appendices) instead of th
 
 ## 9. Suggested order of work (12-14 Dec)
 
+> **Superseded 12 Dec by sections 12 and 13.** Kept for the record.
+
 1. ~~**Framing fixes** (E1-E5, E3, P10)~~ Done 12 Dec, except E2 for two cards. Small, and the most direct response to "exploratory, not predictive".
 2. **Story order and navigation** (S1-S3).
 3. **Shock Stories page** (V2), with dynamic strip text.
@@ -163,6 +165,8 @@ The result is 11 visible pages (9 in the story, 2 or 3 appendices) instead of th
 ---
 
 ## 10. Decisions for the team
+
+> Items 1, 2 and 4 were settled by the final story plan (section 12): Cost of Shocks moved to page 2, no new pages, no new visual types. Item 3 (B21) is still open.
 
 1. Confirm the story order in section 1, especially moving Cost of Shocks to page 2.
 2. Merge Landed Cost into Where to Buy, and Thali Meter into Cost of Shocks? (Recommended.)
@@ -183,6 +187,10 @@ The result is 11 visible pages (9 in the story, 2 or 3 appendices) instead of th
 | 12 Dec | Where to Buy: map | Six-band colour legend (15%+ cheaper to 15%+ dearer than national, plus under 1% of arrivals). |
 | 12 Dec | Layout | Scroll bars removed; overflowing labels and subtitles shortened; buttons centred. |
 | 12 Dec | Packaging | The exported `.pbix` moved to `standalone/`. |
+| 12 Dec | Story | C1-C5 from section 12: page order, numbered sidebar, chapter line in every header, "Why this plan" evidence row on Action Plan, `Shock Events` table behind the Cost of Shocks headline and tooltip, report opens on Price Pressure. State Detail removed from the sidebar; Hinglish tags removed from headers. |
+| 12 Dec | Risk Trend: cards | All five KPI cards coloured by meaning. Nominal change amber above +10% (budget pressure, mostly inflation); real change red above +10%, green below -10%; most volatile year and peak-to-low ratio red at 4x+, amber at 2.5x+, green below; volatility change red/green beyond ±10%, grey in between. Volatility now shown as % ("34% → 34%") to match the chart axis. |
+| 12 Dec | Risk Trend: header | Reads as a sentence: "After inflation, onion costs 5% less than in 2015–17 (nominal +36%); volatility held near 34%." Replaces "volatility moved from 0.34 to 0.34". |
+| 13 Dec | Risk Trend: charts | Chosen by the user. **Price:** area chart. After inflation (2015 rupees) as a teal area; what you pay as a grey line; no trend lines. A callout in the clear top-left of the plot, worded per vegetable from CPI over the selected years: "The gap between grey and teal is general inflation, about 5% a year. Onion itself is not getting dearer." (potato: "Potato also rose faster than inflation."). Title states one plain conclusion from the real-price trend (`LINESTX`, ±2% a year): "Onion prices rise only with inflation; the swings are the risk" (potato: "Potato is getting dearer, even after inflation"). Subtitle: "In a typical year the price moves ₹541/qtl, about 6x its yearly rise. 2025 is Jan–Oct." Legend: "What you pay (₹/qtl)", "After inflation (2015 ₹)". **Volatility:** three lines kept, with a red shaded zone above 50% labelled "High volatility (50%+)". Subtitle: "Red zone = swings of 50%+: tomato 3 times (2017, 2021, 2023), onion once (2019), potato never. Avg 33%." **Shock weeks:** ribbon kept, labels 10pt bold, white on onion and tomato, navy on potato. **All three:** hovering a year shows shock weeks and the news event from `Shock Events` ("None recorded" otherwise). Shock-weeks subtitle: "Avg 30 a year. 2020 and 2024 hold 49% of all 300. Potato led (131) despite the steadiest prices." Fix: reference lines need lowercase `'front'`/`'back'` for position; the capitalised values hid the line but not its label (also fixed on the Where to Buy scatter). The old shock-weeks subtitle wrongly said the norm starts in 2018 (it starts in 2016). |
 
 ---
 
@@ -230,8 +238,37 @@ State Detail (drill-through) and the alert tooltip stay hidden.
 - Previous / Next buttons on every page: the numbered sidebar does the job.
 - LIVE tags, amber outlines, signal pills: one header line covers "highlight dynamic content".
 - More visual types (waterfall, small multiples, quadrant matrix): variety is no longer the gap.
-- Rewriting chart titles as takeaways: page headlines already carry the takeaway.
+- Rewriting chart titles as takeaways: page headlines already carry the takeaway. (Exception, 12 Dec: Risk Trend chart subtitles now carry a dynamic takeaway, because the user found the shock-weeks chart unreadable.)
 
 ### Still open, outside the story
 - E2: sample sizes on two Early Warning cards.
 - Data and method write-up goes in the infographic (D6), not a new page.
+
+---
+
+## 13. Status on 12 Dec and what is left
+
+**Status.** The story is finished: 8 chapters plus an appendix, in order, each with a dynamic headline, an Observation / Insight / Recommendation strip and coloured KPI cards. The Action Plan links each rule back to its chapter. What is left is four small accuracy fixes in the report, then the hand-in.
+
+### In the report (in this order)
+
+| # | ID | Page | Item | Effort | How |
+|---|---|---|---|---|---|
+| 1 | E2 | Early Warning | Sample sizes on the normal-week rate card (`Base Shock Rate %`) and the odds card (`Trigger Odds Multiplier`) | S | Show the count behind each rate, e.g. "[X]% ([n] of [N] weeks)", as the AMBER hit-rate card already does. Last open item from the "exploratory, not predictive" feedback. |
+| 2 | E6 | Cost of Shocks, Where to Buy, Action Plan | Label the illustrative inputs | S | Kitchens, kg per day, freight, storage loss and storage cost are our assumptions. Add "Illustrative assumption" to those slicer headers and the cards that use them. Text only. |
+| 3 | P3 | Where to Buy | Freight break-even | S | The freight rate at which the best outside state stops beating the local price. Put it in the Recommendation strip text ("Outside sourcing pays only below ₹X per qtl per 100 km"); no new visual. |
+| 4 | E8 | All | Reconcile headline numbers | S | For ₹[X] cr, 28% of TOP spend, the trigger hit rates and the 4.6x tomato peak, record measure, filters and period with all slicers at default. The infographic quotes these. |
+
+**In Desktop (user):** lock the decomposition tree levels on Cost of Shocks; save with Price Pressure open so the report opens there.
+
+### Hand-in
+
+| # | ID | Item |
+|---|---|---|
+| 5 | D6 | Infographic (15 marks, not started). Content: problem and decision-maker, the 5 decisions, data and cleaning (194 / 1,007 / 130), 3-5 insights with the numbers from step 4, the Action Plan rules, limitations, event sources. Most of it is in README.md. |
+| 6 | — | Citation for the 2020 onion event in `Shock Events`, or drop the row. |
+| 7 | D1, D2 | Save as `standalone/C_G33_AamdaniAtthanni_PBIX.pbix`, zip `data/`, add the DataFolder note to the hand-in. |
+| 8 | B21 | Keep Wider Impact as the appendix (current state) or cut it. |
+
+### Not doing
+New pages, new visual types, Previous / Next buttons, LIVE tags, and the Nice items (P5, P7, P9, V11-V13). See section 12.

@@ -170,7 +170,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Nominal price (₹/qtl)": {
+			          "What you pay (₹/qtl)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -920,7 +920,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Nominal change, 2022–24 vs 2015–17": {
+			          "Nominal, 2022–24 vs 2015–17": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1024,7 +1024,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Real price (2015 ₹/qtl)": {
+			          "After inflation (2015 ₹)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3323,6 +3323,36 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "table_measures.shock_event_hover": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Shock Event Hover"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "What happened (news)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_trend_gap_note": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Trend Gap Note"
+			        }
+			      },
+			      "State": "Generated"
 			    }
 			  }
 			}

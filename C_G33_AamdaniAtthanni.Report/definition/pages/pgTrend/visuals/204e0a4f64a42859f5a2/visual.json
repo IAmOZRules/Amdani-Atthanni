@@ -4,10 +4,10 @@
   "position": {
     "x": 838,
     "y": 92,
-    "z": 4000,
+    "z": 7000,
     "height": 95,
     "width": 192,
-    "tabOrder": 4000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Trend Swing Colour"
                     }
                   }
                 }

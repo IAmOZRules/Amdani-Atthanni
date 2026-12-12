@@ -4,10 +4,10 @@
   "position": {
     "x": 920,
     "y": 354,
-    "z": 10000,
+    "z": 15000,
     "height": 328,
     "width": 510,
-    "tabOrder": 11000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "treemap",
@@ -29,25 +29,6 @@
               "queryRef": "Source State.Source State",
               "nativeQueryRef": "Source State",
               "active": true
-            }
-          ]
-        },
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Src Saving Tile"
-                }
-              },
-              "queryRef": "_Measures.Src Saving Tile",
-              "nativeQueryRef": "Src Saving Tile",
-              "displayName": "Saving ₹/tonne"
             }
           ]
         },
@@ -142,6 +123,25 @@
               "queryRef": "_Measures.Src Share",
               "nativeQueryRef": "Src Share",
               "displayName": "Arrival share"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Src Saving Tile"
+                }
+              },
+              "queryRef": "_Measures.Src Saving Tile",
+              "nativeQueryRef": "Src Saving Tile",
+              "displayName": "Saving ₹/tonne"
             }
           ]
         }

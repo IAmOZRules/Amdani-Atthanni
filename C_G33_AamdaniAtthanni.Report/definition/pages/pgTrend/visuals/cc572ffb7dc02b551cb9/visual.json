@@ -4,10 +4,10 @@
   "position": {
     "x": 1238,
     "y": 92,
-    "z": 6000,
+    "z": 9000,
     "height": 95,
     "width": 192,
-    "tabOrder": 6000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Key Trend Insight Colour"
                     }
                   }
                 }
