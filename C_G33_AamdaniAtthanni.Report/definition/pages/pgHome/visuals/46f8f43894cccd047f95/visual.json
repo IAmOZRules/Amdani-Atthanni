@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Status Price (₹/kg)",
               "nativeQueryRef": "Status Price (₹/kg)",
-              "displayName": "Price now, ₹/kg"
+              "displayName": "Latest price, ₹/kg"
             }
           ]
         }
@@ -219,7 +219,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mandi price now (₹/kg)'"
+                  "Value": "'Latest mandi price (₹/kg)'"
                 }
               }
             }

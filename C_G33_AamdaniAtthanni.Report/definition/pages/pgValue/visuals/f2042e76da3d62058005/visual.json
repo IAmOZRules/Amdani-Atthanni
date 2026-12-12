@@ -3,9 +3,9 @@
   "name": "f2042e76da3d62058005",
   "position": {
     "x": 1013,
-    "y": 144,
+    "y": 178,
     "z": 9000,
-    "height": 89,
+    "height": 80,
     "width": 200,
     "tabOrder": 8000
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Median Warning Weeks",
               "nativeQueryRef": "Median Warning Weeks",
-              "displayName": "Median lead time"
+              "displayName": "Median weeks, AMBER to shock"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Lead Time Colour"
                     }
                   }
                 }
@@ -111,7 +116,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Warning time'"
+                  "Value": "'Median weeks from AMBER crossing to shock'"
                 }
               }
             }

@@ -3,9 +3,9 @@
   "name": "850a73ee3ef873bee83b",
   "position": {
     "x": 170,
-    "y": 242,
+    "y": 266,
     "z": 6000,
-    "height": 390,
+    "height": 366,
     "width": 625,
     "tabOrder": 5000
   },
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Highest-paying markets'"
+                  "Value": "'Highest-price markets'"
                 }
               }
             },
@@ -199,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Highest-paying markets. States with ≥1% of national arrivals · select a state for details'"
+                  "Value": "'Highest-price markets. States with ≥1% of national arrivals · select a state for details'"
                 }
               }
             }

@@ -18,7 +18,7 @@ table 'Freight per qtl'
 
 	partition 'Freight per qtl' = calculated
 		mode: import
-		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 600, 25 ), "Freight per qtl", [Value] )
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 100, 5 ), "Freight per qtl", [Value] )
 
 	annotation PBI_Id = b99c03839e5a4750b961e17b0ce07fd0
 

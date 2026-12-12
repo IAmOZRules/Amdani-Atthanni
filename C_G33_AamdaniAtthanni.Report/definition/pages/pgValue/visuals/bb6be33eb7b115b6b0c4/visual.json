@@ -3,9 +3,9 @@
   "name": "bb6be33eb7b115b6b0c4",
   "position": {
     "x": 596,
-    "y": 144,
+    "y": 178,
     "z": 5000,
-    "height": 89,
+    "height": 80,
     "width": 199,
     "tabOrder": 4000
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Peak-to-Trough Swing",
               "nativeQueryRef": "Peak-to-Trough Swing",
-              "displayName": "Gain from timing sales"
+              "displayName": "Peak-to-trough price swing"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Swing Colour"
                     }
                   }
                 }
@@ -111,7 +116,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gain from timing sales'"
+                  "Value": "'Peak-month price over trough-month price'"
                 }
               }
             }

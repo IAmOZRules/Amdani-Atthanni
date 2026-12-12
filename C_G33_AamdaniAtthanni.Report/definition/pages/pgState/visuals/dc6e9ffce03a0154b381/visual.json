@@ -26,6 +26,14 @@
                       "color": "#1D1D1D",
                       "fontWeight": "bold"
                     }
+                  },
+                  {
+                    "value": "     Historical mandi data: Jan 2015 to Oct 2025",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#8C8A99"
+                    }
                   }
                 ]
               }

@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#2F9E6B'"
                     }
                   }
                 }

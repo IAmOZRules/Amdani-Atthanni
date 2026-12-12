@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Insight: The signal was valid but gave one week''s notice; only pre-agreed plans could use it.'"
+                  "Value": "'Insight: AMBER came one week before RED. Only a response agreed in advance could act in that window.'"
                 }
               }
             }

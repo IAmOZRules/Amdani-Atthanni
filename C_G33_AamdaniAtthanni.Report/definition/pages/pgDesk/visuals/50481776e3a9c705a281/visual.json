@@ -43,7 +43,7 @@
               },
               "queryRef": "_Measures.Action This Month",
               "nativeQueryRef": "Action This Month",
-              "displayName": "This month"
+              "displayName": "Latest month"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Next Month Call",
               "nativeQueryRef": "Next Month Call",
-              "displayName": "Next month (typical)"
+              "displayName": "Next month: usual call"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "_Measures.Status Price (₹/kg)",
               "nativeQueryRef": "Status Price (₹/kg)",
-              "displayName": "Price now ₹/kg"
+              "displayName": "Price ₹/kg"
             }
           ]
         }
@@ -101,7 +101,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "13D"
                 }
               }
             }
@@ -144,7 +144,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "13D"
                 }
               }
             }
@@ -200,7 +200,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "12D"
                 }
               }
             },
@@ -227,7 +227,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120D"
+                  "Value": "110D"
                 }
               }
             }
@@ -241,7 +241,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "165D"
                 }
               }
             }
@@ -255,7 +255,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "220D"
+                  "Value": "215D"
                 }
               }
             }
@@ -269,7 +269,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "175D"
                 }
               }
             }
@@ -283,7 +283,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "118D"
+                  "Value": "125D"
                 }
               }
             }
@@ -358,7 +358,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'This month = the calendar call, overridden when price is 20%+ above or 15%+ below norm · Buy from = lowest landed cost, last 3 years'"
+                  "Value": "'Latest: calendar call, overridden at 20%+ above or 15%+ below norm · Next: usual call, 2015-2025 · Buy from: cheapest landed, last 3 yrs'"
                 }
               }
             },
@@ -389,7 +389,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'This month''s procurement call. Based on the latest month in the data · Buy from = lowest landed cost, last 3 years'"
+                  "Value": "'Procurement call for the latest month in the data, with the usual call for the following month · Buy from = lowest landed cost, last 3 years'"
                 }
               }
             }

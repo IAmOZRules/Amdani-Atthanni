@@ -47,5 +47,167 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "2bb3e42e05f1d08bfa28",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2bb3e42e05f1d08bfa28",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3acd61913599672873a7",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3acd61913599672873a7",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "43a5db5cebd1fb1f6033",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "43a5db5cebd1fb1f6033",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "46f8f43894cccd047f95",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "46f8f43894cccd047f95",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "476c047a0fd18fcb22de",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "476c047a0fd18fcb22de",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8a5d66d675847dff9110",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8a5d66d675847dff9110",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "99c7f17fb822daf9dc8a",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "99c7f17fb822daf9dc8a",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "adf555679c90f712102c",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "adf555679c90f712102c",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeAction",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeAction",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeHeader",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeHeader",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeInsight",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeInsight",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeObservation",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynHomeObservation",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "homeHistogram",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "homeHistogram",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyHomeAction",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyHomeAction",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyHomeInsight",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyHomeInsight",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyHomeObservation",
+      "target": "yrFromHome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyHomeObservation",
+      "target": "yrToHome",
+      "type": "NoFilter"
+    }
+  ]
 }

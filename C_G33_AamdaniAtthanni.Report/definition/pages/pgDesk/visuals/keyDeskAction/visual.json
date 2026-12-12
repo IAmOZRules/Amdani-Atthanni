@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Desk Action",
               "nativeQueryRef": "Key Desk Action",
-              "displayName": "to buy now"
+              "displayName": "buy calls"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: to buy this month'"
+                  "Value": "'Key figure: buy calls, latest month'"
                 }
               }
             }

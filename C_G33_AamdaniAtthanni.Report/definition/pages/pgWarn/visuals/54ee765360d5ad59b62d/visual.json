@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "54ee765360d5ad59b62d",
   "position": {
-    "x": 378,
+    "x": 438,
     "y": 92,
     "z": 2000,
     "height": 95,
-    "width": 204,
+    "width": 192,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Trigger Hit Rate %"
+                  "Property": "Trigger Hit Rate Txt"
                 }
               },
-              "queryRef": "_Measures.Trigger Hit Rate %",
-              "nativeQueryRef": "Trigger Hit Rate %",
-              "displayName": "Shock odds after AMBER"
+              "queryRef": "_Measures.Trigger Hit Rate Txt",
+              "nativeQueryRef": "Trigger Hit Rate Txt",
+              "displayName": "AMBER → shock in 8 wks"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#C27C0E'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Hit Rate Colour"
                     }
                   }
                 }
@@ -214,7 +219,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'AMBER → shock within 8 wks'"
+                  "Value": "'Share of AMBER crossings followed by a shock within 8 weeks, with sample size'"
                 }
               }
             }

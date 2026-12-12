@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Value Action",
               "nativeQueryRef": "Key Value Action",
-              "displayName": "best month"
+              "displayName": "peak-price month"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: best month to sell'"
+                  "Value": "'Key figure: peak-price month'"
                 }
               }
             }

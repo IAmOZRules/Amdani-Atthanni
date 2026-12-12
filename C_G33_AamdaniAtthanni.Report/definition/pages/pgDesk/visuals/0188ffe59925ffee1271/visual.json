@@ -35,13 +35,21 @@
                       "color": "#8C8A99",
                       "fontWeight": "bold"
                     }
+                  },
+                  {
+                    "value": "     Historical mandi data: Jan 2015 to Oct 2025",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#8C8A99"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "Current status and procurement call for each vegetable, with the full-year calendar.",
+                    "value": "Latest status (Oct 2025), the procurement call it implies, and the full-year calendar built from 2015-2025 price patterns.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

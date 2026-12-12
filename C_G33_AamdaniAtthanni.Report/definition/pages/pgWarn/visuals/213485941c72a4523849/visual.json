@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "213485941c72a4523849",
   "position": {
-    "x": 802,
+    "x": 838,
     "y": 92,
     "z": 4000,
     "height": 95,
-    "width": 204,
+    "width": 192,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Trigger Odds Multiplier",
               "nativeQueryRef": "Trigger Odds Multiplier",
-              "displayName": "Odds uplift after AMBER"
+              "displayName": "AMBER vs normal weeks"
             }
           ]
         }
@@ -219,7 +219,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'AMBER raises the odds by'"
+                  "Value": "'Shock rate after AMBER vs normal weeks'"
                 }
               }
             }

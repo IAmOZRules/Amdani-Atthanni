@@ -3,9 +3,9 @@
   "name": "fa271648982ca62cba92",
   "position": {
     "x": 378,
-    "y": 144,
+    "y": 178,
     "z": 3000,
-    "height": 89,
+    "height": 80,
     "width": 210,
     "tabOrder": 3000
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Highest-Paying State",
               "nativeQueryRef": "Highest-Paying State",
-              "displayName": "Highest-paying major market"
+              "displayName": "Highest-price major market"
             }
           ]
         }
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#201F32'"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Highest-paying major market'"
+                  "Value": "'Highest-price major market'"
                 }
               }
             }

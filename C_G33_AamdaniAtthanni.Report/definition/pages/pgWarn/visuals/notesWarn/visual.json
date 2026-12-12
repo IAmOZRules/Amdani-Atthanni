@@ -343,7 +343,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'The early warning shows association, not prediction. Hit rates rest on small samples: 8 onion, 8 potato and 25 tomato triggers.'"
+                  "Value": "'Rates describe what followed past AMBER crossings, 2015-2025. They are not forecasts. Samples are small: 8 onion, 8 potato and 25 tomato crossings.'"
                 }
               }
             }
@@ -356,7 +356,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Data notes: The early warning shows association, not prediction. Hit rates rest on small samples: 8 onion, 8 potato and 25 tomato triggers.'"
+                  "Value": "'Data notes: Rates describe what followed past AMBER crossings, 2015-2025. They are not forecasts. Samples are small: 8 onion, 8 potato and 25 tomato crossings.'"
                 }
               }
             }

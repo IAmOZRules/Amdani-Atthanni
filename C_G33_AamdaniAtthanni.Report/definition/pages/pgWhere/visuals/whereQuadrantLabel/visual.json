@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "whereQuadrantLabel",
   "position": {
-    "x": 986,
-    "y": 284,
+    "x": 986.33716555142223,
+    "y": 276.0174296171752,
     "z": 9500,
-    "height": 20,
-    "width": 110,
+    "height": 27.470929014031654,
+    "width": 109.88371605612662,
     "tabOrder": 25000
   },
   "visual": {

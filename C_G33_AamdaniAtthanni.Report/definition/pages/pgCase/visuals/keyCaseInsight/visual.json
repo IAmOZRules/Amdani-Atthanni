@@ -4,7 +4,7 @@
   "position": {
     "x": 600,
     "y": 704,
-    "z": 13005,
+    "z": 24010,
     "height": 86,
     "width": 146,
     "tabOrder": 13005
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Case Insight",
               "nativeQueryRef": "Key Case Insight",
-              "displayName": "notice"
+              "displayName": "AMBER to RED"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: of notice'"
+                  "Value": "'Key figure: AMBER to RED'"
                 }
               }
             }

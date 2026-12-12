@@ -67,7 +67,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Price now, ₹/kg": {
+			          "Latest price, ₹/kg": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -77,7 +77,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Price now ₹/kg": {
+			          "Price ₹/kg": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -241,7 +241,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Best month to sell": {
+			          "Highest-price month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -323,7 +323,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Gain from timing sales": {
+			          "Peak-to-trough price swing": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -344,16 +344,6 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Landed ₹/qtl": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
 			          "Landed price incl. freight": {
 			            "State": "Suggested",
 			            "Source": {
@@ -372,19 +362,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Landed vs Home %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "vs home state": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.saving_per_tonne_vs_home_": {
 			      "Definition": {
@@ -393,19 +371,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Saving per Tonne vs Home (₹)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Saving ₹/tonne": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.arrival_share_": {
 			      "Definition": {
@@ -583,7 +549,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Odds uplift after AMBER": {
+			          "AMBER vs normal weeks": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -625,7 +591,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Shock odds, normal week": {
+			          "Normal week → shock": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -643,19 +609,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Trigger Hit Rate %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Shock odds after AMBER": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.wk_price__qtl": {
 			      "Definition": {
@@ -833,7 +787,17 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Median lead time": {
+			          "Median wks to shock": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Median weeks, AMBER to shock": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1258,7 +1222,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "This month": {
+			          "Latest month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1279,7 +1243,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Next month (typical)": {
+			          "Next month: usual call": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1339,7 +1303,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Highest-paying major market": {
+			          "Highest-price major market": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1429,19 +1393,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "state"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "State": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "fact_weekly_signal.week_start": {
 			      "Definition": {
@@ -2017,16 +1969,6 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Daily spread": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
 			          "State daily spread (max − min)": {
 			            "State": "Suggested",
 			            "Source": {
@@ -2384,7 +2326,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "current alert": {
+			          "latest alert": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2615,7 +2557,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "time to act": {
+			          "AMBER to shock": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2636,7 +2578,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "odds uplift": {
+			          "vs normal weeks": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2888,7 +2830,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "notice": {
+			          "AMBER to RED": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2993,7 +2935,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "to buy now": {
+			          "buy calls": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3077,7 +3019,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "best month": {
+			          "peak-price month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3119,7 +3061,238 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "highest-paying market": {
+			          "highest-price market": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.year_from_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Year From Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Start year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.year_to_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Year To Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "End year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.trigger_hit_rate_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Trigger Hit Rate Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AMBER → shock in 8 wks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_saving_tile": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Saving Tile"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Saving ₹/tonne": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_landed_vs_home_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Landed vs Home %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "vs home state": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_landed_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Landed Price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Landed ₹/qtl": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_price__qtl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Price (₹/qtl)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mandi price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_freight__qtl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Freight (₹/qtl)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Freight": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_distance_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Distance (km)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Distance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Arrival share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.home_resolved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Home Resolved"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Home state (click the map)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

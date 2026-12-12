@@ -3,9 +3,9 @@
   "name": "costShockLength",
   "position": {
     "x": 635,
-    "y": 165,
+    "y": 175,
     "z": 7000,
-    "height": 85,
+    "height": 75,
     "width": 147,
     "tabOrder": 10000
   },

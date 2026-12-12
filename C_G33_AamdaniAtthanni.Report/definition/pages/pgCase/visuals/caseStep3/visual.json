@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "One week of notice: too late to negotiate new terms.",
+                    "value": "RED one week after AMBER: too late to negotiate new terms.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -199,7 +199,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Step 3 of 5, Week of 3 Jul: RED · Shock. +130%, one week after AMBER · arrivals −33%. One week of notice: too late to negotiate new terms. Response: Execute pre-agreed measures: contract cover, recipe substitutions, stock release.'"
+                  "Value": "'Step 3 of 5, Week of 3 Jul: RED · Shock. +130%, one week after AMBER · arrivals −33%. RED one week after AMBER: too late to negotiate new terms. Response: Execute pre-agreed measures: contract cover, recipe substitutions, stock release.'"
                 }
               }
             }

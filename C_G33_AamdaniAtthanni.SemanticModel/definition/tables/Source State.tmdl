@@ -1,0 +1,19 @@
+/// Source-state list for the landed-cost ranking; kept separate so a map click can set the home state
+table 'Source State'
+	lineageTag: 4cc02cb2-ccb6-4c91-be2b-d6372c466e89
+
+	column 'Source State'
+		dataType: string
+		lineageTag: 1edff389-1a3d-49e4-9285-3c51fcee3769
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Source State]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Source State' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( FILTER ( dim_state, dim_state[state_id] > 0 ), "Source State", dim_state[state] )
+
+	annotation PBI_Id = 6c5afc1b8d654e378cab5debdc99d8db
+

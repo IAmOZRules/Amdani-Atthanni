@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "whereMapLegend",
   "position": {
-    "x": 760.02903605487575,
-    "y": 91.569763380105513,
+    "x": 432.99416684021321,
+    "y": 482.70346696084192,
     "z": 8500,
-    "height": 141.27906350073422,
+    "height": 149.12790036188613,
     "width": 150.43603983874476,
     "tabOrder": 9000
   },
@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
-                      "color": "#71716F"
+                      "color": "#71716f"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#2F9E6B"
+                      "color": "#2f9e6b"
                     }
                   },
                   {
@@ -44,7 +44,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#30302E"
+                      "color": "#30302e"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#A8D8BF"
+                      "color": "#a8d8bf"
                     }
                   },
                   {
@@ -64,7 +64,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#30302E"
+                      "color": "#30302e"
                     }
                   }
                 ]
@@ -76,7 +76,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#D8D2C8"
+                      "color": "#d8d2c8"
                     }
                   },
                   {
@@ -84,7 +84,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#30302E"
+                      "color": "#30302e"
                     }
                   }
                 ]
@@ -96,7 +96,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#F2C2C6"
+                      "color": "#f2c2c6"
                     }
                   },
                   {
@@ -104,7 +104,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#30302E"
+                      "color": "#30302e"
                     }
                   }
                 ]
@@ -116,7 +116,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#E07A82"
+                      "color": "#e07a82"
                     }
                   },
                   {
@@ -124,7 +124,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#30302E"
+                      "color": "#30302e"
                     }
                   }
                 ]
@@ -136,7 +136,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#D8D2C8"
+                      "color": "#d8d2c8"
                     }
                   },
                   {
@@ -144,7 +144,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#30302E"
+                      "color": "#30302e"
                     }
                   }
                 ]

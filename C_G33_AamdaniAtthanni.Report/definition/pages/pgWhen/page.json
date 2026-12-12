@@ -99,5 +99,147 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "27993364dcb9c168f20b",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "27993364dcb9c168f20b",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "96fe5d1613e171a0cb74",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "96fe5d1613e171a0cb74",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a6102fbb2894c930ad15",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a6102fbb2894c930ad15",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af81e9ad8da1105bfbd3",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af81e9ad8da1105bfbd3",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c021f11dfb0307092212",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c021f11dfb0307092212",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dd40988d91a3264bcd72",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dd40988d91a3264bcd72",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenAction",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenAction",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenHeader",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenHeader",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenInsight",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenInsight",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenObservation",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynWhenObservation",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ede7fc23abbb35a94dc6",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ede7fc23abbb35a94dc6",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyWhenAction",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyWhenAction",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyWhenInsight",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyWhenInsight",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyWhenObservation",
+      "target": "yrFromWhen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyWhenObservation",
+      "target": "yrToWhen",
+      "type": "NoFilter"
+    }
+  ]
 }

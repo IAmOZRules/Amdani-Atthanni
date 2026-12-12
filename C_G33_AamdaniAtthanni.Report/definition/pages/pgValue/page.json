@@ -47,5 +47,167 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "5825fcb509d0aa5ec2a5",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5825fcb509d0aa5ec2a5",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7cff0747d7419b306a46",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7cff0747d7419b306a46",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "850a73ee3ef873bee83b",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "850a73ee3ef873bee83b",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "904a9e88def1f5099b8c",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "904a9e88def1f5099b8c",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "919aa982258ea16d1139",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "919aa982258ea16d1139",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb6be33eb7b115b6b0c4",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb6be33eb7b115b6b0c4",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cac56d17a77bd52b2a39",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cac56d17a77bd52b2a39",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueAction",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueAction",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueHeader",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueHeader",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueInsight",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueInsight",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueObservation",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dynValueObservation",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f2042e76da3d62058005",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f2042e76da3d62058005",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa271648982ca62cba92",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa271648982ca62cba92",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyValueAction",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyValueAction",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyValueInsight",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyValueInsight",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyValueObservation",
+      "target": "yrFromValue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "keyValueObservation",
+      "target": "yrToValue",
+      "type": "NoFilter"
+    }
+  ]
 }

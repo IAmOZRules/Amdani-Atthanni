@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Value Observation",
               "nativeQueryRef": "Key Value Observation",
-              "displayName": "highest-paying market"
+              "displayName": "highest-price market"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: highest-paying market'"
+                  "Value": "'Key figure: highest-price market'"
                 }
               }
             }

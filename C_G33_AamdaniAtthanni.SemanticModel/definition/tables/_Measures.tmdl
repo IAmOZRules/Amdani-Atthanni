@@ -307,14 +307,14 @@ table _Measures
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: c91cbe8c-803f-4da6-9f2f-651eab9505ca
 
-	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 250 )
+	measure 'Freight Value' = SELECTEDVALUE ( 'Freight per qtl'[Freight per qtl], 30 )
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 1b0b9f11-c03f-4914-a799-e19db049624c
 
 	/// Local wholesale price where the kitchens are (national average if no home state is picked)
 	measure 'Home State Price (₹/qtl)' =
-			VAR h = SELECTEDVALUE ( 'Home State'[Home State] )
+			VAR h = [Home Resolved]
 			RETURN
 			    IF (
 			        ISBLANK ( h ),
@@ -328,9 +328,7 @@ table _Measures
 	/// Mandi price plus freight (no freight if the state is your home state)
 	measure 'Landed Price incl. Freight' =
 			VAR s = SELECTEDVALUE ( dim_state[state] )
-			VAR h = SELECTEDVALUE ( 'Home State'[Home State] )
-			VAR p = [State Avg Price (₹/qtl)]
-			RETURN IF ( NOT ISBLANK ( p ), p + IF ( s = h, 0, [Freight Value] ) )
+			RETURN CALCULATE ( [Src Landed Price], TREATAS ( { s }, 'Source State'[Source State] ) )
 		formatString: \₹#,0
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: cf6fcf17-2d9e-4a9e-afb2-d9652e257a2b
@@ -355,17 +353,17 @@ table _Measures
 	measure 'Best Source State' =
 			VAR t =
 			    FILTER (
-			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@l", [Landed Price incl. Freight], "@s", [Arrival Share %] ),
+			        ADDCOLUMNS ( ALL ( 'Source State'[Source State] ), "@l", [Src Landed Price], "@s", [Src Share] ),
 			        [@s] >= 0.01 && NOT ISBLANK ( [@l] )
 			    )
-			RETURN MAXX ( TOPN ( 1, t, [@l], ASC ), dim_state[state] )
+			RETURN MAXX ( TOPN ( 1, t, [@l], ASC ), 'Source State'[Source State] )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 9fc976b7-12c1-4f13-98cb-498e087bc3fa
 
 	measure 'Best Source Saving %' =
 			VAR t =
 			    FILTER (
-			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@l", [Landed Price incl. Freight], "@s", [Arrival Share %] ),
+			        ADDCOLUMNS ( ALL ( 'Source State'[Source State] ), "@l", [Src Landed Price], "@s", [Src Share] ),
 			        [@s] >= 0.01 && NOT ISBLANK ( [@l] )
 			    )
 			RETURN DIVIDE ( MINX ( t, [@l] ), [Home State Price (₹/qtl)] ) - 1
@@ -377,7 +375,7 @@ table _Measures
 	measure 'Highest-Paying State' =
 			VAR t =
 			    FILTER (
-			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@p", [State Avg Price (₹/qtl)], "@s", [Arrival Share %] ),
+			        ADDCOLUMNS ( ALL ( dim_state[state] ), "@p", [State Avg Price (₹/qtl)], "@s", [Arrival Share %] ),
 			        [@s] >= 0.01 && NOT ISBLANK ( [@p] )
 			    )
 			RETURN MAXX ( TOPN ( 1, t, [@p], DESC ), dim_state[state] )
@@ -468,7 +466,7 @@ table _Measures
 		lineageTag: 73b9a137-fb2a-4372-86c5-b73599425acd
 
 	measure 'Median Warning Weeks' = CALCULATE ( MEDIAN ( fact_weekly_signal[weeks_to_shock] ), fact_weekly_signal[is_trigger_week] = 1 )
-		formatString: 0\ \w\k\s
+		formatString: 0
 		displayFolder: 4 Q3 Early warning
 		lineageTag: a3dcb0ea-b0f2-4c28-9404-3e3c04b4097d
 
@@ -972,38 +970,38 @@ table _Measures
 	measure 'Txt Where Header' =
 			VAR s = [Best Source Saving %]
 			RETURN
-			    "Best landed source for " & [Veg Lower] & ": " & [Best Source State] & ", " & FORMAT ( ABS ( s ), "0%" )
-			        & IF ( s < 0, " below", " above" ) & " the " & SELECTEDVALUE ( 'Home State'[Home State], "home-state" ) & " price after freight."
+			    "Kitchens in " & [Home Resolved] & ": cheapest landed " & [Veg Lower] & " comes from " & [Best Source State] & ", " & FORMAT ( ABS ( s ), "0%" )
+			        & IF ( s < 0, " below", " above" ) & " the local price after freight."
 		displayFolder: 9 Story text
 		lineageTag: 6bf3680b-e8c6-46e3-b7e4-76a6dd2770a3
 
 	measure 'Txt Where Obs' =
-			"Lowest landed cost: " & [Best Source State] & ", then " & [Backup Source State]
-			    & ". Highest-priced major market: " & [Highest-Paying State] & "."
+			"Cheapest landed: " & [Best Source State] & ", then " & [Backup Source State]
+			    & ". Dearest major market: " & [Highest-Paying State] & "."
 		displayFolder: 9 Story text
 		lineageTag: 865ff082-47ba-4156-93aa-18c9be2eaad7
 
 	measure 'Txt Where Rec' =
-			"Source " & [Veg Lower] & " primarily from " & [Best Source State] & ", with " & [Backup Source State]
-			    & " qualified as the backup supplier."
+			"Buy " & [Veg Lower] & " from " & [Best Source State] & ". Qualify " & [Backup Source State]
+			    & " as the backup supplier."
 		displayFolder: 9 Story text
 		lineageTag: 73a90883-8a35-4027-98a1-c6b09a933336
 
 	measure 'Txt Warn Header' =
-			"When " & [Veg Lower] & " crossed +20% above norm, a shock followed in " & [Trigger Hits] & " of "
-			    & [Trigger Weeks] & " cases, with a median lead time of " & FORMAT ( [Median Warning Weeks], "0" ) & IF ( [Median Warning Weeks] = 1, " week.", " weeks." )
+			FORMAT ( [Trigger Hits], "0" ) & " of " & FORMAT ( [Trigger Weeks], "0" ) & " " & [Veg Lower] & " AMBER crossings (+20% over norm) turned into a shock (+50%) within 8 weeks, a median "
+			    & FORMAT ( [Median Warning Weeks], "0" ) & IF ( [Median Warning Weeks] = 1, " week later.", " weeks later." )
 		displayFolder: 9 Story text
 		lineageTag: 500733de-69c5-4f76-a29b-4e20e3f2ff30
 
 	measure 'Txt Warn Obs' =
 			"Arrivals and prices move in the same week (correlation " & FORMAT ( [Arrival-Price Correlation], "0.00" )
-			    & "), so arrival data gives no advance signal."
+			    & "). Arrival data confirms a shock; it does not flag one early."
 		displayFolder: 9 Story text
 		lineageTag: 299a401e-4677-4a0d-b69c-fc72dfb38821
 
 	measure 'Txt Warn Insight' =
-			"The +20% trigger raises the probability of a shock from " & FORMAT ( [Base Shock Rate %], "0%" ) & " to "
-			    & FORMAT ( [Trigger Hit Rate %], "0%" ) & ", with about " & FORMAT ( [Median Warning Weeks], "0" ) & IF ( [Median Warning Weeks] = 1, " week's notice.", " weeks' notice." )
+			FORMAT ( [Trigger Hit Rate %], "0%" ) & " of AMBER crossings became a shock within 8 weeks, against " & FORMAT ( [Base Shock Rate %], "0%" )
+			    & " of normal weeks. Acting at AMBER is a bet on that gap, not a certainty."
 		displayFolder: 9 Story text
 		lineageTag: 5aecb765-232b-48ec-8b2a-01061a8c88ac
 
@@ -1084,20 +1082,20 @@ table _Measures
 		lineageTag: 5a452d0d-f63c-46e7-a381-070e0c49c04d
 
 	measure 'Txt Value Header' =
-			"Farmers selling " & [Veg Lower] & " in " & [Cheapest Month] & " receive " & FORMAT ( [Cheapest Month Index], "0.00" )
-			    & "x the annual average price; in " & [Costliest Month] & ", " & FORMAT ( [Costliest Month Index], "0.00" ) & "x."
+			[Veg Name] & " mandi prices bottom out in " & [Cheapest Month] & " (" & FORMAT ( [Cheapest Month Index], "0.00" )
+			    & "x the annual average) and peak in " & [Costliest Month] & " (" & FORMAT ( [Costliest Month Index], "0.00" ) & "x)."
 		displayFolder: 9 Story text
 		lineageTag: 03ade4ac-9cfa-45b9-8528-e42fa32d84c2
 
-	measure 'Txt Value Obs' = "Highest-paying major market for " & [Veg Lower] & ": " & [Highest-Paying State] & "."
+	measure 'Txt Value Obs' = "Highest-price major market for " & [Veg Lower] & ": " & [Highest-Paying State] & " (mandi average, selected years)."
 		displayFolder: 9 Story text
 		lineageTag: 75d96168-8f9a-46ad-9125-96241d3b9010
 
 	measure 'Txt Value Rec' =
 			IF (
 			    SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
-			    "FPOs: store " & [Veg Lower] & " for " & [Costliest Month] & " sale. Government: release buffer stock at AMBER.",
-			    "FPOs: pre-sell " & [Veg Lower] & " on fixed-price contracts ahead of " & [Costliest Month] & "."
+			    "FPOs: store for a " & [Costliest Month] & " sale when the swing beats storage cost. Govt: release buffers at AMBER.",
+			    "FPOs: pre-sell " & [Veg Lower] & " on fixed-price contracts before " & [Costliest Month] & "."
 			)
 		displayFolder: 9 Story text
 		lineageTag: 746912ff-3fc0-42e0-be3b-6a9658db2a71
@@ -1183,11 +1181,11 @@ table _Measures
 	measure 'Backup Source State' =
 			VAR t =
 			    FILTER (
-			        ADDCOLUMNS ( VALUES ( dim_state[state] ), "@l", [Landed Price incl. Freight], "@s", [Arrival Share %] ),
+			        ADDCOLUMNS ( ALL ( 'Source State'[Source State] ), "@l", [Src Landed Price], "@s", [Src Share] ),
 			        [@s] >= 0.01 && NOT ISBLANK ( [@l] )
 			    )
 			VAR best = MINX ( t, [@l] )
-			RETURN MINX ( TOPN ( 1, FILTER ( t, [@l] > best ), [@l], ASC ), dim_state[state] )
+			RETURN MINX ( TOPN ( 1, FILTER ( t, [@l] > best ), [@l], ASC ), 'Source State'[Source State] )
 		displayFolder: 3 Q2 Where to buy
 		lineageTag: 1e4385fe-1a27-43a5-b22a-dfef0b83a4d9
 
@@ -1483,7 +1481,7 @@ table _Measures
 			    IF (
 			        ISBLANK ( w ),
 			        v & ": AMBER crossings and the shocks that followed",
-			        v & ": crossing AMBER gave about " & FORMAT ( w, "0" ) & IF ( w = 1, " week", " weeks" ) & " of warning before a shock"
+			        v & ": shocks hit a median " & FORMAT ( w, "0" ) & IF ( w = 1, " week", " weeks" ) & " after the first AMBER crossing"
 			    )
 		displayFolder: 4 Q3 Early warning
 		lineageTag: 6c428ba1-36a7-48d1-9cee-8c3daeea5bfc
@@ -1535,7 +1533,7 @@ table _Measures
 
 	/// Action Plan insight: cheapest and dearest month per vegetable, 2015-2024
 	measure 'Txt Desk Insight' =
-			"Cheapest / dearest month: onion " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Onion" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Onion" )
+			"Cheapest / dearest month, 2015-2024: onion " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Onion" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Onion" )
 			    & "; potato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Potato" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Potato" )
 			    & "; tomato " & CALCULATE ( [Cheapest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & " / " & CALCULATE ( [Costliest Month (typical)], dim_commodity[vegetable] = "Tomato" ) & "."
 		displayFolder: 9 Story text
@@ -1543,8 +1541,8 @@ table _Measures
 
 	/// Action Plan recommendation: this month's call per vegetable
 	measure 'Txt Desk Rec' =
-			"This month: onion " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Onion" ) & ", potato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Potato" ) & ", tomato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Tomato" )
-			    & ". Check status weekly; review the risk buffer each quarter."
+			FORMAT ( [Status Date], "mmm yyyy" ) & ": onion " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Onion" ) & ", potato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Potato" ) & ", tomato " & CALCULATE ( [Action This Month], dim_commodity[vegetable] = "Tomato" )
+			    & ". Re-check weekly."
 		displayFolder: 9 Story text
 		lineageTag: bf11225e-1f25-419f-affb-357606526db3
 
@@ -1740,7 +1738,7 @@ table _Measures
 
 	measure 'Key Where Insight' =
 			VAR b = [Best Source State]
-			RETURN FORMAT ( CALCULATE ( [Saving per Tonne vs Home (₹)], dim_state[state] = b ), "₹#,0" )
+			RETURN FORMAT ( CALCULATE ( [Src Saving per Tonne (₹)], TREATAS ( { b }, 'Source State'[Source State] ) ), "₹#,0" )
 		displayFolder: 9 Story text
 		lineageTag: 314bb9d8-a61b-46ef-be89-2eff03c264b4
 
@@ -1776,11 +1774,11 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: d86b2f3a-a2c0-4906-8ad5-e9eebc1b629b
 
-	measure 'Key Warn Action' = FORMAT ( [Median Warning Weeks], "0" ) & " wks"
+	measure 'Key Warn Action' = FORMAT ( [Median Warning Weeks], "0" ) & IF ( [Median Warning Weeks] = 1, " wk", " wks" )
 		displayFolder: 9 Story text
 		lineageTag: 1bc811cc-bb9a-4a7b-816d-7cb9ed49cc1d
 
-	measure 'Key Warn Action Colour' = "#C27C0E"
+	measure 'Key Warn Action Colour' = [Lead Time Colour]
 		displayFolder: 9 Story text
 		lineageTag: cedfba4a-5f76-4e91-a350-2c1d2104bf11
 
@@ -1850,11 +1848,11 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 70184c84-a745-4d0d-8239-f18fe46d24c7
 
-	measure 'Key Value Insight Colour' = "#C27C0E"
+	measure 'Key Value Insight Colour' = [Swing Colour]
 		displayFolder: 9 Story text
 		lineageTag: 744904cb-3454-4dd4-b733-fed95c565e4a
 
-	measure 'Txt Value Insight Static' = "A buyer's cheapest month is a farmer's weakest. Storage and direct contracts can share the gap."
+	measure 'Txt Value Insight Static' = "The buyer's cheapest month is the seller's worst. Forward contracts split the swing."
 		displayFolder: 9 Story text
 		lineageTag: 5f9794fe-ffc5-406f-a1db-7d6da4338595
 
@@ -1910,7 +1908,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: dba26926-416e-4ecd-8278-29502a2afb7e
 
-	measure 'Txt Case Insight Static' = "The signal was valid but gave one week's notice; only pre-agreed plans could use it."
+	measure 'Txt Case Insight Static' = "AMBER came one week before RED. Only a response agreed in advance could act in that window."
 		displayFolder: 9 Story text
 		lineageTag: ccebdcc5-1d52-4639-9a77-2eb6d570accc
 
@@ -1925,6 +1923,146 @@ table _Measures
 	measure 'Txt Case Action Static' = "Budget for this scenario: tomato cover for Jul–Aug, substitute recipes ready by June."
 		displayFolder: 9 Story text
 		lineageTag: 5715d920-3038-471b-a342-2e5f4539362e
+
+	/// Hit rate with its sample size, e.g. 75% (6 of 8)
+	measure 'Trigger Hit Rate Txt' = IF ( [Trigger Weeks] > 0, FORMAT ( [Trigger Hit Rate %], "0%" ) & " (" & FORMAT ( [Trigger Hits], "0" ) & " of " & FORMAT ( [Trigger Weeks], "0" ) & ")" )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: ae6601b8-f256-4b8a-98a5-0d39d1cc8902
+
+	/// Peak-to-trough swing: 2x+ red, 1.5x+ amber, else green
+	measure 'Swing Colour' = VAR x = [Peak-to-Trough Swing] RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x >= 2, "#D94551", x >= 1.5, "#C27C0E", "#2F9E6B" )
+		displayFolder: 8 Formatting
+		lineageTag: e0af1cbe-bed7-41ee-98c4-34ce8447ff96
+
+	/// AMBER hit rate: 50%+ green (signal held), else amber
+	measure 'Hit Rate Colour' = VAR x = [Trigger Hit Rate %] RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x >= 0.5, "#2F9E6B", "#C27C0E" )
+		displayFolder: 8 Formatting
+		lineageTag: 7a3369b2-7ff6-4c2d-aacb-33e210c7e99e
+
+	/// Share of weeks in shock: 10%+ red, 5%+ amber, else green
+	measure 'Shock Share Colour' = VAR x = DIVIDE ( [Shock Weeks], COUNTROWS ( fact_weekly_signal ) ) RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#4A4946", x >= 0.1, "#D94551", x >= 0.05, "#C27C0E", "#2F9E6B" )
+		displayFolder: 8 Formatting
+		lineageTag: 57cd115c-5962-4805-8b45-23cf43757519
+
+	/// First year in the year slider
+	measure 'Year From Txt' = FORMAT ( MIN ( dim_date[year] ), "0" )
+		displayFolder: 8 Formatting
+		lineageTag: 3c273188-4498-4151-a58c-fbf53021d406
+
+	/// Last year in the year slider
+	measure 'Year To Txt' = FORMAT ( MAX ( dim_date[year] ), "0" )
+		displayFolder: 8 Formatting
+		lineageTag: 6abf342d-db7e-459c-a031-e88d9e01af0f
+
+	/// Home state: the state clicked on the map, else the home-state dropdown
+	measure 'Home Resolved' =
+			VAR clicked = IF ( ISFILTERED ( dim_state[state] ) && NOT ISINSCOPE ( dim_state[state] ), SELECTEDVALUE ( dim_state[state] ) )
+			RETURN IF ( NOT ISBLANK ( clicked ), clicked, "West Bengal" )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 0ab5e855-7e5a-46a1-a6c8-42ffdecc40da
+
+	/// Approximate road distance from the source state to the home state
+	measure 'Src Distance (km)' =
+			VAR s = SELECTEDVALUE ( 'Source State'[Source State] )
+			VAR h = [Home Resolved]
+			RETURN IF ( ISBLANK ( h ) || ISBLANK ( s ), BLANK (), IF ( h = s, 0, LOOKUPVALUE ( 'State Route'[Km], 'State Route'[From], h, 'State Route'[To], s ) ) )
+		formatString: #,0 "km"
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 28817b2e-70fc-4417-ad42-86a28a939737
+
+	/// Freight per quintal from the source state to the home state
+	measure 'Src Freight (₹/qtl)' =
+			VAR d = [Src Distance (km)]
+			VAR r = [Freight Value] / 100
+			// tiered: each band costs more per 100 km (transit days, spoilage, handling)
+			// 0-300 km same-day x1 | 300-700 overnight x1.5 | 700-1200 two days x2.5 | 1200-1800 three days x4 | 1800+ x6
+			RETURN
+			    IF (
+			        ISBLANK ( d ),
+			        BLANK (),
+			        r * ( MIN ( d, 300 ) + 1.5 * MAX ( 0, MIN ( d, 700 ) - 300 ) + 2.5 * MAX ( 0, MIN ( d, 1200 ) - 700 )
+			            + 4 * MAX ( 0, MIN ( d, 1800 ) - 1200 ) + 6 * MAX ( 0, d - 1800 ) )
+			    )
+		formatString: ₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 6e00b402-17e6-45fd-af83-40b3ba098cea
+
+	/// Mandi price in the source state
+	measure 'Src Price (₹/qtl)' =
+			VAR s = SELECTEDVALUE ( 'Source State'[Source State] )
+			RETURN CALCULATE ( [State Avg Price (₹/qtl)], REMOVEFILTERS ( dim_state ), dim_state[state] = s )
+		formatString: ₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 5c76067d-96fe-4942-9680-07e5509a11df
+
+	/// Source state share of national arrivals
+	measure 'Src Share' =
+			VAR s = SELECTEDVALUE ( 'Source State'[Source State] )
+			RETURN CALCULATE ( [Arrival Share %], REMOVEFILTERS ( dim_state ), dim_state[state] = s )
+		formatString: 0.0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: cba01896-6196-4560-981b-06bcd78eaf46
+
+	/// 1 if the source state has 1%+ of national arrivals
+	measure 'Src Is Major' = IF ( [Src Share] >= 0.01, 1, 0 )
+		formatString: 0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: e50444e2-578e-40c5-b383-70ca214eb00e
+
+	/// Landed cost from the source state to the home state: mandi price + distance-based freight
+	measure 'Src Landed Price' =
+			VAR p = [Src Price (₹/qtl)]
+			RETURN IF ( NOT ISBLANK ( p ), p + [Src Freight (₹/qtl)] )
+		formatString: ₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 127a1eac-0d81-40d6-9402-89e608eeb21c
+
+	/// Landed cost vs buying in the home state
+	measure 'Src Landed vs Home %' = DIVIDE ( [Src Landed Price], [Home State Price (₹/qtl)] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 32bd90a9-74bc-4e8b-b99f-7934155bc8f1
+
+	/// Saving per tonne vs buying in the home state
+	measure 'Src Saving per Tonne (₹)' = ( [Home State Price (₹/qtl)] - [Src Landed Price] ) * 10
+		formatString: ₹#,0;-₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 73a4d735-fbdd-4463-92a0-fca403263f59
+
+	/// Ranking bar: green 5%+ cheaper than home, red 5%+ dearer
+	measure 'Src Bar Colour' =
+			VAR x = [Src Landed vs Home %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#A9A59F", x <= -0.05, "#2F9E6B", x < 0.05, "#D8D2C8", "#D94551" )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 6a9711e6-ff38-47a5-a6ad-f68ecc376ce6
+
+	/// Treemap size: saving per tonne, only where the source beats the home price
+	measure 'Src Saving Tile' =
+			VAR v = [Src Saving per Tonne (₹)]
+			RETURN IF ( v > 0, v )
+		formatString: ₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 26211bf3-ba21-4985-a9d4-47e42e6b9f79
+
+	/// Treemap tile: darker green = bigger % cut vs home
+	measure 'Src Saving Colour' =
+			VAR x = -[Src Landed vs Home %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#D8D2C8", x >= 0.3, "#1E7A50", x >= 0.15, "#2F9E6B", x >= 0.05, "#6DBB93", "#A8D8BF" )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: e278c4bb-43d8-4a98-85fc-26c71f135fd9
+
+	/// Treemap title
+	measure 'Txt Where Tree Title' =
+			VAR h = [Home Resolved]
+			VAR n = COUNTROWS ( FILTER ( ALL ( 'Source State'[Source State] ), [Src Is Major] = 1 && [Src Saving Tile] > 0 ) )
+			RETURN
+			    IF (
+			        n = 0,
+			        "No major source beats the " & IF ( ISBLANK ( h ), "local", h ) & " price after freight: buy locally",
+			        n & " states beat the " & IF ( ISBLANK ( h ), "local", h ) & " price after freight"
+			    )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 9c38a57f-afc6-468d-9794-51fce3deaa9f
 
 	column Measures
 		dataType: string

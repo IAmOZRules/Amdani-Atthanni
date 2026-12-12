@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "51d96bbf36bf88746307",
   "position": {
-    "x": 590,
+    "x": 638,
     "y": 92,
     "z": 3000,
     "height": 95,
-    "width": 204,
+    "width": 192,
     "tabOrder": 3000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Base Shock Rate %",
               "nativeQueryRef": "Base Shock Rate %",
-              "displayName": "Shock odds, normal week"
+              "displayName": "Normal week → shock"
             }
           ]
         }
@@ -214,7 +214,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Normal week → shock within 8 wks'"
+                  "Value": "'Share of normal weeks followed by a shock within 8 weeks'"
                 }
               }
             }

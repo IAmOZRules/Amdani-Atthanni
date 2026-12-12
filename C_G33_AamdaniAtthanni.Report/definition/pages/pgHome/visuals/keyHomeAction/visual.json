@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Home Action",
               "nativeQueryRef": "Key Home Action",
-              "displayName": "current alert"
+              "displayName": "latest alert"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: current alert'"
+                  "Value": "'Key figure: latest alert'"
                 }
               }
             }

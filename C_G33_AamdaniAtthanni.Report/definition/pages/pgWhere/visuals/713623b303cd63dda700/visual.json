@@ -261,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs national average · right-click a state for details'"
+                  "Value": "'Click a state to set it as home · right-click for details'"
                 }
               }
             },

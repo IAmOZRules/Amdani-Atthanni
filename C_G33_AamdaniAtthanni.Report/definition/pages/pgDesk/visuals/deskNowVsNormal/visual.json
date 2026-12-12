@@ -303,7 +303,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Current price vs seasonal norm. AMBER from +20%, RED from +50%'"
+                  "Value": "'Latest price vs seasonal norm. AMBER from +20%, RED from +50%'"
                 }
               }
             }

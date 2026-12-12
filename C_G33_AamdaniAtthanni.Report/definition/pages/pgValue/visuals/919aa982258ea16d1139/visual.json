@@ -3,9 +3,9 @@
   "name": "919aa982258ea16d1139",
   "position": {
     "x": 805,
-    "y": 144,
+    "y": 178,
     "z": 8000,
-    "height": 89,
+    "height": 80,
     "width": 200,
     "tabOrder": 7000
   },
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Trigger Hit Rate %"
+                  "Property": "Trigger Hit Rate Txt"
                 }
               },
-              "queryRef": "_Measures.Trigger Hit Rate %",
-              "nativeQueryRef": "Trigger Hit Rate %",
-              "displayName": "Shock odds after AMBER"
+              "queryRef": "_Measures.Trigger Hit Rate Txt",
+              "nativeQueryRef": "Trigger Hit Rate Txt",
+              "displayName": "AMBER → shock in 8 wks"
             }
           ]
         }
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Hit Rate Colour"
                     }
                   }
                 }
@@ -111,7 +116,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'AMBER → shock within 8 wks'"
+                  "Value": "'Share of AMBER crossings followed by a shock within 8 weeks, with sample size'"
                 }
               }
             }

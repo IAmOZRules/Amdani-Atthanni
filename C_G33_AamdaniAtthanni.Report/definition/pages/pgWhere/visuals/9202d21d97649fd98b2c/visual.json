@@ -3,9 +3,9 @@
   "name": "9202d21d97649fd98b2c",
   "position": {
     "x": 170.05813199162452,
-    "y": 317.877892876652,
+    "y": 329.65114816837985,
     "z": 4000,
-    "height": 66.715113319791158,
+    "height": 75.872089657801709,
     "width": 249.85464008000218,
     "tabOrder": 4000
   },
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Freight to our kitchens (₹/qtl)'"
+                  "Value": "'Freight, ₹/qtl per 100 km'"
                 }
               }
             },
@@ -132,7 +132,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "250L"
+                                "Value": "30L"
                               }
                             }
                           ]

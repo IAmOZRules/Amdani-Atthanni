@@ -3,9 +3,9 @@
   "name": "5825fcb509d0aa5ec2a5",
   "position": {
     "x": 1221,
-    "y": 144,
+    "y": 178,
     "z": 10000,
-    "height": 89,
+    "height": 80,
     "width": 209,
     "tabOrder": 9000
   },
@@ -49,8 +49,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1D1D1D'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Shock Share Colour"
                     }
                   }
                 }

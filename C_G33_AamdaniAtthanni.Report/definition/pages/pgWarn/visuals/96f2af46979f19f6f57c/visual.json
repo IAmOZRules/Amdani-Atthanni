@@ -689,7 +689,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs seasonal norm by month, with AMBER and RED thresholds, shock months shaded, AMBER trigger months marked and arrivals vs norm in grey'"
+                  "Value": "'Price vs seasonal norm by month, with AMBER and RED thresholds, shock months shaded, AMBER trigger months marked and arrivals vs norm in teal'"
                 }
               }
             }

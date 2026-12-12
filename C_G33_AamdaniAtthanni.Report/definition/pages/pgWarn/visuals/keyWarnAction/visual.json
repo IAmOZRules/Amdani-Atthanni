@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Warn Action",
               "nativeQueryRef": "Key Warn Action",
-              "displayName": "time to act"
+              "displayName": "AMBER to shock"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: time to act'"
+                  "Value": "'Key figure: AMBER to shock'"
                 }
               }
             }

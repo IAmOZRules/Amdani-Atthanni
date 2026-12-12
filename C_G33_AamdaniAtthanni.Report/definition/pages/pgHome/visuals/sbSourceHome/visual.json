@@ -44,18 +44,6 @@
               {
                 "textRuns": [
                   {
-                    "value": "Jan 2015 to Oct 2025",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "7pt",
-                      "color": "#daf376"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": "CPI: World Bank",
                     "textStyle": {
                       "fontFamily": "Segoe UI",

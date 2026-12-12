@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9707e19e6ca0c8451490",
   "position": {
-    "x": 1014,
+    "x": 1038,
     "y": 92,
     "z": 5000,
     "height": 95,
-    "width": 204,
+    "width": 192,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Median Warning Weeks",
               "nativeQueryRef": "Median Warning Weeks",
-              "displayName": "Median lead time"
+              "displayName": "Median wks to shock"
             }
           ]
         }
@@ -219,7 +219,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median warning before shock'"
+                  "Value": "'Median weeks from AMBER crossing to shock'"
                 }
               }
             }

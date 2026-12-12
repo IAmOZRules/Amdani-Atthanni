@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Supply dips and price jumps land in the same week. Arrivals give no advance warning.'"
+                  "Value": "'Observation: Arrivals and prices move in the same week. Arrival data confirms a shock; it does not flag one early.'"
                 }
               }
             }

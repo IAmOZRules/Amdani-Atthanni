@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "whereBackupSource",
   "position": {
-    "x": 170,
-    "y": 486,
+    "x": 170.05813199162452,
+    "y": 499.70928016000437,
     "z": 6000,
-    "height": 92,
-    "width": 250,
+    "height": 78.488368611519007,
+    "width": 249.85464008000218,
     "tabOrder": 6000
   },
   "visual": {
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#C27C0E'"
                     }
                   }
                 }

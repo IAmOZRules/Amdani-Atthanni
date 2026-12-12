@@ -10,26 +10,30 @@
     "tabOrder": 11000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "treemap",
     "query": {
       "queryState": {
-        "Values": {
+        "Group": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_state"
+                      "Entity": "Source State"
                     }
                   },
-                  "Property": "state"
+                  "Property": "Source State"
                 }
               },
-              "queryRef": "dim_state.state",
-              "nativeQueryRef": "state",
-              "displayName": "State"
-            },
+              "queryRef": "Source State.Source State",
+              "nativeQueryRef": "Source State",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -38,13 +42,17 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Landed Price incl. Freight"
+                  "Property": "Src Saving Tile"
                 }
               },
-              "queryRef": "_Measures.Landed Price incl. Freight",
-              "nativeQueryRef": "Landed Price incl. Freight",
-              "displayName": "Landed ₹/qtl"
-            },
+              "queryRef": "_Measures.Src Saving Tile",
+              "nativeQueryRef": "Src Saving Tile",
+              "displayName": "Saving ₹/tonne"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -53,11 +61,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Landed vs Home %"
+                  "Property": "Src Landed vs Home %"
                 }
               },
-              "queryRef": "_Measures.Landed vs Home %",
-              "nativeQueryRef": "Landed vs Home %",
+              "queryRef": "_Measures.Src Landed vs Home %",
+              "nativeQueryRef": "Src Landed vs Home %",
               "displayName": "vs home state"
             },
             {
@@ -68,12 +76,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Saving per Tonne vs Home (₹)"
+                  "Property": "Src Landed Price"
                 }
               },
-              "queryRef": "_Measures.Saving per Tonne vs Home (₹)",
-              "nativeQueryRef": "Saving per Tonne vs Home (₹)",
-              "displayName": "Saving ₹/tonne"
+              "queryRef": "_Measures.Src Landed Price",
+              "nativeQueryRef": "Src Landed Price",
+              "displayName": "Landed ₹/qtl"
             },
             {
               "field": {
@@ -83,27 +91,57 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Arrival Share %"
+                  "Property": "Src Price (₹/qtl)"
                 }
               },
-              "queryRef": "_Measures.Arrival Share %",
-              "nativeQueryRef": "Arrival Share %",
+              "queryRef": "_Measures.Src Price (₹/qtl)",
+              "nativeQueryRef": "Src Price (₹/qtl)",
+              "displayName": "Mandi price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Src Freight (₹/qtl)"
+                }
+              },
+              "queryRef": "_Measures.Src Freight (₹/qtl)",
+              "nativeQueryRef": "Src Freight (₹/qtl)",
+              "displayName": "Freight"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Src Distance (km)"
+                }
+              },
+              "queryRef": "_Measures.Src Distance (km)",
+              "nativeQueryRef": "Src Distance (km)",
+              "displayName": "Distance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Src Share"
+                }
+              },
+              "queryRef": "_Measures.Src Share",
+              "nativeQueryRef": "Src Share",
               "displayName": "Arrival share"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg Daily Spread %"
-                }
-              },
-              "queryRef": "_Measures.Avg Daily Spread %",
-              "nativeQueryRef": "Avg Daily Spread %",
-              "displayName": "Daily spread"
             }
           ]
         }
@@ -118,19 +156,19 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Landed Price incl. Freight"
+                "Property": "Src Saving Tile"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
     },
     "objects": {
-      "values": [
+      "dataPoint": [
         {
           "properties": {
-            "fontColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
@@ -140,7 +178,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Landed Bar Colour"
+                      "Property": "Src Saving Colour"
                     }
                   }
                 }
@@ -148,7 +186,95 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Landed vs Home %"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -166,8 +292,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Landed cost ranking (mandi price + freight)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Where Tree Title"
                 }
               }
             },
@@ -212,7 +343,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Green = cheaper than sourcing in the home state'"
+                  "Value": "'Size = ₹ saved per tonne after freight · darker = bigger % cut'"
                 }
               }
             },
@@ -243,7 +374,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Landed cost ranking (mandi price + freight). Green = cheaper than sourcing in the home state'"
+                  "Value": "'Treemap of source states that beat the home-state price after freight, sized by saving per tonne'"
                 }
               }
             }
@@ -256,7 +387,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "c55640f046c4aedd2f1c",
+        "name": "srcIsMajor",
         "field": {
           "Measure": {
             "Expression": {
@@ -264,7 +395,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Is Major Source"
+            "Property": "Src Is Major"
           }
         },
         "type": "Advanced",
@@ -289,7 +420,7 @@
                           "Source": "m"
                         }
                       },
-                      "Property": "Is Major Source"
+                      "Property": "Src Is Major"
                     }
                   },
                   "Right": {

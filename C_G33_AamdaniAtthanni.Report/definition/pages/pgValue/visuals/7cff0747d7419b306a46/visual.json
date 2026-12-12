@@ -3,9 +3,9 @@
   "name": "7cff0747d7419b306a46",
   "position": {
     "x": 170,
-    "y": 144,
+    "y": 178,
     "z": 2000,
-    "height": 89,
+    "height": 80,
     "width": 200,
     "tabOrder": 2000
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Costliest Month",
               "nativeQueryRef": "Costliest Month",
-              "displayName": "Best month to sell"
+              "displayName": "Highest-price month"
             }
           ]
         }
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D1D1D'"
+                      "Value": "'#2F9E6B'"
                     }
                   }
                 }
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Best month to sell (highest prices)'"
+                  "Value": "'Month with the highest mandi prices'"
                 }
               }
             }

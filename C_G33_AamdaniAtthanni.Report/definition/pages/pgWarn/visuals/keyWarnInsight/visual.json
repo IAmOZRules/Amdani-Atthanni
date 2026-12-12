@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Warn Insight",
               "nativeQueryRef": "Key Warn Insight",
-              "displayName": "odds uplift"
+              "displayName": "vs normal weeks"
             }
           ]
         }
@@ -271,7 +271,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: shock odds after AMBER'"
+                  "Value": "'Key figure: shock rate vs normal weeks'"
                 }
               }
             }
