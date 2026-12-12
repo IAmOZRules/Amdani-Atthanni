@@ -17,7 +17,7 @@ Power BI Desktop runs on **Windows only** (or a Windows virtual machine on a Mac
    *Home → Transform data → Edit parameters → DataFolder* → paste your folder path **ending with a backslash**, e.g. `D:\Projects\C_G33_PowerBI\data\` → OK → *Apply changes*.
 5. **Refresh**: *Home → Refresh*. First load takes 1–2 minutes (fact_state_daily is ~270k rows).
 6. **Check the numbers** in Part C below. If they match, the model is right.
-7. **Save as .pbix**: *File → Save as* → change "Save as type" to **Power BI file (*.pbix)** → name it `C_G33_AamdaniAtthanni_PBIX.pbix`.
+7. **Save as .pbix**: *File → Save as* → change "Save as type" to **Power BI file (*.pbix)** → save it in the `standalone` folder as `C_G33_AamdaniAtthanni_PBIX.pbix`.
 8. **Submit** (brief section 8): the `.pbix`, the `data` folder (zip it as `C_G33_AamdaniAtthanni_Data.zip`), and `C_G33_AamdaniAtthanni_Infographic.pdf`.
 
 ### Five-minute polish after it opens (recommended)
