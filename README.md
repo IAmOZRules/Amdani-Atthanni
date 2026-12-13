@@ -38,13 +38,13 @@ The pages follow one argument: **problem, stakes, diagnosis, three levers, stres
 ## The pages
 
 ### 1. Price Pressure (the problem)
-The opening view. Current price against its seasonal norm for the selected vegetable, the alert level (GREEN, AMBER or RED), the price history with peak and low markers, and a histogram of how often prices ran hot. The observation box states how many shock days the period had and what they added to cost.
+The opening view. Current price against its seasonal norm for the selected vegetable, the alert level (GREEN, AMBER or RED), the price history with peak and low markers, and a donut of how often prices ran hot (share of months in each band, with the share 20%+ above normal in the centre). The observation box states how many shock days the period had and what they added to cost.
 
 ### 2. Cost of Shocks (the stakes)
 What shocks cost 150 kitchens. The headline names the worst year, its cost, its share of TOP spend and the real-world cause (for example, Covid disrupting potato supply in 2020, or extreme heat cutting onion and potato output in 2024). A decomposition tree splits the extra spend by vegetable, year and season; hovering a year shows the event behind it. A storage simulator back-tests buying in a cheap month and using in a dear one, year by year. Kitchen count and daily volumes sit behind an "Adjust kitchen setup" button.
 
 ### 3. Risk Trend (the diagnosis)
-Separates the two possible problems. Nominal vs real (CPI-adjusted) prices show whether TOP has become structurally more expensive; volatility by year shows whether it has become less predictable. A ribbon chart shows which vegetable led the shock weeks each year. The recommendation follows from the answer: contract more volume if price or volatility has risen, otherwise keep spot buying for base volume.
+Separates the two possible problems. Nominal vs real (CPI-adjusted) prices show whether TOP has become structurally more expensive; volatility by year shows whether it has become less predictable. A column chart of shock weeks per year marks in red the years with at least twice the usual number, so the few bad years stand out. The recommendation follows from the answer: contract more volume if price or volatility has risen, otherwise keep spot buying for base volume.
 
 ### 4. When to Buy (lever 1: timing)
 The seasonal index by month (1.00 = the year's average) and a year-by-month heatmap that shows how consistent the pattern is. The headline gives the gap between the cheapest and dearest month; the insight says in how many years the cheap season held.
