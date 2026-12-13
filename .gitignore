@@ -2,4 +2,7 @@
 **/.pbi/cache.abf
 .claude
 *error*
-documents
+# documents: only the review docs and the infographic prompt are tracked
+documents/*
+!documents/feedback/
+!documents/infographic/

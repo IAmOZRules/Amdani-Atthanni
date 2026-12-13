@@ -123,8 +123,9 @@ data/                                 Cleaned CSV inputs
 maps/                                 State boundary map
 All_DAX_Measures.md                   Reference list of DAX measures
 BUILD_GUIDE.md                        Notes on how the report was built
-PROPOSAL_REVIEW.md                    Review of the report against the proposal, with change log
-FEEDBACK_REVIEW.md                    Review of the 11 Dec feedback and the final story plan
+documents/feedback/PROPOSAL_REVIEW.md Review of the report against the proposal, with change log
+documents/feedback/FEEDBACK_REVIEW.md Review of the 11 Dec feedback and the final story plan
+documents/infographic/                ChatGPT prompt for the infographic
 ```
 
 The project is saved in Power BI Project (.pbip) format, so the report and model are plain text and changes can be tracked in Git.

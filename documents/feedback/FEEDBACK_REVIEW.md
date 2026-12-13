@@ -3,8 +3,8 @@
 **Date:** 11 Dec 2026, updated 12 Dec. **Due:** 14 Dec, end of day (.pbix, data and infographic on the LMS).
 
 **Inputs reviewed:**
-- `documents/feedback/v2-plan/DASHBOARD_V2_CHANGE_PLAN.md` and `README.txt`: the team's plan from the handwritten review notes.
-- `documents/feedback/Aamdani_Atthanni_AI_Agent_Implementation_Brief.md`: the brief on story, exploratory framing and visual variety.
+- `documents/team-plans/v2-plan/DASHBOARD_V2_CHANGE_PLAN.md` and `README.txt`: the team's plan from the handwritten review notes.
+- `documents/team-plans/Aamdani_Atthanni_AI_Agent_Implementation_Brief.md`: the brief on story, exploratory framing and visual variety.
 
 Both were checked against the current report: 9 main pages, 2 hidden pages, 274 measures. Items that were already in the report on 11 Dec are left out. Items finished since then are marked **Done** with the date; see "Done since 11 Dec" at the end.
 
