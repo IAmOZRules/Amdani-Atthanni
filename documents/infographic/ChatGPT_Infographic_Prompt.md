@@ -1,134 +1,178 @@
-# ChatGPT image prompt: project infographic (Power BI look)
+# Infographic prompts: style guide + two pages
 
-Paste everything inside the box into ChatGPT (image generation, portrait 1024 x 1536). Numbers come from the Power BI model with default settings and match the final report export (`C_G33_AamdaniAtthanni.pdf`), checked on 13 Dec. Attaching 2-3 pages of that PDF as images (Price Pressure, Risk Trend, Action Plan) with the prompt helps the model copy the style.
+Two portrait pages (2:3, 1024 x 1536 each): **page 1, the problem and what we found** and **page 2, what to do**. Together they cover the nine contents the brief requires (section 6). The layout is an infographic, not a copy of the dashboard: the brief says the infographic "should not simply reproduce the Power BI dashboard". It keeps the report's colours and type so it reads as the same project.
+
+**How to use:** in one ChatGPT chat, paste the style guide followed by the page 1 prompt. When page 1 looks right, paste the page 2 prompt in the same chat. Each page prompt starts with "Using the style guide above".
+
+All numbers come from the Power BI report (or are simple sums and rounding of its figures), at default settings, checked on 13 Dec (see "Where the numbers come from" at the end).
+
+**Vegetables: combined or separate?** Case by case:
+- **Combined in one chart** when the vegetables share a single measure and the point is the comparison. Examples: extra cost, real price change, volatility, AMBER hit rate. One chart with three bars or three lines in the vegetable colours.
+- **Small multiples** when each vegetable has its own shape over time. Example: the buying calendar (three rows).
+- **One vegetable only** where the evidence is a single real event (July 2023 tomato) or where the report gives the detail for onion (typical year, state prices). The other two vegetables then appear as a short table or chips beside it.
 
 ---
 
+## Style guide
+
 ```
-Create one tall portrait infographic (2:3) that looks exactly like a page from our Microsoft Power BI report, not like a generic infographic. Think of it as a high-resolution screenshot of a custom Power BI report canvas, laid out as one long executive poster. Flat, clean, data-dense, business-like. Every text string below must be spelled exactly as written. English only. Do not add any numbers, logos, people or brands that are not listed here.
+STYLE GUIDE FOR BOTH PAGES (apply exactly)
 
-STRICTLY AVOID
-No icons, no illustrations, no clip-art, no vegetable drawings, no people, no emoji, no badges, no ribbons, no banners, no 3D, no gradients, no glow, no photos, no decorative shapes, no circular infographic motifs, no map of India. Nothing that looks like a Canva or stock infographic template. Only the elements a Power BI report contains: rounded white cards, text, KPI numbers, charts, tables, a matrix and flat buttons.
+Format: portrait 2:3 page, flat vector look, like a professionally typeset consulting one-pager. Every text string must be spelled exactly as written. English only. Do not invent numbers, names, logos or brands.
 
-THE POWER BI LOOK (apply everywhere)
-- Canvas background: warm greige #E2DBD2, filling the whole image.
-- Cards: plain white #FFFFFF rectangles with 14 px rounded corners, no border, an almost invisible soft shadow, 12 px gaps between cards. Card padding 16 px. Everything inside cards is left-aligned except KPI cards.
-- Font: Segoe UI throughout. Page title Segoe UI Semibold, very large, near-black #1D1D1D. Card titles Segoe UI Semibold 13 pt #1D1D1D. Card subtitles Segoe UI 9 pt grey #71716F, one line, directly under the title. Body text 11 pt #1D1D1D. Axis labels 9 pt grey #71716F.
-- KPI card: white rounded card, one big centred number in Segoe UI Semibold about 30 pt, and under it a short grey #71716F label in 10 pt. Number colours carry meaning: red #D94551 = bad, amber #C27C0E = caution, green #2F9E6B = good, near-black #1D1D1D = neutral.
-- Charts: Power BI default style. No chart borders, no axis lines, very faint or no gridlines, grey axis labels, a legend row at the top-left of the chart made of small filled circles followed by grey text, data labels in 9 pt directly on bars or points.
-- Status colours: red #D94551 (RED, shock, dear), amber #F0A73A (AMBER), green #2F9E6B (cheap, good), light green #A8D8C0 (slightly cheap), pink #F4C7CB (slightly dear), beige #D9D2C7 (normal), navy #201F32 (main line), grey #8C8A99 (comparison line), teal area #8FD3CC, teal line #2F6F73, orange #E96933.
-- Vegetable colours (used in any multi-vegetable chart): Onion navy #201F32, Potato lime #DAF376, Tomato orange #E96933.
-- Buttons: flat steel blue #5B7FC7 rounded rectangles, white Segoe UI Semibold text, centred.
-- Section labels: a thin rounded white bar spanning the width with small bold caps text, e.g. "WHY THIS PLAN", followed by grey helper text on the same line.
+STRICTLY AVOID: icons, clip-art, illustrations, vegetable drawings, people, emoji, photos, badges, ribbons, banners, 3D, gradients, glow, visible drop shadows, decorative shapes, circular infographic motifs, maps. Nothing that looks like a Canva or stock template. No Power BI interface elements (no slicers, no filter panes, no navigation menus, no toolbar).
 
-OVERALL LAYOUT
-A dark navy sidebar on the left (about 14% of the width, full height) and the main canvas on the right. The main canvas is a grid of white cards in rows, exactly like the report pages.
+CANVAS AND CARDS
+- Background: warm greige #E2DBD2 filling the page.
+- Content sits in white #FFFFFF cards with 14 px rounded corners, no border, 12 px gaps, 16 px inner padding.
+- Left side band on every page: a navy #201F32 rounded panel, about 15% of the page width and the full page height, inset 8 px.
 
-LEFT SIDEBAR (navy #201F32, 16 px rounded corners, inset 8 px from the canvas edge; no chapter list, no navigation buttons)
-- Top: "Aamdani" and on the next line "Atthanni" in white Segoe UI Semibold 18 pt. Under it in lime #DAF376, 10 pt: "TOP price risk". Under that, in white 9 pt: "Managing onion, potato and tomato price shocks for a contract caterer".
-- A thin lime #DAF376 rule, then a small lime rounded tag with navy bold text "Group C33", and under it in white 9 pt "Division C · PGDM 2026–28".
-- The group members as a plain vertical list in white Segoe UI 11 pt, generous spacing, no bullets, no photos, no icons:
-  "Shreyaans Nahata"
-  "Pratyasha Panigrahi"
-  "Aarav Jagatramka"
-  "Rasmi Bhukta"
-  "Kanav Kukar"
-  "Chittash K"
-- Under the names, grey #B8B6C2 9 pt: "Data Visualization for Decision Making".
-- Bottom of the sidebar, small text: "Source" in white, then in lime #DAF376: "Agmarknet (DMI) via CEDA", "CPI: World Bank".
+TYPOGRAPHY (Segoe UI family only)
+- Page title: Segoe UI Semibold, very large, #1D1D1D.
+- Section and card titles: Segoe UI Semibold 13 pt, #1D1D1D. Titles state the takeaway as a sentence.
+- Small caps labels above titles (e.g. INSIGHT 1): Segoe UI Bold 8 pt, letter-spaced, grey #71716F.
+- Body: Segoe UI 10-11 pt #1D1D1D, left-aligned, short lines. Captions and axis labels: 8-9 pt grey #71716F.
+- Big numbers: Segoe UI Semibold 28-36 pt, coloured by meaning.
 
-MAIN CANVAS, TOP TO BOTTOM
+COLOURS
+- Meaning: red #D94551 = shock, cost, dear, bad. Amber #F0A73A (text #C27C0E) = warning, caution. Green #2F9E6B = cheap, good, saving. Light green #A8D8C0 = slightly cheap. Beige #D9D2C7 = normal, neutral. Navy #201F32 = main ink and headers. Grey #8C8A99 = comparison. Teal #2F6F73 = contracts and supply.
+- Vegetables, always the same in every chart: Onion navy #201F32, Potato lime #C9E265 (thin #8FA33A outline so it shows on white), Tomato orange #E96933.
+- Accent: lime #DAF376 only for small highlights on the navy band and the takeaway bar.
 
-ROW 1: PAGE HEADER (no card, sits directly on the greige canvas)
-- Left: very large title "Aamdani Atthanni, Kharcha Rupaiya". On the same line, smaller bold #1D1D1D text "Earning half a rupee, spending a whole one", then grey #8C8A99 small text "Mandi data Jan 2015 to Oct 2025 · 150-kitchen caterer (illustrative)".
-- Next line, 13 pt #4A4946, the headline sentence: "Price shocks cost a 150-kitchen caterer an extra ₹7.4 cr in 2018-2025. Prices are not rising faster than inflation; the swings are the risk, and a plan agreed in advance protects the margin."
-- Far right of the header: a segmented toggle of three flat buttons: "Onion" (selected: filled #201F32 with white text), "Potato" and "Tomato" (unselected: #F4EFE8 fill, thin grey border, dark text). To its left, a small steel-blue #5B7FC7 rounded button with white text "Data notes".
+CHARTS
+- Flat 2D, Power BI default feel: no chart borders, no axis lines, no or very faint gridlines, grey 8-9 pt axis labels.
+- Data labels directly on or above the marks; no legend if labels can do the job; if a legend is needed, one row of small filled circles at the top-left.
+- Bars and columns with small rounded tops. Lines 2-3 px. Bar axes start at zero.
+- Each chart sits inside its card under a takeaway title.
 
-ROW 2: SIX KPI CARDS IN A ROW (equal width)
-1. "₹7.4 cr" red, label "Extra cost of shocks, 2018-25"
-2. "28%" red, label "of 2024 vegetable spend"
-3. "300" near-black, label "Shock weeks, all three"
-4. "2.2x" amber, label "Onion, Nov vs May price"
-5. "6 of 8" green, label "Onion AMBER alerts that became shocks"
-6. "₹123" amber, label "Buffer per kitchen a day"
+REUSABLE PIECES
+- Insight card: small caps label "INSIGHT n" with the question it answers, a takeaway title, a chart, then a line starting with a bold "So what:".
+- Rule card: small caps label "RULE n", a bold action line, then "Because:" (which insight) and "Owner:" in grey.
+- Number chip: a big coloured number with a short grey label underneath.
 
-ROW 3: THREE CARDS (equal width)
-Card "The problem" (text card with a semibold title): "Contract caterers run campus, office and hospital kitchens on per-plate fees fixed for a semester or a year. Onion, potato and tomato (TOP) are in almost every meal and their mandi prices can double within weeks. The fee cannot rise, so every shock comes straight out of margin." Then a bold line "Who decides:" followed by "Head of Procurement (primary); CFO and client contracts; site and mess managers."
-Card (chapter 1, the problem). Title: "Onion was in shock in 22 of 93 months". Subtitle: "Months vs normal · AMBER 20–50% above, shock 50%+". A Power BI donut chart with a white hole, no legend, five slices clockwise from the top: "20%+ below" 25% green #2F9E6B, "0–20% below" 19% light green #A8D8C0, "0–20% above" 19% beige #D9D2C7, "AMBER" 13% amber #F0A73A, "Shock" 24% red #D94551. Each slice has a thin grey leader line to an outside label with the band name and share, e.g. "Shock 24%". In the hole: "37%" in amber #C27C0E Segoe UI Semibold 26 pt and under it, grey 8 pt, "of months ran hot". Under the donut, one bold 10 pt line: "Onion cost 20%+ more than usual for the month in 34 of 93 months (37%): 12 AMBER, 22 shock. That is about 4 months a year."
-Card "Five decision questions", formatted like a Power BI table: bold header row "Q", "Question", "Answered in", a thin dark rule under the header, light grey lines between rows:
-  Q1 | When to buy? | When to Buy
-  Q2 | Where to buy, after freight? | Where to Buy
-  Q3 | Can a shock be anticipated? | Early Warning
-  Q4 | How large is the risk; does storage help? | Cost of Shocks
-  Q5 | Is the risk rising, after inflation? | Risk Trend
-
-ROW 4: ONE FULL-WIDTH TABLE CARD "Data and preparation"
-Subtitle: "Agmarknet daily mandi prices and arrivals (Directorate of Marketing and Inspection), via CEDA, Ashoka University"
-A Power BI table with bold header row "Step", "What we did", "Result" and thin row lines:
-  Source | Daily min, max and modal price and arrivals; 31 states and UTs; Jan 2015 to Oct 2025 | 282,578 records
-  Clean | Price outliers removed (15-day rolling median); modal prices outside min-max corrected; arrival outliers removed | 194 / 1,007 / 130 rows
-  Verify | Cross-checked with agmarknet.gov.in, 2021-25 | correlation 0.91 tomato, 0.82 onion, 0.94 potato
-  Model | Star schema: 2 fact tables, 4 dimensions; seasonal norm = same month, previous 3 years; prices deflated with World Bank CPI | AMBER = 20% above normal, RED = 50% above
-
-ROW 5: TWO CHART CARDS SIDE BY SIDE
-Left card (chapter 2, the stakes). Title: "Shocks cost most in 2020 and 2024". Subtitle: "Extra cost of shocks for 150 kitchens, ₹ cr · all three vegetables". A Power BI clustered column chart, years 2018 to 2025 on the x-axis, values labelled on top of each column: 2018 0.3, 2019 1.1, 2020 2.0, 2021 0.5, 2022 0.2, 2023 0.8, 2024 2.2, 2025 0.4. Columns beige #D9D2C7 except 2020 and 2024 in red #D94551. Two small grey annotations in 9 pt above the red columns: 2020 "Covid lockdown hit potato supply; rain hit the onion crop", 2024 "Extreme heat cut onion and potato output".
-Right card (chapter 3, the diagnosis). Title: "Onion prices rise only with inflation; the swings are the risk". Subtitle: "Volatility 2015-17 → 2022-24: tomato 40% → 51%, potato 15% → 23%, onion 34% → 34%". A Power BI area chart, years 2015 to 2025: legend "What you pay (₹/qtl)" (grey #8C8A99 line with small round markers) and "After inflation (2015 ₹)" (light teal #8FD3CC filled area with a teal outline and markers). Grey line values: 2316, 1147, 1703, 1606, 2224, 2488, 2294, 1850, 2077, 3096, 2277. Teal area values: 2316, 1093, 1570, 1425, 1902, 1996, 1750, 1323, 1406, 1997, 1434. Y-axis labels ₹0 to ₹3,000. A small plain-text note inside the plot, top-left: "↘ The gap between grey and teal is general inflation, about 5% a year. Onion itself is not getting dearer."
-
-ROW 6: TWO CHART CARDS SIDE BY SIDE
-Left card (chapter 4, timing). Title: "Onion usually costs 55% less in May than in Nov". Subtitle: "A typical year · 1.00 = the year's average price · cheap season Mar-Jun held in 7 of 10 years". A Power BI column chart Jan to Dec with labels on top: Jan 1.13, Feb 0.97, Mar 0.81, Apr 0.68, May 0.65, Jun 0.73, Jul 0.85, Aug 1.04, Sep 1.13, Oct 1.29, Nov 1.45, Dec 1.31. Colours: Mar, Apr, May, Jun, Jul green #2F9E6B; Feb and Aug beige #D9D2C7; Jan, Sep, Oct, Nov, Dec red #D94551.
-Right card (chapter 5, sourcing). Title: "Producing states sell onion up to 45% below the national price". Subtitle: "State mandi price vs national average, 2015-2025 · states with 1%+ of national supply". A Power BI horizontal bar chart with a vertical zero line, bars sorted, labels at the bar ends: West Bengal +13%, Punjab -10%, Uttar Pradesh -16%, Telangana -23%, Rajasthan -23%, Gujarat -26%, Maharashtra -27%, Madhya Pradesh -45%. Negative bars green #2F9E6B, the positive bar red #D94551. Under the chart, one line of 10 pt text: "For West Bengal kitchens: cheapest landed onion is from Madhya Pradesh, 22% below the local price after freight. Backup: Uttar Pradesh."
-
-ROW 7: ONE WIDE CHART CARD (chapter 6, signals) WITH A KPI COLUMN
-Title: "Onion: a shock usually came 3 weeks after the price crossed AMBER". Subtitle: "Monthly price and supply vs normal for the season. Orange dots = AMBER alerts, pink bands = shock months. Supply (teal) drops as price (black) rises." A Power BI line chart from 2018 to 2025, y-axis -100% to +250%: a thick navy #201F32 line "Price vs normal" that swings between about -40% and +230% (big peak late 2019, smaller peaks 2021, 2023 and a broad hump in 2024), a thin teal #2F6F73 line "Supply vs normal" that moves between about -50% and +60%, mostly opposite to the price line, light pink #F4C7CB vertical shaded bands where it is above +50%, a dashed red #D94551 horizontal line labelled "RED (+50%)" at the right end, a dashed amber #F0A73A line labelled "AMBER (+20%)", and seven orange #E96933 dots where the line first crosses the amber line. Legend row: "Shock months (+50%)", "Supply vs normal", "AMBER (+20%)", "RED (+50%)", "Price vs normal", "AMBER alert".
-On the right side of the same row, four small stacked KPI cards: "6 of 8" green "Onion AMBER alerts that became shocks"; "60 of 412" near-black "Normal weeks followed by a shock"; "5.2x" green "Shock odds after AMBER vs normal"; "3 wks" green "Typical time to act". Under them in grey 9 pt: "Tomato 11 of 25 (1 week) · Potato 3 of 8 (4 weeks)".
-
-ROW 8: CASE STUDY (chapter 7), A ROW OF FIVE SMALL KPI CARDS PLUS ONE CHART CARD
-Five small KPI cards in a row: "26 Jun" amber "First warning (AMBER)"; "₹108" red "Highest weekly price, ₹/kg"; "4.6x" red "Peak price vs normal"; "-62%" red "Lowest supply vs normal"; "₹0.71 cr" red "Extra cost across 150 kitchens".
-Under them, a wide chart card. Title: "July 2023: tomato hit ₹108/kg, and AMBER came only one week before RED". Subtitle: "Price crossed AMBER on 26 Jun and RED a week later. It peaked at 4.6x normal on 7 Aug and was back to normal by 11 Sep." A Power BI line chart, May to Oct 2023, weekly: a thick navy line "Weekly price (₹/qtl)" that is flat near 2,000 in May and June, rises sharply from late June to a peak of about 10,800 in early August, then falls back to about 2,000 by mid-September; a grey line "Normal for the season" flat near 2,300; a dashed amber line "AMBER: 20% above normal" and a dashed red line "RED: 50% above normal" just above the grey line. One plain-text 9 pt note at the peak: "One week is too short to negotiate. Only a response agreed in advance works."
-
-ROW 9: THE PLAN (chapter 8)
-Section label bar: "WHY THIS PLAN" in small bold caps, then grey text "Each rule comes from one chapter of the story."
-Five equal steel-blue #5B7FC7 rounded buttons in one row, white bold centred text, 3-4 lines each:
-  "2 · BUDGET: add ₹123 per kitchen a day to client prices to cover shocks."
-  "3 · CONTRACTS: fix the price on 30-40% of potato and tomato; buy the rest at market price."
-  "4 · TIMING: buy onion to store in Mar-Jun and potato in Jan-Apr; sign tomato contracts in Jan-Apr."
-  "5 · SOURCING for West Bengal kitchens: onion from Madhya Pradesh, potato local, tomato from Madhya Pradesh."
-  "6 · SIGNALS: act at AMBER, don't wait for RED. 20 of 41 AMBER alerts led to a shock within 8 weeks."
-Below, a full-width white card. Title: "Buying calendar: what to do each month". Subtitle: "BUY + STORE: cheap, buy extra and store · LOCK CONTRACT: cheap but perishable, fix the price · BUY SPOT: normal, buy as needed · USE STOCK: dear, use stored stock · SUBSTITUTE: dear, change recipes". A Power BI matrix: header row "Vegetable, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec" in bold with a thin dark rule below; vegetable names in bold 12 pt; each cell filled edge to edge with white 1 px gaps and its action text in small caps-style 9 pt:
-  Onion: Jan BUY SPOT, Feb BUY SPOT, Mar BUY + STORE, Apr BUY + STORE, May BUY + STORE, Jun BUY + STORE, Jul BUY SPOT, Aug BUY SPOT, Sep BUY SPOT, Oct USE STOCK, Nov USE STOCK, Dec USE STOCK.
-  Potato: Jan BUY + STORE, Feb BUY + STORE, Mar BUY + STORE, Apr BUY + STORE, May BUY SPOT, Jun BUY SPOT, Jul BUY SPOT, Aug BUY SPOT, Sep BUY SPOT, Oct BUY SPOT, Nov USE STOCK, Dec BUY SPOT.
-  Tomato: Jan LOCK CONTRACT, Feb LOCK CONTRACT, Mar LOCK CONTRACT, Apr LOCK CONTRACT, May LOCK CONTRACT, Jun BUY SPOT, Jul SUBSTITUTE, Aug SUBSTITUTE, Sep BUY SPOT, Oct SUBSTITUTE, Nov SUBSTITUTE, Dec BUY SPOT.
-  Cell colours: BUY + STORE green #2F9E6B with white text; LOCK CONTRACT dark teal #2F6F73 with white text; BUY SPOT beige #F4EFE8 with dark text; USE STOCK orange #E96933 with white text; SUBSTITUTE red #D94551 with white text.
-
-ROW 10: OBSERVATION / INSIGHT / RECOMMENDATION STRIP (three equal white cards, exactly like the bottom strip of every report page)
-Each card has, on the left, a big coloured key figure (Segoe UI Semibold 26 pt) with a small grey caption under it, and on the right a small bold caps header and 11 pt body text.
-  Card 1: key figure "₹7.4 cr" red, caption "extra cost". Header "OBSERVATION" in grey #71716F. Body: "Shocks hit every year from 2018. 2020 and 2024 alone cost ₹4.2 cr, driven by Covid and extreme heat."
-  Card 2: key figure "34% → 34%" near-black, caption "onion volatility". Header "INSIGHT" in navy #201F32. Body: "After inflation, onion and tomato are no dearer than in 2015-17. The risk is the swings, and fixed per-plate fees absorb all of it."
-  Card 3: key figure "4 rules" green, caption "agreed in advance". Header "RECOMMENDATION" in green #2F9E6B. Body: "Buy in the cheap season, source from producing states, act at AMBER, and build ₹123 per kitchen a day into client prices."
-
-ROW 11: THREE CARDS SIDE BY SIDE (equal width)
-Left card "Making it work" with three lines, each starting with a bold word: "Weekly: check price vs normal; start the agreed response at AMBER." / "Each order: follow the buying calendar and the cheapest landed source." / "Each contract: price in the buffer or an escalation clause; review storage and contract cover every quarter."
-Middle card "Beyond the kitchen" (text only, no chart), with a grey subtitle "Other stakeholders" and two lines, each starting with a bold word: "Farmers and FPOs: the buyer's cheapest month is the seller's worst. Onion bottoms in May and peaks in Nov (2.2x); storing for a Nov sale pays when the swing beats storage cost, and forward contracts with caterers split it." / "Policymakers: 6 of 8 onion AMBER alerts became shocks, about 3 weeks later. Releasing buffer stock at AMBER, not RED, gets supply in before the spike."
-Right card "Assumptions and limits" with short bullet lines in 10 pt: "150 kitchens using 20 kg each of onion and potato and 15 kg of tomato a day: illustrative, adjustable in the report." / "Modal mandi price stands in for the purchase price; APMC markets only." / "Freight and storage costs are assumptions." / "Warning results rest on small samples (8 onion, 25 tomato, 8 potato alerts): an association, not a forecast." / "Arrivals missing for Jun-Jul 2024 and part of Dec 2023; left blank."
-
-FOOTER (no card, grey #71716F 8 pt text on the canvas, left-aligned)
-"Sources: Agmarknet (DMI, Ministry of Agriculture and Farmers Welfare) via CEDA, Ashoka University; agmarknet.gov.in; World Bank CPI. Events: Bloomberg (Oct 2019), PIB (Oct 2020), USDA FAS (Sep 2020), Emerald JADEE (2021), NBC (Jul 2023), Business Today (Jul 2024). Interactive report: C_G33_AamdaniAtthanni_PBIX.pbix"
-
-FINAL CHECKS
-It must look like a real Power BI report: same greige canvas, same white rounded cards, same navy sidebar with lime accents (group details only, no chapter list), same Segoe UI typography and the same flat chart styling. Nothing overlaps or is cut off. Every number appears exactly as written. Use the ₹ symbol. Do not use em dashes.
+FINAL CHECKS: nothing overlaps or is cut off; every number exactly as written; use the ₹ symbol; no em dashes.
 ```
 
 ---
 
-## Tips for using it
+## Page 1 prompt: the problem and what we found
 
-- **Attach screenshots.** Upload two or three report screenshots with the prompt and add: "Match the visual style of the attached Power BI screenshots exactly." This does more for the look than any wording.
-- **If it comes out cramped or garbled, split it in two.** Generate rows 1 to 6 as one image and rows 7 to 11 as a second image, both 1024 px wide with the same sidebar, then stack them in the PDF. Each half then has room for legible text.
-- **Fixing text.** For small text errors, ask ChatGPT to "keep the layout, colours and charts; fix the text exactly as given". Check every number against this file before exporting `C_G33_AamdaniAtthanni_Infographic.pdf`.
-- **Where the numbers come from** (report at default settings):
-  - Extra cost ₹7.4 cr over 2018-2025. The seasonal norm needs three years of history, so 2015-2017 have no shock cost.
-  - Cost by year: 2018 ₹0.26 cr, 2019 ₹1.10 cr, 2020 ₹2.00 cr, 2021 ₹0.46 cr, 2022 ₹0.23 cr, 2023 ₹0.79 cr, 2024 ₹2.22 cr, 2025 ₹0.36 cr.
-  - Price Pressure donut (onion, 2015-2025 months with a normal): 23 / 18 / 18 / 12 / 22 months by band, 34 of 93 at AMBER or worse.
-  - Sourcing figures are from Where to Buy (onion, West Bengal home, all seasons, freight ₹30).
-  - Onion yearly nominal and real prices are from Risk Trend. The typical-year index and "7 of 10 years" are from When to Buy (2015-2024). State gaps are from the model.
-- **2020 onion event.** Now cited: PIB press release of 23 Oct 2020 (heavy rain in onion districts, buffer release) and USDA FAS (export ban of 14 Sep 2020).
+```
+Using the style guide above, create PAGE 1 OF 2.
+
+LEFT BAND (navy #201F32)
+- Top: "Aamdani" and on the next line "Atthanni" in white Segoe UI Semibold 20 pt. Under it in lime #DAF376 10 pt: "TOP price risk". Under that in white 9 pt: "Managing onion, potato and tomato price shocks for a contract caterer".
+- A thin lime rule, then a small lime rounded tag with navy bold text "Group C33", and under it in white 9 pt "Division C · PGDM 2026–28".
+- Member names, white 11 pt, one per line, generous spacing: "Shreyaans Nahata", "Pratyasha Panigrahi", "Aarav Jagatramka", "Rasmi Bhukta", "Kanav Kukar", "Chittash K".
+- Lower down, grey #B8B6C2 9 pt: "Data Visualization for Decision Making".
+- Bottom: white 9 pt "Page 1 of 2" and lime 9 pt "The problem and what we found".
+
+MAIN AREA, TOP TO BOTTOM
+
+1. HEADER (directly on the greige canvas, no card)
+Very large title "Aamdani Atthanni, Kharcha Rupaiya". Beside it, smaller grey: "Earning half a rupee, spending a whole one".
+
+2. KEY TAKEAWAY (full-width white card with a 6 px lime #DAF376 bar down its left edge)
+Small caps label "KEY TAKEAWAY". Then 15 pt Segoe UI Semibold #1D1D1D: "Price shocks cost a 150-kitchen caterer an extra ₹7.4 cr in 2018–2025, 13% of its vegetable spend. Onion and tomato are no dearer after inflation; the risk is sudden spikes. A buying plan agreed in advance protects the margin."
+To the right inside the same card, three number chips in a row: "₹7.4 cr" red "extra cost of shocks"; "28%" red "of vegetable spend in 2024, the worst year"; "₹123" amber "buffer per kitchen a day".
+
+3. TWO CARDS SIDE BY SIDE
+Left card, small caps "THE PROBLEM", title "Fixed fees, volatile vegetables". Body: "Contract caterers run campus, office and hospital kitchens on per-plate fees fixed for a semester or a year. Onion, potato and tomato (TOP) go into almost every meal, and their mandi prices can double within weeks. The fee cannot rise, so every shock comes straight out of margin." Then a bold line "Who decides:" followed by "Head of Procurement (primary); CFO and client contracts; site and mess managers."
+Right card, small caps "DECISION QUESTIONS", title "Five questions the analysis answers". A clean list, each line starting with a bold navy "Q1" to "Q5":
+"Q1 When should we buy, store or contract?"
+"Q2 Where should we buy, after freight?"
+"Q3 Can we see a shock coming?"
+"Q4 How big is the risk, and does storage help?"
+"Q5 Is the risk rising after inflation?"
+
+4. DATA AND PREPARATION (full-width card)
+Small caps "DATA AND PREPARATION". Title "282,578 daily mandi records, cleaned and modelled". Four equal steps in a row joined by thin grey chevrons (simple shapes, not icons). Each step: a bold step name, a big navy number, one line of grey description.
+- "Source" · "2015–2025" · "Agmarknet daily modal price and arrivals, 31 states and UTs, via CEDA (Ashoka University)"
+- "Clean" · "1,331 rows" · "194 price outliers removed, 1,007 modal prices outside min-max corrected, 130 arrival outliers removed"
+- "Verify" · "0.82–0.94" · "correlation with agmarknet.gov.in, 2021–25"
+- "Model" · "3-year normal" · "price vs the same month in the previous 3 years; AMBER = 20% above, shock (RED) = 50% above; deflated with World Bank CPI"
+
+5. INSIGHTS (five insight cards: a 2 + 3 grid, or 2 + 2 + 1 with the last one wide)
+
+INSIGHT 1 · Q4. Title: "Shocks cost ₹7.4 cr, and two years did most of the damage". Column chart, years 2018 to 2025, labels on top: 2018 0.3, 2019 1.1, 2020 2.0, 2021 0.5, 2022 0.2, 2023 0.8, 2024 2.2, 2025 0.4 (₹ cr). Columns beige #D9D2C7 except 2020 and 2024 in red. Tiny grey notes above the red columns: 2020 "Covid lockdown; heavy rain on onion", 2024 "extreme heat". Under the chart, one thin 100% bar split by vegetable with labels: Onion ₹3.3 cr (navy), Potato ₹2.4 cr (lime), Tomato ₹1.7 cr (orange). So what: "2020 and 2024 alone cost ₹4.2 cr. A shock buffer must be priced in before the bad year, not after."
+
+INSIGHT 2 · Q5. Title: "After inflation, prices are mostly flat; the swings are the risk". Left half: three number chips for the real price change, 2022–24 vs 2015–17: "-5%" green "Onion"; "+1%" near-black "Tomato"; "+33%" red "Potato". Right half: a slope chart of volatility with two points per vegetable, "2015–17" on the left and "2022–24" on the right, lines in the vegetable colours, labels at both ends: Onion 34% → 34%, Potato 15% → 23%, Tomato 40% → 51%. Under it, grey 9 pt: "Share of months 20%+ above normal: onion 37%, potato 43%, tomato 28%." So what: "Volatility did not fall for any vegetable, so contracts and storage matter more than inflation. Potato is the one that also got dearer."
+
+INSIGHT 3 · Q1. Title: "Every vegetable has a cheap season and a dear one". Left two-thirds: a column chart "Onion, a typical year", Jan to Dec, a thin dashed line at 1.00 labelled "year's average", labels on top. Index values (1.00 = that year's average price, 2015–2024): 1.13, 0.97, 0.81, 0.68, 0.65, 0.73, 0.85, 1.04, 1.13, 1.29, 1.45, 1.31. Columns below 0.85 green (Mar to Jul), 0.85 to 1.15 beige (Feb, Aug), above 1.15 red (Jan, Sep to Dec). Right third: a small three-row table "Cheapest vs dearest month" with columns "Vegetable", "Cheapest", "Dearest": Onion | May | Nov; Potato | Feb | Nov; Tomato | Mar | Jul. Under the table, one green number chip "7 of 10 years" with the label "onion's cheapest month fell in Mar–Jun". So what: "Buy onion and potato to store in their cheap months. Tomato cannot be stored, so lock its price before July."
+
+INSIGHT 4 · Q3. Title: "AMBER gives a few weeks' warning, enough only if the response is agreed in advance". Left half: a horizontal bar chart "AMBER alerts that became shocks within 8 weeks", one bar per vegetable with the count and the lead time at the bar end: Onion 6 of 8 (75%) · "about 3 weeks"; Potato 3 of 8 (38%) · "about 4 weeks"; Tomato 11 of 25 (44%) · "about 1 week". Grey note: "For onion, a shock followed 15% of normal weeks; after AMBER it was 5.2x as likely." Right half: a small line chart "Proof: tomato, July 2023", May to Oct 2023: weekly price as a thick navy line, flat near ₹2,000/qtl in May and June, rising sharply from late June to about ₹10,800/qtl in early August and back near ₹2,000 by mid-September; a grey dashed normal line near ₹2,300. Three small labels on the line: "26 Jun AMBER", "3 Jul RED", "7 Aug peak ₹108/kg (4.6x normal)". So what: "One week is too short to negotiate. The response has to be agreed before the season starts."
+
+INSIGHT 5 · Q2. Title: "Producing states sell up to 45% below the national price, even after freight". A horizontal bar chart of onion mandi price vs the national average, 2015–2025, states with 1%+ of national supply, sorted: Madhya Pradesh -45%, Maharashtra -27%, Gujarat -26%, Rajasthan -23%, Telangana -23%, Uttar Pradesh -16%, Punjab -10%, West Bengal +13%. Negative bars green, the positive bar red, labels at the bar ends. Beside it, a small three-row table "Best landed source for West Bengal kitchens": Onion | Madhya Pradesh | 22% below the local price after freight; Potato | West Bengal | buy local; Tomato | Madhya Pradesh. So what: "Compare suppliers on landed cost (mandi price + freight), not on the local mandi price."
+
+6. FOOTER (no card, grey 8 pt): "Source: Agmarknet (DMI, Ministry of Agriculture and Farmers Welfare) via CEDA, Ashoka University; agmarknet.gov.in; World Bank CPI. The 150-kitchen caterer is illustrative. Continued on page 2: what to do."
+```
+
+---
+
+## Page 2 prompt: what to do
+
+```
+Using the style guide above, and keeping the same look as page 1, create PAGE 2 OF 2.
+
+LEFT BAND (navy #201F32): exactly as on page 1 (title "Aamdani Atthanni", "TOP price risk", "Group C33", "Division C · PGDM 2026–28", the six member names, "Data Visualization for Decision Making"), except the bottom reads white "Page 2 of 2" and lime "What to do".
+
+MAIN AREA, TOP TO BOTTOM
+
+1. HEADER (on the canvas): very large title "What to do". Beside it, smaller grey: "Five rules, each traced to an insight on page 1".
+
+2. THE PLAN IN ONE LINE (full-width white card with a 6 px lime bar down its left edge)
+Small caps "THE PLAN". 15 pt Segoe UI Semibold: "Buy in the cheap season, source from producing states, act at AMBER, and price a shock buffer into client contracts."
+
+3. FIVE RULE CARDS (one row of five, or 3 + 2), each with a 4 px coloured top edge:
+RULE 1 (red edge) · bold "BUDGET: add ₹123 per kitchen a day to client prices to cover shocks." · "Because: Insight 1, shocks cost ₹7.4 cr." · "Owner: CFO, client contracts"
+RULE 2 (teal #2F6F73 edge) · bold "CONTRACTS: fix the price on 30–40% of potato and tomato; buy the rest at market price." · "Because: Insight 2, the swings are the risk." · "Owner: Head of Procurement, CFO"
+RULE 3 (green edge) · bold "TIMING: buy onion to store in Mar–Jun and potato in Jan–Apr; sign tomato contracts in Jan–Apr." · "Because: Insight 3. Storing onion from Apr to Oct paid off in 9 of 11 years." · "Owner: Head of Procurement"
+RULE 4 (navy edge) · bold "SOURCING for West Bengal kitchens: onion from Madhya Pradesh, potato local, tomato from Madhya Pradesh." · "Because: Insight 5, compare on landed cost." · "Owner: Head of Procurement"
+RULE 5 (amber edge) · bold "SIGNALS: act at AMBER, don't wait for RED. Draw on contracts, use stored stock, switch recipes." · "Because: Insight 4. 20 of 41 AMBER alerts led to a shock within 8 weeks." · "Owner: site and mess managers"
+
+4. BUYING CALENDAR (full-width card)
+Small caps "THE CALENDAR". Title "What to do each month". Grey subtitle: "BUY + STORE: cheap, buy extra and store · LOCK CONTRACT: cheap but perishable, fix the price · BUY SPOT: normal, buy as needed · USE STOCK: dear, use stored stock · SUBSTITUTE: dear, change recipes". A clean matrix: header row "Jan" to "Dec" in bold; three rows "Onion", "Potato", "Tomato" in bold 12 pt; every cell filled edge to edge with 2 px white gaps and its action in 8-9 pt:
+Onion: BUY SPOT, BUY SPOT, BUY + STORE, BUY + STORE, BUY + STORE, BUY + STORE, BUY SPOT, BUY SPOT, BUY SPOT, USE STOCK, USE STOCK, USE STOCK.
+Potato: BUY + STORE, BUY + STORE, BUY + STORE, BUY + STORE, BUY SPOT, BUY SPOT, BUY SPOT, BUY SPOT, BUY SPOT, BUY SPOT, USE STOCK, BUY SPOT.
+Tomato: LOCK CONTRACT, LOCK CONTRACT, LOCK CONTRACT, LOCK CONTRACT, LOCK CONTRACT, BUY SPOT, SUBSTITUTE, SUBSTITUTE, BUY SPOT, SUBSTITUTE, SUBSTITUTE, BUY SPOT.
+Cell colours: BUY + STORE green #2F9E6B, white text; LOCK CONTRACT teal #2F6F73, white text; BUY SPOT beige #F4EFE8, dark text; USE STOCK orange #E96933, white text; SUBSTITUTE red #D94551, white text.
+
+5. TWO CARDS SIDE BY SIDE
+Left card, small caps "MAKING IT WORK", title "A simple operating rhythm". Four rows, each starting with a bold navy time word:
+"Weekly: check each vegetable's price vs normal; start the agreed response at AMBER."
+"Each order: follow the calendar and the cheapest landed source."
+"Each contract: build in the ₹123 buffer or a price-escalation clause."
+"Each quarter: review storage, contract cover and supplier quotes against freight."
+Right card, small caps "BEYOND THE KITCHEN", title "The same data helps others". Two rows:
+"Farmers and FPOs: the buyer's cheapest month is the seller's worst. Storing onion for a Nov sale pays when the swing beats storage cost; forward contracts with caterers split it."
+"Policymakers: 6 of 8 onion AMBER alerts became shocks, about 3 weeks later. Releasing buffer stock at AMBER, not RED, gets supply in before the spike."
+
+6. ASSUMPTIONS AND LIMITS (full-width card, two columns of short lines, 9.5 pt)
+Small caps "ASSUMPTIONS AND LIMITS".
+"150 kitchens using 20 kg each of onion and potato and 15 kg of tomato a day: illustrative."
+"Modal mandi price stands in for the purchase price; APMC markets only."
+"Freight (₹30/qtl per 100 km, higher on long trips), storage cost and spoilage are assumptions."
+"Warning results rest on small samples (8 onion, 8 potato, 25 tomato alerts): an association, not a forecast."
+"Arrivals missing for Jun–Jul 2024 and part of Dec 2023; left blank."
+"Exploratory analysis of past prices; it does not predict future prices."
+
+7. FOOTER (no card, grey 8 pt): "Sources: Agmarknet (DMI) via CEDA, Ashoka University; agmarknet.gov.in; World Bank CPI. Events: Bloomberg (Oct 2019), PIB (Oct 2020), USDA FAS (Sep 2020), NBC (Jul 2023), Business Today (Jul 2024). Interactive report: C_G33_AamdaniAtthanni_PBIX.pbix"
+```
+
+---
+
+## Tips
+
+- **Attach two or three report screenshots** (from the exported PDF) and add "match these colours and typography, but use an infographic layout". This helps the colours more than any wording.
+- **If a page comes out cramped or garbled,** ask ChatGPT to keep the layout and fix only the text, or generate the top and bottom halves separately.
+- These images are a **design mockup**. The final PDF will be rebuilt as vector graphics with the same numbers, so small text errors in the image don't matter.
+
+## Where the numbers come from
+
+- Extra cost ₹7.4 cr over 2018–2025 (the normal needs 3 years of history). By year: 2018 ₹0.26 cr, 2019 ₹1.10 cr, 2020 ₹2.00 cr, 2021 ₹0.46 cr, 2022 ₹0.23 cr, 2023 ₹0.79 cr, 2024 ₹2.22 cr, 2025 ₹0.36 cr. By vegetable: onion ₹3.29 cr, potato ₹2.41 cr, tomato ₹1.71 cr (Cost of Shocks decomposition tree).
+- Real price change and volatility, 2022–24 vs 2015–17: Risk Trend. Months 20%+ above normal: Price Pressure donut.
+- Onion typical-year index and "7 of 10 years": When to Buy (2015–2024). Cheapest and dearest month for each vegetable: Action Plan insight (onion May vs Nov, potato Feb vs Nov, tomato Mar vs Jul).
+- AMBER hit rates and lead times: Early Warning (onion 6 of 8, tomato 11 of 25, potato 3 of 8; 20 of 41 together). Onion normal weeks 60 of 412 (15%), odds 5.2x.
+- July 2023 tomato: July 2023 Case page. Storage 9 of 11 years: Cost of Shocks, buy Apr, use Oct, 3% spoilage, ₹15/qtl a month.
+- State gaps: Wider Impact. Best landed sources: Where to Buy and the Action Plan (West Bengal home, all seasons, freight ₹30).
+- Cleaning counts (194 / 1,007 / 130) and the agmarknet cross-check: data preparation notes.
