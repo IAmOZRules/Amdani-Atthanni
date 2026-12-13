@@ -10,7 +10,7 @@
     "tabOrder": 13000
   },
   "visual": {
-    "visualType": "ribbonChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -28,25 +28,6 @@
               },
               "queryRef": "dim_date.year",
               "nativeQueryRef": "year",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_commodity"
-                    }
-                  },
-                  "Property": "vegetable"
-                }
-              },
-              "queryRef": "dim_commodity.vegetable",
-              "nativeQueryRef": "vegetable",
               "active": true
             }
           ]
@@ -80,12 +61,27 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Shock Weeks"
+                  "Property": "Shock Weeks Outlier"
                 }
               },
-              "queryRef": "_Measures.Shock Weeks",
-              "nativeQueryRef": "Shock Weeks",
-              "displayName": "Shock weeks"
+              "queryRef": "_Measures.Shock Weeks Outlier",
+              "nativeQueryRef": "Shock Weeks Outlier",
+              "displayName": "2x+ the average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shock Weeks Other"
+                }
+              },
+              "queryRef": "_Measures.Shock Weeks Other",
+              "nativeQueryRef": "Shock Weeks Other",
+              "displayName": "Other years"
             }
           ]
         }
@@ -109,6 +105,44 @@
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D94551'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Shock Weeks Outlier"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B8B6C2'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Shock Weeks Other"
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -122,110 +156,28 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
-            "bold": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D1D1D'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#201F32'"
-                    }
-                  }
+                  "Value": "'OutsideEnd'"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_commodity"
-                          }
-                        },
-                        "Property": "vegetable"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Onion'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_commodity"
-                          }
-                        },
-                        "Property": "vegetable"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Tomato'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
           }
         }
       ],
@@ -252,6 +204,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -263,6 +222,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -285,7 +251,127 @@
                   "Value": "false"
                 }
               }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
+          }
+        }
+      ],
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shock Avg per Year"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#71716F'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'front'"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#71716F'"
+                    }
+                  }
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "0"
           }
         }
       ]
@@ -303,8 +389,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Shock weeks: price 50%+ above its seasonal norm'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txt Trend Shock Title"
                 }
               }
             },
@@ -385,7 +476,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ribbon chart of shock weeks per year by vegetable. A shock week is a week when the price ran 50% or more above the same month in the previous three years. The tallest band each year sits on top.'"
+                  "Value": "'Stacked column chart of shock weeks per year for the selected vegetable. Years with at least twice the yearly average are red, other years grey, with a dashed average line.'"
                 }
               }
             }

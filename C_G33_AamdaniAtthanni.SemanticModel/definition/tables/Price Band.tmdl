@@ -40,7 +40,7 @@ table 'Price Band'
 
 	partition 'Price Band' = calculated
 		mode: import
-		source = DATATABLE ( "Band", STRING, "BandOrder", INTEGER, "Lo", DOUBLE, "Hi", DOUBLE, { { "< -20%", 1, -100, -0.2 }, { "-20 to 0%", 2, -0.2, 0 }, { "0 to +20%", 3, 0, 0.2 }, { "+20 to +50%", 4, 0.2, 0.5 }, { "+50% or more", 5, 0.5, 100 } } )
+		source = DATATABLE ( "Band", STRING, "BandOrder", INTEGER, "Lo", DOUBLE, "Hi", DOUBLE, { { "20%+ below", 1, -100, -0.2 }, { "0–20% below", 2, -0.2, 0 }, { "0–20% above", 3, 0, 0.2 }, { "AMBER", 4, 0.2, 0.5 }, { "Shock", 5, 0.5, 100 } } )
 
 	annotation PBI_Id = 9d1e1d902b364642a25e44e72aaf3238
 

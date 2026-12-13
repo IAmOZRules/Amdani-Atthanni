@@ -55,11 +55,6 @@
       "type": "NoFilter"
     },
     {
-      "source": "753331ea3fc73a1d0700",
-      "target": "259474edea7923e6f0e4",
-      "type": "NoFilter"
-    },
-    {
       "source": "04c4fb313bde955bf537",
       "target": "yrFromTrend",
       "type": "NoFilter"

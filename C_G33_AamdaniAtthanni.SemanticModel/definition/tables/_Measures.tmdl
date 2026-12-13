@@ -1697,10 +1697,7 @@ table _Measures
 		lineageTag: 5212ea9f-450f-4a12-bb9e-9c50f9ff0796
 
 	/// Histogram subtitle
-	measure 'Txt Home Hist Sub' =
-			VAR t = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
-			VAR h = COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.2 ) ) + 0
-			RETURN FORMAT ( DIVIDE ( h, t ), "0%" ) & " of months were 20% or more above normal (AMBER or worse)"
+	measure 'Txt Home Hist Sub' = "Months vs normal · AMBER 20–50% above, shock 50%+"
 		displayFolder: 9 Story text
 		lineageTag: d81e8be4-97fb-4dee-bf41-ca56da75454d
 
@@ -2228,25 +2225,14 @@ table _Measures
 
 	/// Shock-weeks chart subtitle: share of shock weeks in the two worst years and the vegetable with the most shock weeks.
 	measure 'Txt Trend Shock Sub' =
-			VAR yrs = ADDCOLUMNS ( VALUES ( dim_date[year] ), "@w", CALCULATE ( [Shock Weeks], ALL ( dim_commodity ) ) )
+			VAR yrs = ADDCOLUMNS ( VALUES ( dim_date[year] ), "@w", [Shock Weeks] )
 			VAR yf = FILTER ( yrs, NOT ISBLANK ( [@w] ) )
 			VAR tot = SUMX ( yf, [@w] )
-			VAR top2 = TOPN ( 2, FILTER ( yf, [@w] > 0 ), [@w], DESC )
-			VAR vt =
-			    ADDCOLUMNS (
-			        ALL ( dim_commodity[vegetable] ),
-			        "@v", CALCULATE ( [Shock Weeks] ),
-			        "@cv", CALCULATE ( AVERAGEX ( VALUES ( dim_date[year] ), [Price Volatility (CV)] ) )
-			    )
-			VAR most = TOPN ( 1, vt, [@v], DESC )
-			VAR calm = TOPN ( 1, FILTER ( vt, NOT ISBLANK ( [@cv] ) ), [@cv], ASC )
-			VAR mostVeg = MAXX ( most, dim_commodity[vegetable] )
 			RETURN
 			    IF (
 			        tot > 0,
-			        "Avg " & FORMAT ( DIVIDE ( tot, COUNTROWS ( yf ) ), "0" ) & " a year. " & CONCATENATEX ( top2, dim_date[year], " and ", dim_date[year], ASC ) & " hold "
-			            & FORMAT ( DIVIDE ( SUMX ( top2, [@w] ), tot ), "0%" ) & " of all " & FORMAT ( tot, "0" ) & ". " & mostVeg & " led (" & FORMAT ( MAXX ( most, [@v] ), "0" ) & ")"
-			            & IF ( mostVeg = MAXX ( calm, dim_commodity[vegetable] ), " despite the steadiest prices.", "." )
+			        FORMAT ( tot, "0" ) & " shock weeks in " & MINX ( yf, dim_date[year] ) & "–" & MAXX ( yf, dim_date[year] ) & ", avg "
+			            & FORMAT ( DIVIDE ( tot, COUNTROWS ( yf ) ), "0" ) & " a year · red = 2x the average or more · hover for the news"
 			    )
 		displayFolder: 9 Story text
 		lineageTag: e94947f4-1685-45c9-a526-1fdf5c324987
@@ -2628,6 +2614,119 @@ table _Measures
 			RETURN IF ( FORMAT ( a, "yyyymm" ) = FORMAT ( b, "yyyymm" ), FORMAT ( a, "mmm yyyy" ), FORMAT ( a, "mmm yyyy" ) & " – " & FORMAT ( b, "mmm yyyy" ) )
 		displayFolder: 9 Story text
 		lineageTag: a08c216b-c34b-44f8-9600-e0caf70f1e61
+
+	/// Donut: share of months in each price band
+	measure 'Months in Band %' =
+			VAR t =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			RETURN DIVIDE ( [Months in Band], t )
+		formatString: 0%
+		displayFolder: 1 Home status
+		lineageTag: 8f99f884-ac83-4648-a91a-8f5e2800ddad
+
+	/// Donut centre: share of months 20%+ above normal (AMBER or worse)
+	measure 'Hot Month Share' =
+			VAR t =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			VAR h =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.2 ) ) + 0
+			RETURN DIVIDE ( h, t )
+		formatString: 0%
+		displayFolder: 1 Home status
+		lineageTag: 3db8f539-ffa3-461b-87df-06d9779e3ac4
+
+	/// Donut note: what the share of hot months means
+	measure 'Txt Home Hist Note' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
+			VAR t =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			VAR a =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), VAR p = [Price vs Norm %] RETURN p >= 0.2 && p < 0.5 ) ) + 0
+			VAR k =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.5 ) ) + 0
+			VAR h = a + k
+			RETURN
+			    v & " cost 20%+ more than usual for the month in " & h & " of " & t & " months ("
+			        & FORMAT ( DIVIDE ( h, t ), "0%" ) & "): " & a & " AMBER, " & k & " shock. That is about "
+			        & FORMAT ( DIVIDE ( h, t ) * 12, "0" ) & " months a year."
+		displayFolder: 9 Story text
+		lineageTag: 53543aeb-0020-417e-94b4-829f53f89ded
+
+	/// Donut title: how many months were in shock
+	measure 'Txt Home Hist Title' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
+			VAR t =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
+			VAR k =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.5 ) ) + 0
+			RETURN v & IF ( v = "Prices", " were", " was" ) & " in shock in " & k & " of " & t & " months"
+		displayFolder: 9 Story text
+		lineageTag: b5dfbbc1-9b3f-4dfb-b78e-159aa93f3ef5
+
+	/// Early Warning: dot on the month furthest above normal
+	measure 'Warn Peak Marker' =
+			VAR p = [Price vs Norm %]
+			VAR hi = MAXX ( ALLSELECTED ( dim_date[month_start] ), [Price vs Norm %] )
+			RETURN IF ( NOT ISBLANK ( p ) && p = hi, p )
+		formatString: +0%;-0%;0%
+		displayFolder: 6 Warning
+		lineageTag: 86744865-a8ae-426a-a898-7acb5408ace5
+
+	/// Early Warning: dot on the month furthest below normal
+	measure 'Warn Low Marker' =
+			VAR p = [Price vs Norm %]
+			VAR lo = MINX ( ALLSELECTED ( dim_date[month_start] ), [Price vs Norm %] )
+			RETURN IF ( NOT ISBLANK ( p ) && p = lo, p )
+		formatString: +0%;-0%;0%
+		displayFolder: 6 Warning
+		lineageTag: f3dfc9ef-240c-448a-8d76-0ef3a05b9b64
+
+	/// Average shock weeks a year over the selected years (years with data only)
+	measure 'Shock Avg per Year' =
+			AVERAGEX (
+			    FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_date[year] ), "@w", [Shock Weeks] ), NOT ISBLANK ( [@w] ) ),
+			    [@w]
+			)
+		formatString: 0
+		displayFolder: 3 Trend
+		lineageTag: a6574498-2858-43cc-b397-8c94ec80520e
+
+	/// Shock weeks in a year with at least twice the yearly average (red column)
+	measure 'Shock Weeks Outlier' =
+			VAR w = [Shock Weeks]
+			RETURN IF ( w > 0 && w >= 2 * [Shock Avg per Year], w )
+		formatString: 0
+		displayFolder: 3 Trend
+		lineageTag: ad247772-b206-43a3-985b-8dd18da8e5da
+
+	/// Shock weeks in the other years (grey column)
+	measure 'Shock Weeks Other' =
+			VAR w = [Shock Weeks]
+			RETURN IF ( NOT ISBLANK ( w ) && NOT ( w > 0 && w >= 2 * [Shock Avg per Year] ), w )
+		formatString: 0
+		displayFolder: 3 Trend
+		lineageTag: 5558ed29-42d6-4315-b68c-0788bdec1327
+
+	/// Shock weeks chart title: which years had 2x the usual shock weeks
+	measure 'Txt Trend Shock Title' =
+			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "All three" )
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_date[year] ), "@w", [Shock Weeks], "@a", [Shock Avg per Year] ),
+			        [@w] > 0 && [@w] >= 2 * [@a]
+			    )
+			VAR n = COUNTROWS ( t )
+			VAR lastY = MAXX ( t, dim_date[year] )
+			VAR firstYs = CONCATENATEX ( FILTER ( t, dim_date[year] < lastY ), dim_date[year], ", ", dim_date[year], ASC )
+			VAR yrs = IF ( n = 1, FORMAT ( lastY, "0" ), firstYs & " and " & lastY )
+			RETURN
+			    IF (
+			        n > 0,
+			        v & ": " & yrs & IF ( n = 1, " had", " had" ) & " 2x+ the usual shock weeks",
+			        v & ": no year had twice the usual shock weeks"
+			    )
+		displayFolder: 9 Story text
+		lineageTag: f80d7f61-8c78-405a-90ff-f9e30d379d48
 
 	column Measures
 		dataType: string
