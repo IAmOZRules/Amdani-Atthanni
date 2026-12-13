@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Trigger Hits Of Txt",
               "nativeQueryRef": "Trigger Hits Of Txt",
-              "displayName": "AMBER alerts that became shocks"
+              "displayName": "AMBER alerts → shock"
             }
           ]
         }

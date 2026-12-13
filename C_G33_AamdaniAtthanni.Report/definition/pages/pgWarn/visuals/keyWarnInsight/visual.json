@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Warn Insight",
               "nativeQueryRef": "Key Warn Insight",
-              "displayName": "higher odds after AMBER"
+              "displayName": "odds vs normal"
             }
           ]
         }

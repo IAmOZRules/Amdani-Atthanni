@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Trend Insight",
               "nativeQueryRef": "Key Trend Insight",
-              "displayName": "volatility"
+              "displayName": "real price change"
             }
           ]
         }

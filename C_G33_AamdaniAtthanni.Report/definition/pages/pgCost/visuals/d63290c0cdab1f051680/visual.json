@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Storage cost, ₹/qtl a month'"
+                  "Value": "'₹/qtl a month'"
                 }
               }
             },

@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Status Price vs Norm %",
               "nativeQueryRef": "Status Price vs Norm %",
-              "displayName": "vs normal for the month"
+              "displayName": "vs month's normal"
             }
           ]
         }

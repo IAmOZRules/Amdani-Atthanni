@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Risk Buffer per Plate-Day (₹)",
               "nativeQueryRef": "Risk Buffer per Plate-Day (₹)",
-              "displayName": "Per kitchen, per day"
+              "displayName": "Per kitchen-day"
             }
           ]
         }

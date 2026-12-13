@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Escalation Triggers",
               "nativeQueryRef": "Escalation Triggers",
-              "displayName": "Times the price clause would trigger"
+              "displayName": "Price clause triggers"
             }
           ]
         }

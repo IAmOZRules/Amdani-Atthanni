@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Key Warn Observation",
               "nativeQueryRef": "Key Warn Observation",
-              "displayName": "supply-price correlation"
+              "displayName": "supply-price corr."
             }
           ]
         }

@@ -36,7 +36,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "vs normal for the month": {
+			          "vs month's normal": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -119,7 +119,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Extra cost from shocks": {
+			          "Shock extra cost": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -188,6 +188,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "Price, ₹/qtl": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -211,7 +221,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Seasonal norm (₹/qtl)": {
+			          "Normal price, ₹/qtl": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -559,7 +569,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Higher shock odds after AMBER": {
+			          "Shock odds vs normal": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -580,7 +590,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Supply-price link (correlation)": {
+			          "Supply-price corr.": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -598,19 +608,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Base Shock Rate %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Normal weeks followed by a shock": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.trigger_hit_rate_": {
 			      "Definition": {
@@ -742,16 +740,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Price vs norm": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -807,7 +795,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Typical weeks, AMBER to shock": {
+			          "Weeks, AMBER to shock": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -838,7 +826,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Share of vegetable spend": {
+			          "% of veg spend": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -898,7 +886,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Per kitchen, per day": {
+			          "Per kitchen-day": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1371,19 +1359,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Avg Price (₹/kg)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Price (₹/kg)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.alert_level": {
 			      "Definition": {
@@ -2010,7 +1986,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Times the price clause would trigger": {
+			          "Price clause triggers": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2031,7 +2007,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Typical shock length": {
+			          "Typical shock": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2052,7 +2028,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Arrivals vs norm": {
+			          "Supply vs normal": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2073,7 +2049,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Average gain vs buying later": {
+			          "Avg storage gain": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2451,7 +2427,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "dearest vs cheapest month": {
+			          "peak vs low month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2598,7 +2574,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "higher odds after AMBER": {
+			          "odds vs normal": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2619,7 +2595,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "supply-price correlation": {
+			          "supply-price corr.": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2640,7 +2616,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "buffer per kitchen a day": {
+			          "per kitchen a day": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2724,7 +2700,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "volatility": {
+			          "real price change": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2976,7 +2952,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "dearest vs cheapest month": {
+			          "peak vs low month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3194,6 +3170,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "vs home price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3208,6 +3194,16 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Landed ₹/qtl": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "= Landed ₹/qtl": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3236,6 +3232,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "Mandi price ₹/qtl": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3250,6 +3256,16 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Freight": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "+ Freight ₹/qtl": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3292,6 +3308,16 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Arrival share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Share of supply": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3426,7 +3452,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "AMBER alerts that became shocks": {
+			          "AMBER alerts → shock": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3511,6 +3537,342 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Highest month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.base_shock_of_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Base Shock Of Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Normal weeks → shock": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_method_rec": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Method Rec"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RECOMMENDATION": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_method_insight": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Method Insight"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "INSIGHT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_method_obs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Method Obs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OBSERVATION": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.key_method_action": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Key Method Action"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "break-even, per 100 km": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.key_method_insight": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Key Method Insight"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rate beyond 1,800 km": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.key_method_obs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Key Method Obs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "best vs home price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.band_multiplier_txt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Band Multiplier Txt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Multiple": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.band_rate__qtl_per_100_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Band Rate (₹/qtl per 100 km)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₹ per 100 km": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.band_freight_at_end__qtl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Band Freight at End (₹/qtl)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total at end": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.src_role": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Src Role"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Role": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "freight_band.band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Freight Band",
+			          "ConceptualProperty": "Band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Band": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "freight_band.transit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Freight Band",
+			          "ConceptualProperty": "Transit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Transit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "source_state.source_state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Source State",
+			          "ConceptualProperty": "Source State"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Source state": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_method_example": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Method Example"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WORKED EXAMPLE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.tooltip_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Tooltip Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

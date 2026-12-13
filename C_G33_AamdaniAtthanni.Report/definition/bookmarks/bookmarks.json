@@ -35,7 +35,9 @@
         "bmMenuCloseValue",
         "bmMenuOpenValue",
         "bmMenuCloseState",
-        "bmMenuOpenState"
+        "bmMenuOpenState",
+        "bmMenuCloseMethod",
+        "bmMenuOpenMethod"
       ]
     },
     {

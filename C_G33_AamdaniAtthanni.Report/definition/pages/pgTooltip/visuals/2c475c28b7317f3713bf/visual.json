@@ -3,7 +3,7 @@
   "name": "2c475c28b7317f3713bf",
   "position": {
     "x": 164,
-    "y": 160,
+    "y": 202,
     "z": 1500,
     "height": 72,
     "width": 148,
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Seasonal Norm Price",
               "nativeQueryRef": "Seasonal Norm Price",
-              "displayName": "Seasonal norm (₹/qtl)"
+              "displayName": "Normal price, ₹/qtl"
             }
           ]
         }
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Norm (₹/qtl)'"
+                  "Value": "'Normal price, ₹/qtl'"
                 }
               }
             }

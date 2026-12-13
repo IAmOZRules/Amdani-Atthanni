@@ -3,7 +3,7 @@
   "name": "pgTooltip",
   "displayName": "Alert tooltip",
   "displayOption": "ActualSize",
-  "height": 240,
+  "height": 280,
   "width": 320,
   "pageBinding": {
     "name": "e55aaf7f83e152e2aecd",

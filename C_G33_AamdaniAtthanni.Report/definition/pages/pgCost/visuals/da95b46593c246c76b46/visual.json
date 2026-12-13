@@ -19,12 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Test storage: buy in one month, use in a later one (onion and potato)",
+                    "value": "Test storage (onion, potato): buy in one month, use later",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
                       "color": "#1D1D1D",
                       "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "   spoilage and storage cost are assumed",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#71716F"
                     }
                   }
                 ]

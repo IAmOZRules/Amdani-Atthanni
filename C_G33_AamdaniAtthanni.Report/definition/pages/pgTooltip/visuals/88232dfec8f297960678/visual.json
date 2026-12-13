@@ -3,7 +3,7 @@
   "name": "88232dfec8f297960678",
   "position": {
     "x": 164,
-    "y": 84,
+    "y": 126,
     "z": 1300,
     "height": 70,
     "width": 148,
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Arrivals vs Norm Txt",
               "nativeQueryRef": "Arrivals vs Norm Txt",
-              "displayName": "Arrivals vs norm"
+              "displayName": "Supply vs normal"
             }
           ]
         }
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrivals vs norm'"
+                  "Value": "'Supply vs normal'"
                 }
               }
             }

@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Avg Storage Gain Txt",
               "nativeQueryRef": "Avg Storage Gain Txt",
-              "displayName": "Average gain vs buying later"
+              "displayName": "Avg storage gain"
             }
           ]
         }

@@ -3,7 +3,7 @@
   "name": "edb771fff24679ace916",
   "position": {
     "x": 8,
-    "y": 84,
+    "y": 126,
     "z": 1200,
     "height": 70,
     "width": 148,
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Price vs Norm %",
               "nativeQueryRef": "Price vs Norm %",
-              "displayName": "Price vs norm"
+              "displayName": "Price vs normal"
             }
           ]
         }
@@ -116,7 +116,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price vs norm'"
+                  "Value": "'Price vs normal'"
                 }
               }
             }

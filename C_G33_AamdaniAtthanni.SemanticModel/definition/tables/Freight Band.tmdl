@@ -1,0 +1,71 @@
+/// Annex B: freight distance bands and their rate multipliers (assumption, matches Src Freight)
+table 'Freight Band'
+	lineageTag: 88bc2695-9ca5-40ed-b233-a87c3ae621ca
+
+	column Band
+		dataType: string
+		lineageTag: 851480ea-2ae4-4aa2-a2aa-0be0554816fc
+		summarizeBy: none
+		sourceColumn: [Band]
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Band Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f9d09d7-a57e-42b9-b9a3-7d25a44f37d4
+		summarizeBy: none
+		sourceColumn: [Band Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'From km'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f2910efd-68c0-46bc-af57-644209ecb0aa
+		summarizeBy: none
+		sourceColumn: [From km]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'To km'
+		dataType: int64
+		formatString: #,0
+		lineageTag: ef968838-2294-4323-9b2f-9ea37dce4348
+		summarizeBy: none
+		sourceColumn: [To km]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Multiplier
+		dataType: double
+		formatString: 0.0
+		lineageTag: 455e9a55-0287-474d-b74e-add784df8ca8
+		summarizeBy: none
+		sourceColumn: [Multiplier]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transit
+		dataType: string
+		lineageTag: 3cd0eb74-6eab-44f7-b732-b7379b870751
+		summarizeBy: none
+		sourceColumn: [Transit]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Freight Band' = calculated
+		mode: import
+		source =
+				DATATABLE (
+					"Band", STRING, "Band Order", INTEGER, "From km", INTEGER, "To km", INTEGER, "Multiplier", DOUBLE, "Transit", STRING,
+					{
+						{ "0–300 km", 1, 0, 300, 1, "Same day" },
+						{ "300–700 km", 2, 300, 700, 1.5, "Overnight" },
+						{ "700–1,200 km", 3, 700, 1200, 2.5, "Two days" },
+						{ "1,200–1,800 km", 4, 1200, 1800, 4, "Three days" },
+						{ "1,800 km +", 5, 1800, 9999, 6, "Four days or more" }
+					}
+				)
+

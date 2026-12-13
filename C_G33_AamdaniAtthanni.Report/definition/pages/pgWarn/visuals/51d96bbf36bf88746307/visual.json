@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Base Shock Rate %"
+                  "Property": "Base Shock Of Txt"
                 }
               },
-              "queryRef": "_Measures.Base Shock Rate %",
-              "nativeQueryRef": "Base Shock Rate %",
-              "displayName": "Normal weeks followed by a shock"
+              "queryRef": "_Measures.Base Shock Of Txt",
+              "nativeQueryRef": "Base Shock Of Txt",
+              "displayName": "Normal weeks → shock"
             }
           ]
         }

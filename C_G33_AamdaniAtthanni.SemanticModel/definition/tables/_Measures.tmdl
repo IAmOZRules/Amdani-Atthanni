@@ -94,7 +94,7 @@ table _Measures
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( p ), "No norm available",
+			        ISBLANK ( p ), "No normal yet (needs 3 years)",
 			        p >= 0.5, "RED · Shock",
 			        p >= 0.2, "AMBER · Warning",
 			        "GREEN · Normal"
@@ -921,8 +921,8 @@ table _Measures
 		lineageTag: 6e55a475-f294-4f83-8779-146d2c9babeb
 
 	measure 'Txt Home Obs' =
-			[Veg Name] & " spent " & FORMAT ( [Shock Days], "#,0" ) & " days in shock (50%+ above normal) in " & MIN ( dim_date[year] ) & "–" & MAX ( dim_date[year] )
-			    & ", costing " & [Outlets Value] & " kitchens an extra ₹" & FORMAT ( [Extra Cost (₹ cr)], "0.0" ) & " cr."
+			[Veg Name] & ": " & FORMAT ( [Shock Days], "#,0" ) & " days in shock (50%+ above normal) in " & MIN ( dim_date[year] ) & "–" & RIGHT ( MAX ( dim_date[year] ), 2 )
+			    & ", costing " & [Outlets Value] & " kitchens ₹" & FORMAT ( [Extra Cost (₹ cr)], "0.0" ) & " cr extra."
 		displayFolder: 9 Story text
 		lineageTag: 18dee396-7ba7-44e2-b1dc-3ffac0c509c9
 
@@ -948,8 +948,8 @@ table _Measures
 			VAR lo = [Cheapest Month Index]
 			VAR hi = [Costliest Month Index]
 			RETURN
-			    [Veg Name] & " is cheapest in " & [Cheapest Month] & ", " & FORMAT ( 1 - lo, "0%" ) & " below its yearly average, and dearest in "
-			        & [Costliest Month] & ", " & FORMAT ( hi - 1, "0%" ) & " above. " & [Costliest Month] & " costs " & FORMAT ( [Peak-to-Trough Swing], "0.0" ) & "x " & [Cheapest Month] & "."
+			    [Veg Name] & " is cheapest in " & [Cheapest Month] & " (" & FORMAT ( 1 - lo, "0%" ) & " below its yearly average) and dearest in "
+			        & [Costliest Month] & " (" & FORMAT ( hi - 1, "0%" ) & " above)."
 		displayFolder: 9 Story text
 		lineageTag: bb78347f-f611-4837-81ea-01a8219c736b
 
@@ -957,8 +957,8 @@ table _Measures
 			VAR h = [Cheap Season Hits]
 			VAR n = [Cheap Season Years]
 			RETURN
-			    "In " & h & " of " & n & " years the cheapest month fell in " & [Cheap Season] & ". "
-			        & IF ( DIVIDE ( h, n ) >= 0.8, "Reliable enough to plan buying around.", "Plan around it, but keep a buffer for the odd year." )
+			    "The cheapest month fell in " & [Cheap Season] & " in " & h & " of " & n & " years. "
+			        & IF ( DIVIDE ( h, n ) >= 0.8, "Reliable enough to plan around.", "Plan around it, with a buffer." )
 		displayFolder: 9 Story text
 		lineageTag: b35e632e-2389-4eab-bdfc-5cc3721da23f
 
@@ -1027,9 +1027,9 @@ table _Measures
 		lineageTag: 4a242b38-4050-4cb7-b0fc-3d79f434ccd5
 
 	measure 'Txt Cost Obs' =
-			"Shocks cost an extra ₹" & FORMAT ( CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ), "0.0" ) & " cr over "
-			    & MIN ( dim_date[year] ) & "–" & MAX ( dim_date[year] ) & ". A typical "
-			    & [Veg Lower] & " shock lasted " & FORMAT ( [Median Shock Length (wks)], IF ( INT ( [Median Shock Length (wks)] ) = [Median Shock Length (wks)], "0", "0.0" ) ) & " weeks; the longest ran "
+			"Shocks cost ₹" & FORMAT ( CALCULATE ( [Extra Cost (₹ cr)], REMOVEFILTERS ( dim_commodity ) ), "0.0" ) & " cr extra in "
+			    & MIN ( dim_date[year] ) & "–" & RIGHT ( MAX ( dim_date[year] ), 2 ) & ". A typical "
+			    & [Veg Lower] & " shock lasts " & FORMAT ( [Median Shock Length (wks)], IF ( INT ( [Median Shock Length (wks)] ) = [Median Shock Length (wks)], "0", "0.0" ) ) & " weeks; the longest, "
 			    & FORMAT ( [Longest Shock (wks)], "0" ) & "."
 		displayFolder: 9 Story text
 		lineageTag: 4483d2b5-6dc3-4ad8-990f-3e145015e5ab
@@ -1069,7 +1069,7 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 84d8f38b-4e16-43bd-b088-41b32ff7555f
 
-	measure 'Txt Trend Obs' = "Most volatile year: " & [Worst Year] & ", with a peak price " & FORMAT ( [Worst Year Ratio], "0.0" ) & "x the low."
+	measure 'Txt Trend Obs' = "The worst year was " & [Worst Year] & ", when the peak price was " & FORMAT ( [Worst Year Ratio], "0.0" ) & "x the low."
 		displayFolder: 9 Story text
 		lineageTag: 4354d4ce-3f4d-42ec-bc0b-200a51d4e99b
 
@@ -1079,14 +1079,15 @@ table _Measures
 			VAR c2 = [Volatility 2022-24]
 			VAR up = c2 > c1 * 1.1
 			VAR down = c2 < c1 * 0.9
+			VAR v = [Veg Name]
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        r > 0.1 && up, [Veg Name] & " is structurally more expensive and more volatile than in 2015–17.",
-			        r > 0.1, [Veg Name] & " has become structurally more expensive, beyond general inflation.",
-			        up, "Real prices are broadly flat, but volatility is rising: the risk is price swings, not levels.",
-			        down, "Real prices are broadly flat and volatility has eased since 2015–17.",
-			        "Real prices and volatility are broadly unchanged; shocks remain episodic."
+			        r > 0.1 && up, "After inflation " & [Veg Lower] & " costs more and swings more than in 2015–17.",
+			        r > 0.1, "After inflation " & [Veg Lower] & " costs more than in 2015–17. Budget for a higher base price.",
+			        up, "After inflation " & [Veg Lower] & " costs about the same, but swings more. The risk is spikes.",
+			        down, "After inflation " & [Veg Lower] & " costs about the same and swings less than in 2015–17.",
+			        "After inflation " & [Veg Lower] & " costs about the same and swings as before. The risk is spikes."
 			    )
 		displayFolder: 9 Story text
 		lineageTag: cd903972-72e8-48d9-9ce6-6c3ef09bf952
@@ -1094,8 +1095,8 @@ table _Measures
 	measure 'Txt Trend Rec' =
 			IF (
 			    [Real Change 2022-24 vs 2015-17 %] > 0.1 || [Volatility 2022-24] > [Volatility 2015-17] * 1.1,
-			    "Shift 30–40% of " & [Veg Lower] & " volume to fixed-price or FPO contracts.",
-			    "Retain spot buying for base volume; contract cover for the peak season only."
+			    "Move 30–40% of " & [Veg Lower] & " volume to fixed-price or farmer-group (FPO) contracts.",
+			    "Keep buying base volume at market price; contract only for the dear season."
 			)
 		displayFolder: 9 Story text
 		lineageTag: 5a452d0d-f63c-46e7-a381-070e0c49c04d
@@ -1363,7 +1364,7 @@ table _Measures
 		lineageTag: 7fc090fa-8af0-408a-ac93-bf2e992c23da
 
 	/// D5: label for the Kitchen settings button on Cost of Shocks
-	measure 'Kitchen Settings Txt' = "⚙  Adjust kitchen setup (" & [Outlets Value] & " kitchens)  ›"
+	measure 'Kitchen Settings Txt' = "⚙  Kitchen setup: " & [Outlets Value] & " kitchens (assumed)  ›"
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: b20d6d7f-3c14-465e-ad2b-9de255495e02
 
@@ -1838,8 +1839,8 @@ table _Measures
 			RETURN
 			    IF (
 			        SELECTEDVALUE ( dim_commodity[vegetable] ) = "Tomato",
-			        "You have about " & t & " after AMBER: draw on contract volumes and switch to substitute recipes.",
-			        "You have about " & t & " after AMBER: draw on contract volumes, use stored stock and switch to substitute recipes."
+			        "After AMBER you have about " & t & ": draw on contracts and switch recipes.",
+			        "After AMBER you have about " & t & ": draw on contracts, use stored stock, switch recipes."
 			    )
 		displayFolder: 9 Story text
 		lineageTag: ff9a0bdc-d307-4736-a0f6-26f21190ff95
@@ -1876,13 +1877,13 @@ table _Measures
 		displayFolder: 9 Story text
 		lineageTag: 75047f98-6592-4e37-ac7a-9a558f0dfb3f
 
-	measure 'Key Trend Insight' = FORMAT ( DIVIDE ( [Volatility 2022-24], [Volatility 2015-17] ) - 1, "+0%;-0%;0%" )
+	measure 'Key Trend Insight' = FORMAT ( [Real Change 2022-24 vs 2015-17 %], "+0%;-0%;0%" )
 		displayFolder: 9 Story text
 		lineageTag: 46c21125-cffe-4bf0-85ee-7c7cef231c5f
 
 	measure 'Key Trend Insight Colour' =
-			VAR c = DIVIDE ( [Volatility 2022-24], [Volatility 2015-17] ) - 1
-			RETURN SWITCH ( TRUE (), c > 0.1, "#D94551", c < -0.1, "#2F9E6B", "#4A4946" )
+			VAR r = [Real Change 2022-24 vs 2015-17 %]
+			RETURN SWITCH ( TRUE (), r > 0.1, "#D94551", r < -0.1, "#2F9E6B", "#4A4946" )
 		displayFolder: 9 Story text
 		lineageTag: 953538f2-0583-447f-88cd-0182d4e356e7
 
@@ -2445,6 +2446,188 @@ table _Measures
 			    )
 		displayFolder: 9 Story text
 		lineageTag: e67fe2d2-9b40-4c05-80e3-15329ddaffd9
+
+	/// Early Warning card: normal (non-shock) weeks followed by a shock within 8 weeks, as "75 of 515"
+	measure 'Base Shock Of Txt' =
+			VAR h = CALCULATE ( SUM ( fact_weekly_signal[shock_next_8w] ), fact_weekly_signal[in_shock] = 0 )
+			VAR n = CALCULATE ( COUNT ( fact_weekly_signal[shock_next_8w] ), fact_weekly_signal[in_shock] = 0 )
+			RETURN IF ( n > 0, FORMAT ( h, "#,0" ) & " of " & FORMAT ( n, "#,0" ) )
+		displayFolder: 4 Q3 Early warning
+		lineageTag: b6158820-4159-42e0-ac4f-087ebb06796c
+
+	/// Annex B: freight rate per 100 km inside a distance band
+	measure 'Band Rate (₹/qtl per 100 km)' = [Freight Value] * SELECTEDVALUE ( 'Freight Band'[Multiplier] )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 31ae3b98-39d8-4542-a44f-66c6ccf6b5ac
+
+	/// Annex B: band multiplier as text, e.g. x1.5
+	measure 'Band Multiplier Txt' =
+			VAR m = SELECTEDVALUE ( 'Freight Band'[Multiplier] )
+			RETURN IF ( NOT ISBLANK ( m ), "x" & IF ( INT ( m ) = m, FORMAT ( m, "0" ), FORMAT ( m, "0.0" ) ) )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 2bfdfe05-0bfd-4d2f-9d5b-a2ee3a806b54
+
+	/// Annex B: total freight per quintal at the far end of a band (blank for the open-ended last band)
+	measure 'Band Freight at End (₹/qtl)' =
+			VAR d = SELECTEDVALUE ( 'Freight Band'[To km] )
+			VAR r = [Freight Value] / 100
+			RETURN IF ( NOT ISBLANK ( d ) && d < 9999, r * ( MIN ( d, 300 ) + 1.5 * MAX ( 0, MIN ( d, 700 ) - 300 ) + 2.5 * MAX ( 0, MIN ( d, 1200 ) - 700 ) + 4 * MAX ( 0, MIN ( d, 1800 ) - 1200 ) + 6 * MAX ( 0, d - 1800 ) ) )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 9605116f-8b70-4d5d-8306-dccc96ce2521
+
+	/// Annex B ranking: Best, Backup or Home tag for each source state
+	measure 'Src Role' =
+			VAR s = SELECTEDVALUE ( 'Source State'[Source State] )
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR k = [Backup Source State]
+			RETURN
+			    SWITCH ( TRUE (), s = b && s = h, "Best (home)", s = b, "Best", s = k && s = h, "Backup (home)", s = k, "Backup", s = h, "Home", BLANK () )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: f1646d49-9860-4a3a-b5b6-9747224ca44f
+
+	/// Annex B ranking: colour for the role tag
+	measure 'Src Role Colour' =
+			VAR r = [Src Role]
+			RETURN SWITCH ( TRUE (), LEFT ( r, 4 ) = "Best", "#2F9E6B", LEFT ( r, 6 ) = "Backup", "#C27C0E", r = "Home", "#201F32", "#1D1D1D" )
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 4615c6cd-2dd1-4c03-b073-e0ad472bd919
+
+	/// Annex B headline: best and backup source with landed costs
+	measure 'Txt Method Header' =
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR k = [Backup Source State]
+			VAR lb = CALCULATE ( [Src Landed Price], TREATAS ( { b }, 'Source State'[Source State] ) )
+			VAR lk = CALCULATE ( [Src Landed Price], TREATAS ( { k }, 'Source State'[Source State] ) )
+			VAR v = [Veg Lower]
+			RETURN
+			    IF (
+			        ISBLANK ( b ),
+			        "No state has enough supply to rank for this selection.",
+			        h & " kitchens, " & v & ": " & IF ( b = h, "buying locally is cheapest", b & " lands cheapest" ) & " at ₹" & FORMAT ( lb, "#,0" ) & "/qtl; "
+			            & IF ( k = h, "buying locally", k ) & " is the backup at ₹" & FORMAT ( lk, "#,0" )
+			            & IF ( b = h || k = h, ".", ", against ₹" & FORMAT ( [Home State Price (₹/qtl)], "#,0" ) & " locally." )
+			    )
+		displayFolder: 9 Story text
+		lineageTag: 1a210db8-4532-4f91-98df-6ac5516198a3
+
+	/// Annex B: base freight rate at which the best outside source costs the same as buying locally
+	measure 'Breakeven Freight (₹/qtl per 100 km)' =
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR s = IF ( b = h, [Backup Source State], b )
+			VAR d = CALCULATE ( [Src Distance (km)], TREATAS ( { s }, 'Source State'[Source State] ) )
+			VAR p = CALCULATE ( [Src Price (₹/qtl)], TREATAS ( { s }, 'Source State'[Source State] ) )
+			VAR w = ( MIN ( d, 300 ) + 1.5 * MAX ( 0, MIN ( d, 700 ) - 300 ) + 2.5 * MAX ( 0, MIN ( d, 1200 ) - 700 ) + 4 * MAX ( 0, MIN ( d, 1800 ) - 1200 ) + 6 * MAX ( 0, d - 1800 ) ) / 100
+			RETURN IF ( b <> h && w > 0, DIVIDE ( [Home State Price (₹/qtl)] - p, w ) )
+		formatString: \₹#,0
+		displayFolder: 3 Q2 Where to buy
+		lineageTag: 7e23f1bc-b0ba-4ae8-8a10-67a9dabef724
+
+	/// Annex B strip key figure: best landed cost vs home price
+	measure 'Key Method Obs' =
+			VAR x = [Best Source Saving %]
+			RETURN IF ( NOT ISBLANK ( x ), FORMAT ( x, "+0%;-0%;0%" ) )
+		displayFolder: 9 Story text
+		lineageTag: a8d6ce7f-acac-4e5a-a99a-e5b67a4e6e4a
+
+	/// Annex B strip key colour
+	measure 'Key Method Obs Colour' = IF ( [Best Source Saving %] < -0.05, "#2F9E6B", "#1D1D1D" )
+		displayFolder: 8 Formatting
+		lineageTag: b30ee23c-8d95-4503-aba5-61fc574350ef
+
+	/// Annex B observation
+	measure 'Txt Method Obs' =
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR f = CALCULATE ( [Src Freight (₹/qtl)], TREATAS ( { b }, 'Source State'[Source State] ) )
+			RETURN
+			    IF (
+			        b = h,
+			        "Buying in " & h & " is cheapest: every other state costs more once freight is added.",
+			        b & " " & [Veg Lower] & " lands " & FORMAT ( -[Best Source Saving %], "0%" ) & " below the " & h & " price, even after ₹" & FORMAT ( f, "#,0" ) & "/qtl freight."
+			    )
+		displayFolder: 9 Story text
+		lineageTag: 541a677e-4c41-4f86-96af-bb312dab50c3
+
+	/// Annex B insight
+	measure 'Txt Method Insight' = "Freight per 100 km rises up to 6x with distance, so a far-off state must be much cheaper to win."
+		displayFolder: 9 Story text
+		lineageTag: 9b39ee80-85fb-401d-b381-7424a7ff12d0
+
+	/// Annex B strip key figure: break-even freight
+	measure 'Key Method Action' =
+			VAR x = [Breakeven Freight (₹/qtl per 100 km)]
+			RETURN IF ( ISBLANK ( x ), "Local", "₹" & FORMAT ( x, "#,0" ) )
+		displayFolder: 9 Story text
+		lineageTag: a6d33cd3-3b04-49c8-bdbc-8092b76cc3f2
+
+	/// Annex B strip key colour
+	measure 'Key Method Action Colour' =
+			VAR x = [Breakeven Freight (₹/qtl per 100 km)]
+			RETURN SWITCH ( TRUE (), ISBLANK ( x ), "#201F32", x >= [Freight Value] * 1.5, "#2F9E6B", "#C27C0E" )
+		displayFolder: 8 Formatting
+		lineageTag: cff09e8f-ca6c-4de0-a98b-4d1ac39638ca
+
+	/// Annex B recommendation: the freight rate where outside sourcing stops paying
+	measure 'Txt Method Rec' =
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR s = IF ( b = h, [Backup Source State], b )
+			VAR x = [Breakeven Freight (₹/qtl per 100 km)]
+			RETURN
+			    IF (
+			        ISBLANK ( x ),
+			        "Buy locally at any freight rate; keep " & s & " as the backup.",
+			        s & " pays off while freight stays under ₹" & FORMAT ( x, "#,0" ) & "/qtl per 100 km. Check quotes against it."
+			    )
+		displayFolder: 9 Story text
+		lineageTag: c586b663-88b7-4364-97c3-002157c8d38d
+
+	/// Annex B strip key figure: freight multiple in the longest band
+	measure 'Key Method Insight' = "6x"
+		displayFolder: 9 Story text
+		lineageTag: 17b7d8d5-9680-434d-b498-ae9504f152e7
+
+	measure 'Key Method Insight Colour' = "#C27C0E"
+		displayFolder: 8 Formatting
+		lineageTag: dc6e950e-5ebe-4a36-b60d-5b52203d83c0
+
+	/// Annex B: worked freight and landed-cost calculation for the best outside source
+	measure 'Txt Method Example' =
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR s = IF ( b = h, [Backup Source State], b )
+			VAR d = CALCULATE ( [Src Distance (km)], TREATAS ( { s }, 'Source State'[Source State] ) )
+			VAR p = CALCULATE ( [Src Price (₹/qtl)], TREATAS ( { s }, 'Source State'[Source State] ) )
+			VAR fr = CALCULATE ( [Src Freight (₹/qtl)], TREATAS ( { s }, 'Source State'[Source State] ) )
+			VAR hp = [Home State Price (₹/qtl)]
+			VAR r = [Freight Value]
+			VAR t = DATATABLE ( "o", INTEGER, "lo", INTEGER, "hi", INTEGER, "m", DOUBLE, { { 1, 0, 300, 1 }, { 2, 300, 700, 1.5 }, { 3, 700, 1200, 2.5 }, { 4, 1200, 1800, 4 }, { 5, 1800, 99999, 6 } } )
+			VAR seg = FILTER ( ADDCOLUMNS ( t, "@km", MAX ( 0, MIN ( d, [hi] ) - [lo] ) ), [@km] > 0 )
+			VAR gap = DIVIDE ( p + fr, hp ) - 1
+			RETURN
+			    IF (
+			        ISBLANK ( d ),
+			        BLANK (),
+			        s & " is " & FORMAT ( d, "#,0" ) & " km from " & h & ". Freight: "
+			            & CONCATENATEX ( seg, FORMAT ( [@km], "#,0" ) & " km at ₹" & FORMAT ( r * [m], "#,0" ), " + ", [o], ASC )
+			            & " per 100 km = ₹" & FORMAT ( fr, "#,0" ) & "/qtl. Landed cost: mandi ₹" & FORMAT ( p, "#,0" ) & " + freight ₹" & FORMAT ( fr, "#,0" )
+			            & " = ₹" & FORMAT ( p + fr, "#,0" ) & "/qtl, " & FORMAT ( ABS ( gap ), "0%" ) & IF ( gap < 0, " below", " above" ) & " the " & h & " price of ₹" & FORMAT ( hp, "#,0" ) & "/qtl."
+			    )
+		displayFolder: 9 Story text
+		lineageTag: 6667fb25-d8d5-406d-9de9-9a1d75071390
+
+	/// Alert tooltip: the hovered month, e.g. "Nov 2019"
+	measure 'Tooltip Month' =
+			VAR a = MIN ( dim_date[date] )
+			VAR b = MAX ( dim_date[date] )
+			RETURN IF ( FORMAT ( a, "yyyymm" ) = FORMAT ( b, "yyyymm" ), FORMAT ( a, "mmm yyyy" ), FORMAT ( a, "mmm yyyy" ) & " – " & FORMAT ( b, "mmm yyyy" ) )
+		displayFolder: 9 Story text
+		lineageTag: a08c216b-c34b-44f8-9600-e0caf70f1e61
 
 	column Measures
 		dataType: string

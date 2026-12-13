@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Freight, ₹/qtl per 100 km'"
+                  "Value": "'Assumed freight, ₹/qtl/100 km'"
                 }
               }
             },

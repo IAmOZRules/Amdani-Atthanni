@@ -33,6 +33,7 @@ The pages follow one argument: **problem, stakes, diagnosis, three levers, stres
 | 7 | July 2023 Case | Stress test | How would the levers have played out in the tomato crisis? | Only a response agreed in advance works |
 | 8 | Action Plan | The plan | What to do this month, and why each rule holds | |
 | A | Wider Impact | Appendix | What the same patterns mean for farmers and policymakers | |
+| B | Sourcing Method | Annex | How the best and backup sources are ranked, and how freight is charged | |
 
 ## The pages
 
@@ -68,6 +69,9 @@ This month's call for each vegetable (buy, hold, stock up or substitute), the pr
 ### A. Wider Impact (appendix)
 The same price patterns from the seller's side: the months mandi prices bottom out and peak, the highest-price markets, and when shocks cluster. Intended for farmer producer organisations and policymakers; it describes mandi prices only and makes no claims about farm income.
 
+### B. Sourcing Method (annex)
+Shows the working behind Where to Buy with one fixed example: onion, West Bengal kitchens, 2015-2025, freight ₹30/qtl per 100 km. It lists the five ranking steps, a table of every state with 1%+ of national supply (mandi price, distance, freight, landed cost) with the best, backup and home state tagged, and the freight bands: the base rate per 100 km up to 300 km, then 1.5x to 700 km, 2.5x to 1,200 km, 4x to 1,800 km and 6x beyond. A worked example adds up the freight band by band for the best source, and the strip gives the break-even freight rate above which buying locally wins. Linked from a button on Where to Buy.
+
 ### Hidden pages
 - **State Detail:** drill-through from the Where to Buy map (right-click a state). One state's price against the national average and its supply pattern by month.
 - **Alert tooltip:** a hover card with the alert details.
@@ -97,7 +101,7 @@ The same price patterns from the seller's side: the months mandi prices bottom o
 - **Prices and arrivals:** Agmarknet (Directorate of Marketing and Inspection), via CEDA, January 2015 to October 2025. About 270,000 daily state-level records.
 - **Inflation:** Consumer Price Index from the World Bank, used to convert prices to real terms.
 - **Map:** state boundaries for India in TopoJSON (`maps/india_states.json`).
-- **Event context:** news reports for the shock events named on Cost of Shocks (Bloomberg 2019, Emerald 2021, NBC 2023, Business Today 2024). Each event was checked against a spike in our own data.
+- **Event context:** news and government reports for the shock events named on Cost of Shocks (Bloomberg 2019; PIB 23 Oct 2020 and USDA FAS Sep 2020 for the 2020 onion rains and export ban; Emerald 2021; NBC 2023; Business Today 2024), stored in the `Source` column of `Shock Events`. Each event was checked against a spike in our own data.
 
 Cleaning was done before loading into Power BI: 194 price outliers removed with a 15-day rolling-median rule, 1,007 modal prices outside the min-max range corrected, 130 arrival outliers removed, and CEDA cross-checked against Agmarknet. Missing values are left blank, not imputed. The `data` folder holds the cleaned tables:
 

@@ -34,18 +34,26 @@ table 'Shock Events'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Source
+		dataType: string
+		lineageTag: 25fa2ae3-5bf6-495f-ab4e-af2eac831deb
+		summarizeBy: none
+		sourceColumn: [Source]
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Shock Events' = calculated
 		mode: import
 		source =
 				DATATABLE (
-					"Year", INTEGER, "Vegetable", STRING, "Event", STRING, "Short", STRING,
+					"Year", INTEGER, "Vegetable", STRING, "Event", STRING, "Short", STRING, "Source", STRING,
 					{
-						{ 2019, "Onion", "Excess monsoon rain damaged the kharif onion crop; exports banned in Sep 2019", "rain-damaged onion crop" },
-						{ 2020, "Onion", "The 2019 shortfall ran into Jan; heavy rain hit the kharif crop again; exports banned in Sep 2020", "rain-hit onion crop" },
-						{ 2020, "Potato", "Covid lockdown disrupted mandis and transport; potato stocks ran short by Nov", "Covid lockdown hit potato supply" },
-						{ 2023, "Tomato", "Heatwave, then heavy monsoon rain damaged tomato crops in key growing states", "heat and rain wrecked the tomato crop" },
-						{ 2024, "Onion", "Extreme heat and lower output kept onion supply tight from Jul", "extreme heat cut onion and potato output" },
-						{ 2024, "Potato", "Extreme heat and lower output kept potato supply tight from Apr", "extreme heat cut onion and potato output" }
+						{ 2019, "Onion", "Excess monsoon rain damaged the kharif onion crop; exports banned in Sep 2019", "rain-damaged onion crop", "Bloomberg, Oct 2019; PIB, 2019" },
+						{ 2020, "Onion", "The 2019 shortfall ran into Jan; heavy rain hit the kharif crop again; exports banned in Sep 2020", "rain-hit onion crop", "PIB, 23 Oct 2020 (heavy rain in onion districts; buffer release); USDA FAS, Sep 2020 (export ban of 14 Sep 2020)" },
+						{ 2020, "Potato", "Covid lockdown disrupted mandis and transport; potato stocks ran short by Nov", "Covid lockdown hit potato supply", "Emerald, Journal of Agribusiness in Developing and Emerging Economies, 2021 (JADEE-04-2021-0099)" },
+						{ 2023, "Tomato", "Heatwave, then heavy monsoon rain damaged tomato crops in key growing states", "heat and rain wrecked the tomato crop", "NBC News, Jul 2023" },
+						{ 2024, "Onion", "Extreme heat and lower output kept onion supply tight from Jul", "extreme heat cut onion and potato output", "Business Today, Jul 2024" },
+						{ 2024, "Potato", "Extreme heat and lower output kept potato supply tight from Apr", "extreme heat cut onion and potato output", "Business Today, Jul 2024" }
 					}
 				)
 

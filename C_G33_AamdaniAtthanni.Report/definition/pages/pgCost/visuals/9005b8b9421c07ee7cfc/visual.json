@@ -46,21 +46,8 @@
                 }
               },
               "queryRef": "dim_commodity.vegetable",
-              "nativeQueryRef": "vegetable"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "year"
-                }
-              },
-              "queryRef": "dim_date.year",
-              "nativeQueryRef": "year"
+              "nativeQueryRef": "vegetable",
+              "active": true
             },
             {
               "field": {
@@ -74,7 +61,23 @@
                 }
               },
               "queryRef": "dim_date.season",
-              "nativeQueryRef": "season"
+              "nativeQueryRef": "season",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "dim_date.year",
+              "nativeQueryRef": "year",
+              "active": false
             }
           ]
         },
@@ -99,6 +102,63 @@
         }
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "ExplainBy"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_commodity.vegetable"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_commodity"
+                    }
+                  },
+                  "Property": "vegetable"
+                }
+              }
+            ],
+            "isPinned": true,
+            "isLocked": true
+          },
+          {
+            "queryRefs": [
+              "dim_date.season"
+            ],
+            "isCollapsed": true,
+            "isPinned": true,
+            "isLocked": true
+          },
+          {
+            "queryRefs": [
+              "dim_date.year"
+            ],
+            "isCollapsed": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Onion'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
     "objects": {
       "tree": [
         {
@@ -107,6 +167,17 @@
               "expr": {
                 "Literal": {
                   "Value": "4L"
+                }
+              }
+            },
+            "accentColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F32'"
+                    }
+                  }
                 }
               }
             }
@@ -205,6 +276,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Decomposition tree of extra cost on shock days, by vegetable, year and season'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
