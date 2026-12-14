@@ -928,7 +928,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly price and supply vs normal for the season. Orange dots = AMBER alerts, pink bands = shock months. Supply (teal) drops as price (black) rises.'"
+                  "Value": "'Monthly price and supply vs normal · orange dots = AMBER alerts · pink bands = shock months'"
                 }
               }
             },

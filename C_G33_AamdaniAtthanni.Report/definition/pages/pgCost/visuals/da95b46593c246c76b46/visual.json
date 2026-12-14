@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Test storage (onion, potato): buy in one month, use later",
+                    "value": "Storage test (onion, potato)",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",

@@ -6,7 +6,7 @@
     "y": 690,
     "z": 22000,
     "height": 112,
-    "width": 414,
+    "width": 1260,
     "tabOrder": 24000
   },
   "visual": {
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: For 150 kitchens, shocks added ₹2.2 cr in 2024 (28% of TOP spend) and ₹2.0 cr in 2020.'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

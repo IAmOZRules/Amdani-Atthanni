@@ -1461,19 +1461,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Home Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_home_obs": {
 			      "Definition": {
@@ -1482,19 +1470,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Home Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.dear_season_reliability": {
 			      "Definition": {
@@ -1524,19 +1500,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt When Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_when_insight": {
 			      "Definition": {
@@ -1545,19 +1509,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt When Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_when_obs": {
 			      "Definition": {
@@ -1566,19 +1518,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt When Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_where_rec": {
 			      "Definition": {
@@ -1587,19 +1527,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Where Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_where_obs": {
 			      "Definition": {
@@ -1608,19 +1536,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Where Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_warn_insight": {
 			      "Definition": {
@@ -1629,19 +1545,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Warn Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_warn_obs": {
 			      "Definition": {
@@ -1650,19 +1554,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Warn Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_cost_rec": {
 			      "Definition": {
@@ -1671,19 +1563,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Cost Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_cost_insight": {
 			      "Definition": {
@@ -1692,19 +1572,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Cost Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_cost_obs": {
 			      "Definition": {
@@ -1713,19 +1581,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Cost Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.volatility_change": {
 			      "Definition": {
@@ -1755,19 +1611,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Trend Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_trend_insight": {
 			      "Definition": {
@@ -1776,19 +1620,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Trend Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_trend_obs": {
 			      "Definition": {
@@ -1797,19 +1629,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Trend Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_value_rec": {
 			      "Definition": {
@@ -1818,19 +1638,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Value Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_value_obs": {
 			      "Definition": {
@@ -1839,19 +1647,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Value Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.backup_source_state": {
 			      "Definition": {
@@ -2277,19 +2073,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Home Insight Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.months_in_band": {
 			      "Definition": {
@@ -2319,19 +2103,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Home Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "alert now": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_home_insight": {
 			      "Definition": {
@@ -2340,19 +2112,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Home Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "years with a shock": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_home_observation": {
 			      "Definition": {
@@ -2361,19 +2121,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Home Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "extra cost": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_when_action": {
 			      "Definition": {
@@ -2382,19 +2130,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key When Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "buy window": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_when_insight": {
 			      "Definition": {
@@ -2403,19 +2139,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key When Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "years the window held": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_when_observation": {
 			      "Definition": {
@@ -2424,19 +2148,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key When Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "peak vs low month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_where_insight_static": {
 			      "Definition": {
@@ -2445,19 +2157,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Where Insight Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_where_action": {
 			      "Definition": {
@@ -2466,19 +2166,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Where Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "primary source": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_where_insight": {
 			      "Definition": {
@@ -2487,19 +2175,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Where Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "saved per tonne": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_where_observation": {
 			      "Definition": {
@@ -2508,19 +2184,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Where Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "vs home state": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_warn_action_static": {
 			      "Definition": {
@@ -2529,19 +2193,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Warn Action Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_warn_action": {
 			      "Definition": {
@@ -2550,19 +2202,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Warn Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "typical time to act": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_warn_insight": {
 			      "Definition": {
@@ -2571,19 +2211,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Warn Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "odds vs normal": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_warn_observation": {
 			      "Definition": {
@@ -2592,19 +2220,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Warn Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "supply-price corr.": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_cost_action": {
 			      "Definition": {
@@ -2613,19 +2229,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Cost Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "per kitchen a day": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_cost_insight": {
 			      "Definition": {
@@ -2634,19 +2238,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Cost Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "years storing paid": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_cost_observation": {
 			      "Definition": {
@@ -2655,19 +2247,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Cost Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "extra cost": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_trend_action": {
 			      "Definition": {
@@ -2676,19 +2256,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Trend Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "on contract": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_trend_insight": {
 			      "Definition": {
@@ -2697,19 +2265,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Trend Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "real price change": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_trend_observation": {
 			      "Definition": {
@@ -2718,19 +2274,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Trend Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "peak vs low": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_case_action_static": {
 			      "Definition": {
@@ -2739,19 +2283,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Case Action Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_case_insight_static": {
 			      "Definition": {
@@ -2760,19 +2292,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Case Insight Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_case_observation_static": {
 			      "Definition": {
@@ -2781,19 +2301,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Case Observation Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_case_action": {
 			      "Definition": {
@@ -2802,19 +2310,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Case Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "months to cover": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_case_insight": {
 			      "Definition": {
@@ -2823,19 +2319,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Case Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "from warning to shock": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_case_observation": {
 			      "Definition": {
@@ -2844,19 +2328,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Case Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "one week later": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_desk_insight": {
 			      "Definition": {
@@ -2865,19 +2337,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Desk Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_desk_obs": {
 			      "Definition": {
@@ -2886,19 +2346,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Desk Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_desk_rec": {
 			      "Definition": {
@@ -2907,19 +2355,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Desk Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_desk_action": {
 			      "Definition": {
@@ -2928,19 +2364,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Desk Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "in a buying month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_desk_insight": {
 			      "Definition": {
@@ -2949,19 +2373,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Desk Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "peak vs low month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_desk_observation": {
 			      "Definition": {
@@ -2970,19 +2382,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Desk Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "cheaper than usual": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_value_insight_static": {
 			      "Definition": {
@@ -2991,19 +2391,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Value Insight Static"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_value_action": {
 			      "Definition": {
@@ -3012,19 +2400,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Value Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "peak-price month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_value_insight": {
 			      "Definition": {
@@ -3033,19 +2409,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Value Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "price swing": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_value_observation": {
 			      "Definition": {
@@ -3054,19 +2418,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Value Observation"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "highest-price market": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.year_from_txt": {
 			      "Definition": {
@@ -3575,19 +2927,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Method Rec"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RECOMMENDATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_method_insight": {
 			      "Definition": {
@@ -3596,19 +2936,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Method Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "INSIGHT": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.txt_method_obs": {
 			      "Definition": {
@@ -3617,19 +2945,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Txt Method Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "OBSERVATION": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_method_action": {
 			      "Definition": {
@@ -3638,19 +2954,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Method Action"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "break-even, per 100 km": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_method_insight": {
 			      "Definition": {
@@ -3659,19 +2963,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Method Insight"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "rate beyond 1,800 km": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.key_method_obs": {
 			      "Definition": {
@@ -3680,19 +2972,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Key Method Obs"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "best vs home price": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.band_multiplier_txt": {
 			      "Definition": {
@@ -4020,6 +3300,216 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Lowest": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_home_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Home Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_cost_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Cost Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_trend_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Trend Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_when_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt When Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_where_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Where Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_warn_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Warn Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_case_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Case Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_desk_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Desk Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_value_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Value Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.txt_method_takeaway": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Txt Method Takeaway"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TAKEAWAY": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

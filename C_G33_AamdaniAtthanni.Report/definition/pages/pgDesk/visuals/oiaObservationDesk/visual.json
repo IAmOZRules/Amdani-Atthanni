@@ -6,7 +6,7 @@
     "y": 690,
     "z": 4000,
     "height": 112,
-    "width": 414,
+    "width": 1260,
     "tabOrder": 4000
   },
   "visual": {
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Each vegetable has a cheap and a dear season that comes back in most years.'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

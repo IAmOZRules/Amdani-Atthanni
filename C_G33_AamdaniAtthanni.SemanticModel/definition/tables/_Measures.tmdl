@@ -1702,18 +1702,7 @@ table _Measures
 		lineageTag: d81e8be4-97fb-4dee-bf41-ca56da75454d
 
 	/// Home chart subtitle with the peak, low and average month
-	measure 'Txt Home Chart Sub' =
-			VAR t = ADDCOLUMNS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Avg Price (₹/qtl)] ) ), "@p", [Avg Price (₹/qtl)] )
-			VAR hi = TOPN ( 1, t, [@p], DESC )
-			VAR lo = TOPN ( 1, t, [@p], ASC )
-			VAR hiP = MAXX ( hi, [@p] )
-			VAR hiM = MAXX ( hi, dim_date[month_start] )
-			VAR loP = MAXX ( lo, [@p] )
-			VAR loM = MAXX ( lo, dim_date[month_start] )
-			VAR avgP = AVERAGEX ( t, [@p] )
-			RETURN
-			    "Peak " & FORMAT ( hiP, "₹#,0" ) & " (" & FORMAT ( hiM, "mmm yyyy" ) & "), low " & FORMAT ( loP, "₹#,0" ) & " (" & FORMAT ( loM, "mmm yyyy" )
-			        & "), average " & FORMAT ( avgP, "₹#,0" ) & "/qtl. Shaded = shock months. Normal starts 2018 (needs 3 years of history)."
+	measure 'Txt Home Chart Sub' = "Monthly average, ₹/qtl · shaded = shock months · normal starts 2018 (needs 3 years of history)"
 		displayFolder: 9 Story text
 		lineageTag: 0fe69bb9-bdbe-4460-9fc7-354af4a241c8
 
@@ -2131,8 +2120,8 @@ table _Measures
 
 	/// Action Plan evidence row: chapter 2 rule
 	measure 'Plan Budget Txt' =
-			"2 · BUDGET: add ₹" & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
-			    & " per kitchen a day to client prices to cover shocks."
+			"2 · BUDGET: ₹" & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
+			    & " per kitchen a day in client prices"
 		displayFolder: 9 Story text
 		lineageTag: a43e7baa-ed56-400d-9544-d5b78c2f31c8
 
@@ -2141,15 +2130,15 @@ table _Measures
 			VAR v = FILTER ( VALUES ( dim_commodity[vegetable] ), [Real Change 2022-24 vs 2015-17 %] > 0.1 || [Volatility 2022-24] > [Volatility 2015-17] * 1.1 )
 			VAR l = CONCATENATEX ( v, LOWER ( dim_commodity[vegetable] ), IF ( COUNTROWS ( v ) = 2, " and ", ", " ), dim_commodity[vegetable], ASC )
 			RETURN
-			    "3 · CONTRACTS: " & IF ( LEN ( l ) > 0, "fix the price on 30–40% of " & l & "; buy the rest at market price.", "buy at market price; contract only for the dear months." )
+			    "3 · CONTRACTS: " & IF ( LEN ( l ) > 0, "fix the price on 30–40% of " & l, "contract only for the dear months" )
 		displayFolder: 9 Story text
 		lineageTag: 714807d9-e93f-432e-8dda-7c5e90111cd9
 
 	/// Action Plan evidence row: chapter 4 rule
 	measure 'Plan Timing Txt' =
-			"4 · TIMING: buy onion to store in " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Onion" )
-			    & " and potato in " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Potato" )
-			    & "; sign tomato contracts in " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Tomato" ) & "."
+			"4 · TIMING: store onion " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Onion" )
+			    & ", potato " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Potato" )
+			    & "; contract tomato " & CALCULATE ( [Cheap Season], dim_commodity[vegetable] = "Tomato" )
 		displayFolder: 9 Story text
 		lineageTag: db92c693-6384-4f2b-933d-d939572930b5
 
@@ -2160,13 +2149,13 @@ table _Measures
 			VAR p = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Potato" )
 			VAR t = CALCULATE ( [Best Source (last 3 yrs)], dim_commodity[vegetable] = "Tomato" )
 			RETURN
-			    "5 · SOURCING for " & h & " kitchens: onion " & IF ( o = h, "local", "from " & o ) & ", potato " & IF ( p = h, "local", "from " & p )
-			        & ", tomato " & IF ( t = h, "local", "from " & t ) & "."
+			    "5 · SOURCING for " & h & ": onion " & IF ( o = h, "local", "from " & o ) & ", potato " & IF ( p = h, "local", "from " & p )
+			        & ", tomato " & IF ( t = h, "local", "from " & t )
 		displayFolder: 9 Story text
 		lineageTag: d8261bd5-62b7-4700-9ef8-75bc441bb01d
 
 	/// Action Plan evidence row: chapter 6 rule
-	measure 'Plan Signals Txt' = "6 · SIGNALS: act at AMBER, don't wait for RED. " & [Trigger Hits Of Txt] & " AMBER alerts led to a shock within 8 weeks."
+	measure 'Plan Signals Txt' = "6 · SIGNALS: act at AMBER; " & [Trigger Hits Of Txt] & " alerts led to a shock"
 		displayFolder: 9 Story text
 		lineageTag: 4f66603e-dc1a-4a04-9b0f-e8a5dd9a167e
 
@@ -2192,48 +2181,17 @@ table _Measures
 		lineageTag: 34f1f970-9a38-475b-973d-18beab55d61d
 
 	/// Annual price chart subtitle: real price range over the selected years and the sharpest one-year nominal rise.
-	measure 'Txt Trend Price Sub' =
-			VAR slope = [Trend Price Slope]
-			VAR swing = [Trend Price Swing]
-			VAR x = DIVIDE ( swing, slope )
-			RETURN
-			    "In a typical year the price moves ₹" & FORMAT ( swing, "#,0" ) & "/qtl"
-			        & IF ( slope > 0 && x < 20, ", about " & FORMAT ( x, "0" ) & "x its yearly rise", "" )
-			        & "." & IF ( MAX ( dim_date[year] ) = 2025, " 2025 is Jan–Oct.", "" )
+	measure 'Txt Trend Price Sub' = "Yearly average, ₹/qtl" & IF ( MAX ( dim_date[year] ) = 2025, " · 2025 is Jan–Oct", "" )
 		displayFolder: 9 Story text
 		lineageTag: 873880e4-d528-4cc4-8aba-4710305b3f42
 
 	/// Volatility chart subtitle: most and least volatile vegetable (average yearly CV) and each one's worst year.
-	measure 'Txt Trend Vol Sub' =
-			VAR t =
-			    ADDCOLUMNS (
-			        ALL ( dim_commodity[vegetable] ),
-			        "@n", CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), [Price Volatility (CV)] >= 0.5 ) ) ),
-			        "@y", CALCULATE ( CONCATENATEX ( FILTER ( VALUES ( dim_date[year] ), [Price Volatility (CV)] >= 0.5 ), dim_date[year], ", ", dim_date[year], ASC ) )
-			    )
-			RETURN
-			    "Red zone = swings of 50%+: "
-			        & CONCATENATEX (
-			            t,
-			            LOWER ( dim_commodity[vegetable] ) & " "
-			                & SWITCH ( TRUE (), [@n] + 0 = 0, "never", [@n] = 1, "once (" & [@y] & ")", [@n] & " times (" & [@y] & ")" ),
-			            ", ",
-			            [@n] + 0, DESC
-			        ) & ". Avg " & FORMAT ( [Trend Avg CV], "0%" ) & "."
+	measure 'Txt Trend Vol Sub' = "Swing within each year (coefficient of variation) · red zone = 50%+ · average " & FORMAT ( [Trend Avg CV], "0%" )
 		displayFolder: 9 Story text
 		lineageTag: 101f8d53-d6ed-4242-9d02-254167af1ae9
 
 	/// Shock-weeks chart subtitle: share of shock weeks in the two worst years and the vegetable with the most shock weeks.
-	measure 'Txt Trend Shock Sub' =
-			VAR yrs = ADDCOLUMNS ( VALUES ( dim_date[year] ), "@w", [Shock Weeks] )
-			VAR yf = FILTER ( yrs, NOT ISBLANK ( [@w] ) )
-			VAR tot = SUMX ( yf, [@w] )
-			RETURN
-			    IF (
-			        tot > 0,
-			        FORMAT ( tot, "0" ) & " shock weeks in " & MINX ( yf, dim_date[year] ) & "–" & MAXX ( yf, dim_date[year] ) & ", avg "
-			            & FORMAT ( DIVIDE ( tot, COUNTROWS ( yf ) ), "0" ) & " a year · red = 2x the average or more · hover for the news"
-			    )
+	measure 'Txt Trend Shock Sub' = "Weeks 50%+ above normal · red = 2x the yearly average or more · hover for the news"
 		displayFolder: 9 Story text
 		lineageTag: e94947f4-1685-45c9-a526-1fdf5c324987
 
@@ -2300,10 +2258,8 @@ table _Measures
 			VAR c0 = LOOKUPVALUE ( dim_cpi[cpi_2015_100], dim_cpi[year], y0 )
 			VAR c1 = LOOKUPVALUE ( dim_cpi[cpi_2015_100], dim_cpi[year], y1 )
 			VAR rate = IF ( y1 > y0, POWER ( DIVIDE ( c1, c0 ), 1 / ( y1 - y0 ) ) - 1 )
-			VAR r = [Trend Real Slope %]
 			RETURN
-			    "↘ The gap between grey and teal is general inflation, about " & FORMAT ( rate, "0%" ) & " a year. "
-			        & IF ( r > 0.02, [Veg Name] & " also rose faster than inflation.", [Veg Name] & " itself is not getting dearer." )
+			    "↘ The gap between grey and teal is inflation, about " & FORMAT ( rate, "0%" ) & " a year."
 		displayFolder: 9 Story text
 		lineageTag: dbbf91cf-cbd9-4819-be72-913386980c3c
 
@@ -2640,15 +2596,10 @@ table _Measures
 			VAR v = SELECTEDVALUE ( dim_commodity[vegetable], "Prices" )
 			VAR t =
 			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), NOT ISBLANK ( [Price vs Norm %] ) ) )
-			VAR a =
-			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), VAR p = [Price vs Norm %] RETURN p >= 0.2 && p < 0.5 ) ) + 0
-			VAR k =
-			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.5 ) ) + 0
-			VAR h = a + k
+			VAR h =
+			    COUNTROWS ( FILTER ( VALUES ( dim_date[month_start] ), [Price vs Norm %] >= 0.2 ) ) + 0
 			RETURN
-			    v & " cost 20%+ more than usual for the month in " & h & " of " & t & " months ("
-			        & FORMAT ( DIVIDE ( h, t ), "0%" ) & "): " & a & " AMBER, " & k & " shock. That is about "
-			        & FORMAT ( DIVIDE ( h, t ) * 12, "0" ) & " months a year."
+			    v & " ran 20%+ above normal in " & h & " of " & t & " months, about " & FORMAT ( DIVIDE ( h, t ) * 12, "0" ) & " a year."
 		displayFolder: 9 Story text
 		lineageTag: 53543aeb-0020-417e-94b4-829f53f89ded
 
@@ -2727,6 +2678,156 @@ table _Measures
 			    )
 		displayFolder: 9 Story text
 		lineageTag: f80d7f61-8c78-405a-90ff-f9e30d379d48
+
+	/// Takeaway strip, Price Pressure: shock years, then what the current alert means
+	measure 'Txt Home Takeaway' =
+			VAR y = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), [Shock Days] > 0 ) ) + 0
+			VAR n = COUNTROWS ( FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [Seasonal Norm Price] ) ) ) + 0
+			VAR a = [Status Alert]
+			RETURN
+			    "Shocks hit in " & y & " of " & n & " years, and fixed fees cannot rise to cover them. "
+			        & SWITCH (
+			            TRUE (),
+			            LEFT ( a, 3 ) = "RED", "Prices are in shock now, so use stored stock, substitute recipes and escalation clauses.",
+			            LEFT ( a, 5 ) = "AMBER", "Prices are rising now, so start the response agreed in advance.",
+			            "Prices are normal now, so buy to the Action Plan calendar."
+			        )
+		displayFolder: 9 Story text
+		lineageTag: 3191d094-8fa2-47b0-852f-868968a9786d
+
+	/// Takeaway strip, Cost of Shocks: buffer, then the storage result
+	measure 'Txt Cost Takeaway' =
+			"Build ₹" & FORMAT ( CALCULATE ( [Risk Buffer per Plate-Day (₹)], REMOVEFILTERS ( dim_commodity ) ), "0" )
+			    & " per kitchen a day into client prices. "
+			    & IF (
+			        SELECTEDVALUE ( dim_commodity[storable] ) = "No",
+			        "Tomato does not keep, so fixed-price contracts are the protection.",
+			        "Storing " & [Veg Lower] & " from " & FORMAT ( DATE ( 2000, [Buy Month No], 1 ), "mmm" ) & " to "
+			            & FORMAT ( DATE ( 2000, [Use Month No], 1 ), "mmm" ) & " paid off in " & ( [Years Storage Paid Off] + 0 )
+			            & " of " & [Years Tested] & " years."
+			    )
+		displayFolder: 9 Story text
+		lineageTag: 0ddd85e5-e6b1-4d52-8929-9b7acb17324c
+
+	/// Takeaway strip, Risk Trend: real price and swings vs 2015-17, then the contract rule
+	measure 'Txt Trend Takeaway' =
+			VAR r = [Real Change 2022-24 vs 2015-17 %]
+			VAR c1 = [Volatility 2015-17]
+			VAR c2 = [Volatility 2022-24]
+			VAR up = c2 > c1 * 1.1
+			VAR down = c2 < c1 * 0.9
+			VAR v = [Veg Lower]
+			VAR lvl = SWITCH ( TRUE (), r > 0.1, " costs more than", r < -0.1, " costs less than", " costs about the same as" )
+			VAR sw = SWITCH ( TRUE (), up, "swings more", down, "swings less", "swings about as much" )
+			VAR act =
+			    IF (
+			        r > 0.1 || up,
+			        "Move 30–40% of " & v & " volume to fixed-price or farmer-group (FPO) contracts.",
+			        "Keep buying base volume at market price and contract only for the dear season."
+			    )
+			RETURN
+			    "After inflation " & v & lvl & " in 2015–17 and " & sw & ". " & act
+		displayFolder: 9 Story text
+		lineageTag: 05f11bdb-348e-4673-9823-42c9f6e32ca6
+
+	/// Takeaway strip, When to Buy: what to do in the cheap season, and how often it held
+	measure 'Txt When Takeaway' =
+			VAR h = [Cheap Season Hits]
+			VAR n = [Cheap Season Years]
+			RETURN
+			    IF (
+			        SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
+			        "Build " & [Veg Lower] & " stock in " & [Cheap Season] & " to cover the " & [Dear Season] & " peak.",
+			        "Lock fixed-price " & [Veg Lower] & " contracts in " & [Cheap Season] & " to cover the " & [Dear Season] & " peak."
+			    )
+			        & " The cheapest month fell in that window in " & h & " of " & n & " years."
+		displayFolder: 9 Story text
+		lineageTag: bac34573-1713-49b1-8b36-e994f104e312
+
+	/// Takeaway strip, Where to Buy: best and backup source on landed cost
+	measure 'Txt Where Takeaway' =
+			"Buy " & [Veg Lower] & " from " & [Best Source State] & " and qualify " & [Backup Source State]
+			    & " as a second supplier. Compare states on landed cost, after freight."
+		displayFolder: 9 Story text
+		lineageTag: 42b52a8c-bbc4-4b8b-8e39-9ced6dfaba86
+
+	/// Takeaway strip, Early Warning: time to act after AMBER, odds, and the response
+	measure 'Txt Warn Takeaway' =
+			VAR w = [Median Warning Weeks]
+			VAR t = FORMAT ( w, "0" ) & IF ( w = 1, " week", " weeks" )
+			VAR resp =
+			    IF (
+			        SELECTEDVALUE ( dim_commodity[vegetable] ) = "Tomato",
+			        "Draw on contracts and switch recipes.",
+			        "Draw on contracts, use stored stock and switch recipes."
+			    )
+			RETURN
+			    "After an AMBER alert you have about " & t & ", and a shock is " & FORMAT ( [Trigger Odds Multiplier], "0.0" )
+			        & "x as likely as in a normal week. " & resp
+		displayFolder: 9 Story text
+		lineageTag: 588e1332-4eb0-4b71-89c1-5b4191406abf
+
+	/// Takeaway strip, July 2023 Case (fixed case study)
+	measure 'Txt Case Takeaway' = "Tomato went from warning to shock in one week, too short to negotiate. Contract tomato cover for July and August and have substitute recipes ready by June."
+		displayFolder: 9 Story text
+		lineageTag: 08666381-840e-4746-9042-4f04e206e576
+
+	/// Takeaway strip, Action Plan: this month's action per vegetable
+	measure 'Txt Desk Takeaway' =
+			VAR t = ADDCOLUMNS ( ALL ( dim_commodity[vegetable] ), "@act", [Action This Month] )
+			VAR acts = DISTINCT ( SELECTCOLUMNS ( t, "@a", [@act] ) )
+			VAR txt =
+			    CONCATENATEX (
+			        acts,
+			        VAR a = [@a]
+			        VAR l = CONCATENATEX ( FILTER ( t, [@act] = a ), LOWER ( dim_commodity[vegetable] ), " and ", dim_commodity[vegetable], ASC )
+			        RETURN
+			            SWITCH (
+			                a,
+			                "BUY + STORE", "buy extra " & l & " to store",
+			                "LOCK CONTRACT", "lock " & l & " contracts",
+			                "BUY SPOT", "buy " & l & " as needed",
+			                "USE STOCK", "use stored " & l,
+			                "SUBSTITUTE", "switch " & l & " dishes to substitutes",
+			                l & " " & LOWER ( a )
+			            ),
+			        "; ",
+			        [@a], ASC
+			    )
+			RETURN
+			    "For " & FORMAT ( [Status Date], "mmm yyyy" ) & ", " & txt & ". Check prices again every week."
+		displayFolder: 9 Story text
+		lineageTag: 65522a0e-cfb6-481c-bb27-b393153fb802
+
+	/// Takeaway strip, Wider Impact: what farmers and government can do
+	measure 'Txt Value Takeaway' =
+			IF (
+			    SELECTEDVALUE ( dim_commodity[storable] ) = "Yes",
+			    "Farmer groups (FPOs) can store " & [Veg Lower] & " for a " & [Costliest Month]
+			        & " sale when the price swing beats storage cost. Government can release buffer stock at AMBER, before the spike.",
+			    "Farmer groups (FPOs) can pre-sell " & [Veg Lower] & " on fixed-price contracts before the " & [Costliest Month] & " peak."
+			)
+		displayFolder: 9 Story text
+		lineageTag: 646a1f5c-9ee1-42a7-a10b-cc07e7b4c550
+
+	/// Takeaway strip, Sourcing Method: landed saving and freight break-even
+	measure 'Txt Method Takeaway' =
+			VAR h = [Home Resolved]
+			VAR b = [Best Source State]
+			VAR x = [Breakeven Freight (₹/qtl per 100 km)]
+			RETURN
+			    IF (
+			        b = h,
+			        "Buying in " & h & " is cheapest once freight is added. Keep " & [Backup Source State] & " as the backup.",
+			        b & " " & [Veg Lower] & " lands " & FORMAT ( -[Best Source Saving %], "0%" ) & " below the " & h & " price after freight"
+			            & IF (
+			                ISBLANK ( x ),
+			                ".",
+			                " and stays cheaper while freight is under ₹" & FORMAT ( x, "#,0" ) & "/qtl per 100 km. Check quotes against that rate."
+			            )
+			    )
+		displayFolder: 9 Story text
+		lineageTag: e0c747b1-eccc-47ce-b3c7-1adbed316d3f
 
 	column Measures
 		dataType: string

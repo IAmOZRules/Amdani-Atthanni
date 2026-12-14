@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "     Each rule comes from one chapter of the story. Click a rule to see its evidence.",
+                    "value": "     Click a rule to see the chapter behind it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

@@ -6,7 +6,7 @@
     "y": 690,
     "z": 16000,
     "height": 112,
-    "width": 414,
+    "width": 1260,
     "tabOrder": 16000
   },
   "visual": {
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Onion mandi prices run at 0.65x the annual average in Apr–May and 1.45x in November.'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

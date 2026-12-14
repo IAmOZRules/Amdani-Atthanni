@@ -150,16 +150,6 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynWhereAction",
-      "target": "yrFromWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWhereAction",
-      "target": "yrToWhere",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynWhereHeader",
       "target": "yrFromWhere",
       "type": "NoFilter"
@@ -170,52 +160,12 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynWhereInsight",
-      "target": "yrFromWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWhereInsight",
-      "target": "yrToWhere",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynWhereObservation",
       "target": "yrFromWhere",
       "type": "NoFilter"
     },
     {
       "source": "dynWhereObservation",
-      "target": "yrToWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhereAction",
-      "target": "yrFromWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhereAction",
-      "target": "yrToWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhereInsight",
-      "target": "yrFromWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhereInsight",
-      "target": "yrToWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhereObservation",
-      "target": "yrFromWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhereObservation",
       "target": "yrToWhere",
       "type": "NoFilter"
     },
@@ -291,47 +241,12 @@
     },
     {
       "source": "4877a30f1d6e43cdaef2",
-      "target": "dynWhereAction",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
       "target": "dynWhereHeader",
       "type": "NoFilter"
     },
     {
       "source": "4877a30f1d6e43cdaef2",
-      "target": "dynWhereInsight",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
       "target": "dynWhereObservation",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
-      "target": "keyWhereAction",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
-      "target": "keyWhereInsight",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
-      "target": "keyWhereObservation",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
-      "target": "oiaActionWhere",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4877a30f1d6e43cdaef2",
-      "target": "oiaInsightWhere",
       "type": "NoFilter"
     },
     {

@@ -6,7 +6,7 @@
     "y": 690,
     "z": 17000,
     "height": 112,
-    "width": 414,
+    "width": 1260,
     "tabOrder": 17000
   },
   "visual": {
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Producing-state mandis run 20–45% below the national average. East and South cost most.'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

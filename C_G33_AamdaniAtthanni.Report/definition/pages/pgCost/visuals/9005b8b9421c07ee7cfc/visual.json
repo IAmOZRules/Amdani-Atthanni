@@ -244,7 +244,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All three vegetables. Click + on a bar to split it by vegetable, year or season.'"
+                  "Value": "'All three vegetables · click + to split by vegetable, year or season'"
                 }
               }
             },

@@ -115,18 +115,6 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prices were below normal and supply was plentiful. Nothing to do yet.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#1D1D1D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",

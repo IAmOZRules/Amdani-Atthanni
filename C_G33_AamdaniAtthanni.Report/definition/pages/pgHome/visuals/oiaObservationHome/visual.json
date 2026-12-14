@@ -6,7 +6,7 @@
     "y": 690,
     "z": 12000,
     "height": 112,
-    "width": 414,
+    "width": 1260,
     "tabOrder": 12000
   },
   "visual": {
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Every year since 2018, at least one of the three went 50%+ above its normal price.'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

@@ -358,7 +358,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'This month: the calendar action, changed if the price is 20%+ above or 15%+ below normal · Next month: the usual action · Buy from: cheapest state after freight, last 3 years'"
+                  "Value": "'This month''s action changes when the price is 20%+ above or 15%+ below normal · buy from the cheapest state after freight, last 3 years'"
                 }
               }
             },

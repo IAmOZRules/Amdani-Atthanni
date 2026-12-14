@@ -162,32 +162,12 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynWhenAction",
-      "target": "yrFromWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWhenAction",
-      "target": "yrToWhen",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynWhenHeader",
       "target": "yrFromWhen",
       "type": "NoFilter"
     },
     {
       "source": "dynWhenHeader",
-      "target": "yrToWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWhenInsight",
-      "target": "yrFromWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWhenInsight",
       "target": "yrToWhen",
       "type": "NoFilter"
     },
@@ -208,36 +188,6 @@
     },
     {
       "source": "ede7fc23abbb35a94dc6",
-      "target": "yrToWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhenAction",
-      "target": "yrFromWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhenAction",
-      "target": "yrToWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhenInsight",
-      "target": "yrFromWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhenInsight",
-      "target": "yrToWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhenObservation",
-      "target": "yrFromWhen",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWhenObservation",
       "target": "yrToWhen",
       "type": "NoFilter"
     }

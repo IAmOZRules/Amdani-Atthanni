@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "dynWarnObservation",
   "position": {
-    "x": 325.72672973780391,
-    "y": 689.3895043045087,
+    "x": 186,
+    "y": 700,
     "z": 15000,
-    "height": 112.49999500984391,
-    "width": 249.85464008000218,
+    "height": 94,
+    "width": 1228,
     "tabOrder": 14000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Txt Warn Obs"
+                  "Property": "Txt Warn Takeaway"
                 }
               },
-              "queryRef": "_Measures.Txt Warn Obs",
-              "nativeQueryRef": "Txt Warn Obs",
-              "displayName": "OBSERVATION"
+              "queryRef": "_Measures.Txt Warn Takeaway",
+              "nativeQueryRef": "Txt Warn Takeaway",
+              "displayName": "TAKEAWAY"
             }
           ]
         }
@@ -141,14 +141,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "15D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -213,13 +213,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "240D"
+                  "Value": "1220D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Txt Warn Obs"
+            "metadata": "_Measures.Txt Warn Takeaway"
           }
         }
       ],
@@ -343,7 +343,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

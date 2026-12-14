@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average across the selected years · 1.00 = the year''s average price · green = cheap months, red = dear'"
+                  "Value": "'Average of the selected years · 1.00 = the year''s average · green = cheap, red = dear'"
                 }
               }
             },

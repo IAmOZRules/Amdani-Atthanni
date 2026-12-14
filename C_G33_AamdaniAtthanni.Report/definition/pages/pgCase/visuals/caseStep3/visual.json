@@ -115,18 +115,6 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prices more than doubled in a week. It is too late to negotiate new terms.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#1D1D1D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",

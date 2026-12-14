@@ -130,16 +130,6 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynWarnAction",
-      "target": "yrFromWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWarnAction",
-      "target": "yrToWarn",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynWarnHeader",
       "target": "yrFromWarn",
       "type": "NoFilter"
@@ -150,52 +140,12 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynWarnInsight",
-      "target": "yrFromWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynWarnInsight",
-      "target": "yrToWarn",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynWarnObservation",
       "target": "yrFromWarn",
       "type": "NoFilter"
     },
     {
       "source": "dynWarnObservation",
-      "target": "yrToWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWarnAction",
-      "target": "yrFromWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWarnAction",
-      "target": "yrToWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWarnInsight",
-      "target": "yrFromWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWarnInsight",
-      "target": "yrToWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWarnObservation",
-      "target": "yrFromWarn",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyWarnObservation",
       "target": "yrToWarn",
       "type": "NoFilter"
     }

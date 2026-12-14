@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "dynValueObservation",
   "position": {
-    "x": 352,
-    "y": 696,
+    "x": 186,
+    "y": 700,
     "z": 21000,
-    "height": 102,
-    "width": 224,
+    "height": 94,
+    "width": 1228,
     "tabOrder": 21000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Txt Value Obs"
+                  "Property": "Txt Value Takeaway"
                 }
               },
-              "queryRef": "_Measures.Txt Value Obs",
-              "nativeQueryRef": "Txt Value Obs",
-              "displayName": "OBSERVATION"
+              "queryRef": "_Measures.Txt Value Takeaway",
+              "nativeQueryRef": "Txt Value Takeaway",
+              "displayName": "TAKEAWAY"
             }
           ]
         }
@@ -141,14 +141,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "15D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -213,13 +213,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "214D"
+                  "Value": "1220D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Txt Value Obs"
+            "metadata": "_Measures.Txt Value Takeaway"
           }
         }
       ],
@@ -343,7 +343,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

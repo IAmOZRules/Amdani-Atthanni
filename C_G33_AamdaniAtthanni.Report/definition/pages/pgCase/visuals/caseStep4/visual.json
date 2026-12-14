@@ -115,18 +115,6 @@
               {
                 "textRuns": [
                   {
-                    "value": "Wholesale tomato peaked at about ₹108/kg.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#1D1D1D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",

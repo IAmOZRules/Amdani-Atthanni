@@ -1,6 +1,6 @@
 # Rework proposal: less text, more dashboard
 
-**Status:** proposal, not started. The report as committed (`93c6406`) is the fallback.
+**Status:** done 14 Dec with option A and all the cuts in 3.3. The Takeaway lines were reworded in plain language; the final text is in the `Txt <Page> Takeaway` measures. The storage assumption stayed on the Cost of Shocks banner because the report has no Data Notes page.
 **Trigger:** team feedback that the report reads like a document turned into Power BI: too much text, and the same point repeated in the headline, the chart subtitle and three boxes at the bottom.
 **Goal:** a reader gets the main point of each page in 5–10 seconds, and the analysis stays as it is.
 

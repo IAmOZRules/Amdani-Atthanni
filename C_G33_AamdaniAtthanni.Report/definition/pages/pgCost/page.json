@@ -230,32 +230,12 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynCostAction",
-      "target": "yrFromCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynCostAction",
-      "target": "yrToCost",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynCostHeader",
       "target": "yrFromCost",
       "type": "NoFilter"
     },
     {
       "source": "dynCostHeader",
-      "target": "yrToCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynCostInsight",
-      "target": "yrFromCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynCostInsight",
       "target": "yrToCost",
       "type": "NoFilter"
     },
@@ -286,36 +266,6 @@
     },
     {
       "source": "fa7ee7947f565d6e5156",
-      "target": "yrToCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyCostAction",
-      "target": "yrFromCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyCostAction",
-      "target": "yrToCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyCostInsight",
-      "target": "yrFromCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyCostInsight",
-      "target": "yrToCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyCostObservation",
-      "target": "yrFromCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyCostObservation",
       "target": "yrToCost",
       "type": "NoFilter"
     }

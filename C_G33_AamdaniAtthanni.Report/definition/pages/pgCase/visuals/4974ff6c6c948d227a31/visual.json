@@ -322,7 +322,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price crossed AMBER on 26 Jun and RED a week later. It peaked at 4.6x normal on 7 Aug, was back to normal by 11 Sep, then fell to half of normal.'"
+                  "Value": "'Weekly price, ₹/qtl · dashed lines = AMBER (+20%) and RED (+50%)'"
                 }
               }
             },

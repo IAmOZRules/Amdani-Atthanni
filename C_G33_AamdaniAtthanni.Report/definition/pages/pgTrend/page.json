@@ -145,16 +145,6 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynTrendAction",
-      "target": "yrFromTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynTrendAction",
-      "target": "yrToTrend",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynTrendHeader",
       "target": "yrFromTrend",
       "type": "NoFilter"
@@ -165,52 +155,12 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynTrendInsight",
-      "target": "yrFromTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynTrendInsight",
-      "target": "yrToTrend",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynTrendObservation",
       "target": "yrFromTrend",
       "type": "NoFilter"
     },
     {
       "source": "dynTrendObservation",
-      "target": "yrToTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyTrendAction",
-      "target": "yrFromTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyTrendAction",
-      "target": "yrToTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyTrendInsight",
-      "target": "yrFromTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyTrendInsight",
-      "target": "yrToTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyTrendObservation",
-      "target": "yrFromTrend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyTrendObservation",
       "target": "yrToTrend",
       "type": "NoFilter"
     }

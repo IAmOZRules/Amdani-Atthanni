@@ -130,32 +130,12 @@
       "type": "NoFilter"
     },
     {
-      "source": "dynHomeAction",
-      "target": "yrFromHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynHomeAction",
-      "target": "yrToHome",
-      "type": "NoFilter"
-    },
-    {
       "source": "dynHomeHeader",
       "target": "yrFromHome",
       "type": "NoFilter"
     },
     {
       "source": "dynHomeHeader",
-      "target": "yrToHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynHomeInsight",
-      "target": "yrFromHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dynHomeInsight",
       "target": "yrToHome",
       "type": "NoFilter"
     },
@@ -176,36 +156,6 @@
     },
     {
       "source": "homeHistogram",
-      "target": "yrToHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyHomeAction",
-      "target": "yrFromHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyHomeAction",
-      "target": "yrToHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyHomeInsight",
-      "target": "yrFromHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyHomeInsight",
-      "target": "yrToHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyHomeObservation",
-      "target": "yrFromHome",
-      "type": "NoFilter"
-    },
-    {
-      "source": "keyHomeObservation",
       "target": "yrToHome",
       "type": "NoFilter"
     }

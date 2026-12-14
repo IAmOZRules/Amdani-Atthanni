@@ -6,7 +6,7 @@
     "y": 690,
     "z": 12000,
     "height": 112,
-    "width": 414,
+    "width": 1260,
     "tabOrder": 11000
   },
   "visual": {
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observation: Supply and price move in the same week. Supply data confirms a shock but gives no early warning.'"
+                  "Value": "'Takeaway'"
                 }
               }
             }

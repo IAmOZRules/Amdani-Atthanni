@@ -115,18 +115,6 @@
               {
                 "textRuns": [
                   {
-                    "value": "Price crossed the 20% warning line. This is the moment to act.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#1D1D1D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",

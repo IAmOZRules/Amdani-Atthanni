@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Supply fell for seven weeks before the warning, hit its low (-62%) in the peak price week, and recovered from 4 Sep.'"
+                  "Value": "'Weekly supply vs normal · teal = above normal, amber = up to 20% below, red = further below'"
                 }
               }
             },
