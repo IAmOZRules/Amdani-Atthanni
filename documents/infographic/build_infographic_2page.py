@@ -256,6 +256,14 @@ table.t td {{ padding: 3px 5px; border-bottom: 1px solid #ECE7E0; vertical-align
 .split {{ display: flex; height: 22px; border-radius: 5px; overflow: hidden; font-size: 11px; font-weight: 700;
           margin-top: 2px; }}
 .split div {{ display: flex; align-items: center; justify-content: center; }}
+.bgrid {{ display: grid; grid-template-columns: 1.12fr 1.2fr 1fr 1fr .9fr; gap: 0 11px; margin-top: 6px; }}
+.bcol:last-child {{ border-left: none !important; padding-left: 0 !important; }}
+.bcol + .bcol {{ border-left: 1px solid #ECE7E0; padding-left: 12px; }}
+.bh {{ font-size: 13px; font-weight: 700; color: {NAVY}; margin-bottom: 4px; }}
+.ms {{ font-size: 11px; line-height: 1.3; margin-bottom: 3px; }}
+.cl {{ display: flex; gap: 6px; font-size: 11px; line-height: 1.3; margin-bottom: 2px; }}
+.cl b {{ width: 36px; flex: none; text-align: right; }}
+.ms b, .cl b {{ color: {NAVY}; }}
 .foot {{ font-size: 10px; color: {GREY}; line-height: 1.4; padding: 0 6px; }}
 .rules {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }}
 .rulec {{ background: #fff; border-radius: 14px; padding: 0 13px 13px; display: flex; flex-direction: column;
@@ -267,18 +275,18 @@ table.t td {{ padding: 3px 5px; border-bottom: 1px solid #ECE7E0; vertical-align
 .rulec .b b, .rulec .o b {{ color: {INK}; }}
 table.cal {{ border-collapse: separate; border-spacing: 3px; width: 100%; margin-top: 6px; table-layout: fixed; }}
 table.cal th {{ font-size: 12px; font-weight: 700; background: #EFEBE5; border-radius: 4px; padding: 5px 0; }}
-table.cal td {{ font-size: 10px; font-weight: 600; text-align: center; height: 58px; border-radius: 4px;
+table.cal td {{ font-size: 10px; font-weight: 600; text-align: center; height: 44px; border-radius: 4px;
                line-height: 1.15; }}
 table.cal td.v {{ font-size: 13px; font-weight: 700; text-align: left; padding-left: 4px; }}
-.list .it {{ display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid #ECE7E0; font-size: 13.5px;
+.list .it {{ display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid #ECE7E0; font-size: 13.5px;
              line-height: 1.38; }}
 .list .it:last-child {{ border-bottom: 0; }}
 .list .it b {{ color: {NAVY}; flex: none; width: 108px; }}
-.para {{ font-size: 13.5px; line-height: 1.45; padding: 10px 0; border-bottom: 1px solid #ECE7E0; }}
+.para {{ font-size: 13px; line-height: 1.4; padding: 5px 0; border-bottom: 1px solid #ECE7E0; }}
 .para:last-child {{ border-bottom: 0; }}
 .para b {{ color: {NAVY}; }}
 .lims {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 4px; }}
-.lims div {{ font-size: 13px; line-height: 1.4; padding: 10px 0; border-bottom: 1px solid #ECE7E0; }}
+.lims div {{ font-size: 12.5px; line-height: 1.35; padding: 4px 0; border-bottom: 1px solid #ECE7E0; }}
 """
 
 
@@ -349,19 +357,19 @@ def page1():
 
   <div class="card">
     <div class="lab">Data and preparation</div>
-    <div class="ttl">282,578 daily mandi records, cleaned and modelled</div>
+    <div class="ttl">282,579 daily mandi records, cleaned and modelled <span style="font-size:12px;font-weight:400;color:#71716F">(full method on page 2)</span></div>
     <div class="steps">
       <div class="step"><div class="h">Source</div><div class="n">2015–2025</div>
         <div class="d">Agmarknet daily prices and arrivals in 31 states and UTs, via CEDA (Ashoka University)</div></div>
       <div class="chev">›</div>
       <div class="step"><div class="h">Clean</div><div class="n">1,331 rows</div>
-        <div class="d">194 price and 130 arrival outliers removed; 1,007 prices outside the day's range corrected</div></div>
+        <div class="d">194 price and 130 arrival outliers blanked; 1,007 prices fixed; gaps never filled</div></div>
       <div class="chev">›</div>
       <div class="step"><div class="h">Verify</div><div class="n">0.82–0.94</div>
         <div class="d">correlation with prices on agmarknet.gov.in, 2021–25</div></div>
       <div class="chev">›</div>
       <div class="step" style="flex:1.45"><div class="h">Model</div><div class="n">vs a 3-year normal</div>
-        <div class="d">same month, previous 3 years. AMBER = 20% above, shock (RED) = 50% above. Inflation: World Bank CPI</div></div>
+        <div class="d">same month, previous 3 years. AMBER = 20% above, shock (RED) = 50% above. Inflation: World Bank CPI (FP.CPI.TOTL)</div></div>
     </div>
   </div>
 
@@ -567,12 +575,53 @@ def page2():
   </div>
 
   <div class="card">
+    <div class="lab">How the numbers were built</div>
+    <div class="bgrid">
+      <div class="bcol">
+        <div class="bh">1 · Sources</div>
+        <div class="ms"><b>Prices, arrivals:</b> Agmarknet (DMI) via CEDA, Ashoka University; daily, Jan 2015 to
+        Oct 2025, All-India and 31 states; <b>282,579</b> records; matches agmarknet.gov.in (r 0.82–0.94)</div>
+        <div class="ms"><b>CPI:</b> World Bank API, FP.CPI.TOTL (India, all items, annual), rebased 2015 = 100</div>
+      </div>
+      <div class="bcol">
+        <div class="bh">2 · Cleaning (Python)</div>
+        <div class="cl"><b>194</b><span>price outliers blanked (over 3x or under 1/3 of 15-day median)</span></div>
+        <div class="cl"><b>1,007</b><span>modal prices clipped to the day's min–max</span></div>
+        <div class="cl"><b>130</b><span>arrival outliers blanked (over 10x median)</span></div>
+        <div class="cl"><b>346</b><span>broken arrivals blanked and flagged</span></div>
+        <div class="ms"><b>1,331</b> rows fixed; gaps never filled, no rows dropped</div>
+      </div>
+      <div class="bcol">
+        <div class="bh">3 · Model (Power BI)</div>
+        <div class="ms"><b>Star schema:</b> 3 fact tables (national, state, weekly) and 4 dimensions</div>
+        <div class="ms"><b>Key dimensions:</b> date and season, vegetable, state, week</div>
+        <div class="ms"><b>Built:</b> days rolled up to weeks; shock runs as DAX columns; CPI matched by year</div>
+      </div>
+      <div class="bcol">
+        <div class="bh">4 · Key measures</div>
+        <div class="ms"><b>Seasonal Norm:</b> same month, past 3 years</div>
+        <div class="ms"><b>Price vs Norm:</b> AMBER +20%, RED +50%</div>
+        <div class="ms"><b>Extra Cost:</b> (price − norm) × kg × kitchens</div>
+        <div class="ms"><b>Seasonal Index:</b> month ÷ yearly average</div>
+        <div class="ms"><b>Hit Rate:</b> AMBER weeks reaching RED in 8 weeks</div>
+      </div>
+      <div class="bcol">
+        <div class="bh" style="visibility:hidden">.</div>
+        <div class="ms"><b>Landed Price:</b> price + freight by distance</div>
+        <div class="ms"><b>Real Price:</b> price × 100 ÷ CPI</div>
+        <div class="ms"><b>Volatility:</b> std. dev. ÷ mean</div>
+        <div class="ms"><b>Weekly normal:</b> same week, up to 3 past years</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
     <div class="lab">Assumptions and limits</div>
     <div class="lims">{''.join(f'<div>{escape(x)}</div>' for x in lims)}</div>
   </div>
 
   <div class="foot" style="margin-top:auto">Sources: Agmarknet (DMI) via CEDA, Ashoka University; agmarknet.gov.in;
-  World Bank CPI. Events: Bloomberg (Oct 2019), PIB (Oct 2020), USDA FAS (Sep 2020), NBC (Jul 2023), Business Today
+  World Bank CPI (FP.CPI.TOTL, via the World Bank API). Events: Bloomberg (Oct 2019), PIB (Oct 2020), USDA FAS (Sep 2020), NBC (Jul 2023), Business Today
   (Jul 2024). Interactive report: C_G33_AamdaniAtthanni_PBIX.pbix</div>
 </div>
 </section>"""
