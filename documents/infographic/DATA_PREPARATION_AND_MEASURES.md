@@ -2,13 +2,19 @@
 
 Written 14 Dec 2026 for the infographic. The facts here come from the project files, the cleaned and raw CSVs, and the final Power BI project in the team's GitHub repo (`IAmOZRules/Amdani-Atthanni`, checked at commit `93c6406`, 13 Dec 2026 7:13 PM IST, "Two-page infographic: prompts, build script and PDF"; that commit changed only the infographic files, so the data and model are the same as in `44c83af`). Every count in sections 2 and 3 was checked again on 14 Dec by comparing `raw_state_daily.csv` with the cleaned files. Items marked **⚠ Not documented** or **⚠ Check** are the gaps in the record.
 
+**Corrected 14 Dec** after a second check against the CSVs and the model in the repo:
+- The record count is **282,579**, not 282,578. 11,845 + 270,734 = 282,579; the old total was an addition error.
+- The min/max swap (171 rows) is **not** in the submitted data, so it no longer appears as done in sections 1 and 3.
+- The 346 blanked arrival values **are** in the submitted data. Section 8 said otherwise.
+- The raw extract and the 194 / 1,007 / 130 / 346 counts can't be re-checked from the repo, because the raw file and the cleaning script aren't in it. They are kept as recorded.
+
 ---
 
 ## 1. One-paragraph version for the infographic
 
-> **Data:** 282,578 daily mandi records for tomato, onion and potato (1 Jan 2015 to 30 Oct 2025, All-India plus 31 states/UTs). Source: Agmarknet (Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare), accessed through CEDA, Ashoka University, and cross-checked against agmarknet.gov.in (correlation 0.91 tomato, 0.82 onion, 0.94 potato). Inflation: World Bank consumer price index for India (2010 = 100, indicator FP.CPI.TOTL).
-> **Cleaning (in Python, before Power BI):** 194 price outliers removed (more than 3× or less than ⅓ of the 15-day rolling median). 1,007 modal prices clipped into the min–max range. 171 inverted min/max pairs swapped. 130 arrival outliers removed (more than 10× the 15-day median). 346 broken arrival values blanked for Jun–Jul 2024 and 1–14 Dec 2023, and those months flagged. Missing values were left blank, never filled in. No rows were dropped.
-> **Model:** a star schema with 3 fact tables (national daily, state daily, weekly signal) and 4 dimensions (date, vegetable, state, CPI). Key rules: the seasonal norm is the same month over the previous 3 years; AMBER is 20% above the norm; RED (a shock) is 50% above the norm.
+> **Data:** 282,579 daily mandi records for tomato, onion and potato (1 Jan 2015 to 30 Oct 2025, All-India plus 31 states/UTs). Source: Agmarknet (Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare), accessed through CEDA, Ashoka University, and cross-checked against agmarknet.gov.in (correlation 0.91 tomato, 0.82 onion, 0.94 potato). Inflation: World Bank consumer price index for India (2010 = 100, indicator FP.CPI.TOTL).
+> **Cleaning (in Python, before Power BI):** 194 price outliers removed (more than 3× or less than ⅓ of the 15-day rolling median). 1,007 modal prices clipped into the min–max range. 130 arrival outliers removed (more than 10× the 15-day median). 346 broken arrival values blanked for Jun–Jul 2024 and 1–14 Dec 2023, and those months flagged. Missing values were left blank, never filled in. No rows were dropped.
+> **Model:** a star schema with 3 fact tables (national daily, state daily, weekly signal) and 4 dimensions (date, vegetable, state, CPI). The rules: the seasonal norm is the same month over the previous 3 years (the weekly early-warning signal uses the same week, up to 3 past years); AMBER is 20% above the norm; RED (a shock) is 50% above the norm.
 
 ---
 
@@ -71,13 +77,13 @@ The official monthly figure runs 3–6% below the CEDA average of daily modal pr
 
 ## 3. Data cleaning before Power BI (Python)
 
-The cleaning ran in Python on the raw CEDA extract (`raw_state_daily.csv`, 282,578 rows; `state_id` 0 = All-India). The raw file was then split into the national and state fact tables. **No rows were dropped:** 11,845 national rows plus 270,734 state rows add up to exactly 282,578.
+The cleaning ran in Python on the raw CEDA extract (`raw_state_daily.csv`; `state_id` 0 = All-India). The raw file was then split into the national and state fact tables. **No rows were dropped:** 11,845 national rows plus 270,734 state rows make 282,579, the number the model loads. (This document first gave 282,578, which was an addition error. The raw file isn't in the repo, so its own count can't be re-checked.)
 
 | # | Step | Rule | Records affected (re-checked 14 Dec) |
 |---|---|---|---|
 | 1 | Remove price outliers | A daily price more than 3×, or less than ⅓ of, its 15-day rolling median is set to blank. Example: a ₹20,516/qtl potato entry on 28 Sep 2018 against a ₹1,374 median. These are typically data-entry errors. | **194** prices blanked |
 | 2 | Fix modal outside the min–max range | Modal price clipped to the reported minimum or maximum | **1,007** modal prices changed |
-| 3 | Fix inverted min/max | Where minimum > maximum, the two are swapped. Done 9 Dec. | **171** state rows |
+| 3 | Fix inverted min/max | Where minimum > maximum, the two are swapped. Done on 9 Dec in the project copy, but **not in the submitted data**: the repo's `fact_state_daily.csv` still has the 171 rows (see below). | **171** state rows, not applied |
 | 4 | Remove arrival outliers | Daily arrivals more than 10× the 15-day median are set to blank | **130** arrival values blanked |
 | 5 | Blank broken arrivals | In CEDA, arrivals for Jun–Jul 2024 are about 1% of normal, then zero, and half are missing for 1–14 Dec 2023, although prices are complete. The official portal shows real arrivals in those months (for example Andhra Pradesh tomato: 39,562 t in Jun 2024). These values were blanked, not filled. | **346** arrival values blanked |
 | 6 | Leave missing values blank | No imputation. DAX averages skip blanks, so a gap doesn't count as zero. | 8,236 rows without a price; 10,947 without arrivals after steps 4–5 |
@@ -89,7 +95,7 @@ The cleaning ran in Python on the raw CEDA extract (`raw_state_daily.csv`, 282,5
 |---|---|---|
 | `fact_national_daily` | 11,845 | All-India rows (state 0) after cleaning |
 | `fact_state_daily` | 270,734 | State rows after cleaning. A state figure is the simple average across that state's reporting mandis (CEDA's aggregation). |
-| `fact_weekly_signal` | 1,695 | National daily data rolled up to weeks (pandas `W-MON` weeks). Weekly price = average of the daily modal prices; arrivals = average per reporting day. `price_norm` = the same week of the year in previous years; `price_vs_norm` = price ÷ norm − 1; the same for arrivals. Flags: `in_shock` = 1 if the price is at least 50% above the norm; `is_trigger_week` = 1 in the week the price first crosses +20% while not already in shock; `shock_next_8w` = 1 if a +50% week follows within 8 weeks; `weeks_to_shock` = the lead time. |
+| `fact_weekly_signal` | 1,695 | National daily data rolled up to weeks (pandas `W-MON` weeks). Weekly price = average of the daily modal prices; arrivals = average per reporting day. `price_norm` = the average for the same week of the year over up to 3 previous years, from Jan 2016; `price_vs_norm` = price ÷ norm − 1; the same for arrivals. Flags: `in_shock` = 1 if the price is at least 50% above the norm; `is_trigger_week` = 1 in the week the price first crosses +20% while not already in shock; `shock_next_8w` = 1 if a +50% week follows within 8 weeks; `weeks_to_shock` = the lead time. |
 | `dim_date` | 4,018 | Calendar for 2015–2025: year, month, quarter, week of year, and season (Winter Dec–Feb, Summer Mar–May, Monsoon Jun–Sep, Post-monsoon Oct–Nov). Two flags: `arrivals_reported` and `arrival_month_complete`, which is "No" for Dec 2023, Jun 2024, Jul 2024 and Nov–Dec 2025 (after the data ends), so arrival measures skip those months. |
 | `dim_commodity` | 3 | Vegetable, storable (Yes/No), typical storage months (onion 5, potato 8, tomato not storable) |
 | `dim_state` | 36 | State/UT name and region (North, North-East, South, East, West, Central) |
@@ -102,7 +108,7 @@ The cleaning ran in Python on the raw CEDA extract (`raw_state_daily.csv`, 282,5
 
 ### ⚠ The submitted file uses an earlier version of the data
 
-The final report in the GitHub repo loads CSVs that differ from the project's `data/` folder in two ways:
+The final report in the GitHub repo loads CSVs that differ from the project's `data/` folder in two ways. The arrival blanking (step 5) is not one of them: it is in the submitted data. National arrivals for Jun–Jul 2024 are blank, and the 10,947 rows without arrivals already include the 346 blanked values.
 
 1. **Inverted min/max (step 3) is not applied in the repo.** The repo's `fact_state_daily.csv` still has 171 rows where min > max. The swap was done on 9 Dec, after the teammate's build. It affects only min/max (the price spread), not modal price, so the headline numbers don't change.
 2. **Weekly norm start.** The repo's `fact_weekly_signal.csv` computes the weekly norm from Jan 2016, using 1–2 prior years until 3 exist. The project copy (9 Dec) starts in 2018 with a full 3 years. That changes the early-warning counts:
@@ -131,7 +137,7 @@ Every table loads from a CSV in a folder set by one text parameter, `DataFolder`
 
 No rows are filtered, merged or appended in Power Query. ⚠ **Check:** an earlier version of the project (9 Dec) also swapped inverted min/max in Power Query as a safety net. The teammate's final model doesn't have that step, so the 171 inverted rows reach the report unchanged (see the note above section 4).
 
-⚠ The `DataFolder` parameter points to a path on a teammate's PC (`C:\Users\shrey\Desktop\...`). The .pbix opens with its saved data, but a Refresh on another computer needs this parameter changed first.
+⚠ The `DataFolder` parameter points to a local folder on the PC that built the report. The .pbix opens with its saved data, but a Refresh on another computer needs this parameter changed first.
 
 ### 4.2 Model
 
@@ -200,9 +206,9 @@ The kitchen count, volumes, freight, storage costs and distances are **assumptio
 | **Base Shock Rate %**, Trigger Odds Multiplier | Chance of a shock within 8 weeks from any normal week, and how much an AMBER crossing raises it | Early Warning |
 | Median Warning Weeks | Median lead time from AMBER to RED | Early Warning |
 | Shock Weeks, Shock Episodes, Median / Longest Shock (wks) | From the weekly flags | Cost of Shocks, Risk Trend |
-| Arrival-Price Correlation | Same-week correlation of arrivals vs norm with price vs norm (about −0.4) | Shows that arrival dips happen with spikes, not before them |
+| Arrival-Price Correlation | Same-week correlation of arrivals vs norm with price vs norm (about −0.4) | Supply dips arrive in the same week as the spike, so they give no early warning |
 | **Extra Cost in Shock Days (₹)** / Extra Cost (₹ cr) | Sum over shock days of (price − norm) × daily kg × kitchens | Cost of Shocks (₹2.2 cr in 2024) |
-| Spend at Mandi Price, Shock Cost % of Spend | Total TOP spend; shock cost as a share of it | 28% in 2024 |
+| Spend at Mandi Price, Shock Cost % of Spend | Total spend on tomato, onion and potato; shock cost as a share of it | 28% in 2024 |
 | Risk Buffer per Plate-Day (₹) | Shock cost ÷ (kitchens × days). ⚠ It is actually per kitchen-day, despite the name. | Action Plan budget rule |
 | Storage Gain %, Years Storage Paid Off, Storage Win Rate | Buy-month price + storage cost and loss vs use-month price, year by year | Storage simulator |
 | **Price Volatility (CV)**, Volatility 2015-17 vs 2022-24, Max/Min Price Ratio | Standard deviation ÷ mean of daily prices | Risk Trend |
@@ -217,7 +223,7 @@ The kitchen count, volumes, freight, storage costs and distances are **assumptio
 | **Real Change 2022-24 vs 2015-17 %** | The same, on real prices | **Onion −5%, tomato +1%, potato +33%** |
 | Txt Trend Gap Note | Yearly CPI growth over the selected years (about 5% a year) | Risk Trend chart note |
 
-**What CPI tells the story:** most of the rise in onion and tomato prices is general inflation. Only potato became dearer in real terms. The risk that is growing is volatility (worst years 2019, 2023 and 2024), not the price level. (The nominal and real figures are from the 30 Nov analysis and match the report as reviewed on 9 Dec.)
+**What CPI shows:** most of the rise in onion and tomato prices is general inflation. Only potato became dearer in real terms. The budget problem is the swings, with the worst years in 2019, 2023 and 2024. (The nominal and real figures are from the 30 Nov analysis and match the report as reviewed on 9 Dec.)
 
 ### 6.3 Fixed thresholds and assumptions behind the measures
 
@@ -243,16 +249,20 @@ The kitchen count, volumes, freight, storage costs and distances are **assumptio
 
 ---
 
-## 8. Check against the two-page infographic in the repo (commit `93c6406`)
+## 8. Check against the infographics (re-checked 14 Dec)
 
-The new infographic (`documents/infographic/C_G33_AamdaniAtthanni_Infographic_2page.pdf`, built by `build_infographic_2page.py`) agrees with this document on the data points below:
+Both infographics are built from scripts in `documents/infographic/`: the one-page hand-in (`build_infographic.py`) and the two-page version (`build_infographic_2page.py`). Both now carry a "How the numbers were built" card. Checked against this document:
 
 | Infographic says | This document | Verdict |
 |---|---|---|
-| 282,578 daily mandi records | 282,578 raw rows | Matches |
-| "Clean: 1,331 rows" (194 price + 130 arrival outliers, 1,007 modal prices corrected) | 194 + 1,007 + 130 changes touch exactly 1,331 distinct rows (re-checked 14 Dec) | Matches. It leaves out the 171 min/max swaps and the 346 blanked arrival values; that's fine because the submitted report doesn't use those fixes. |
-| Normal = same month, previous 3 years; AMBER +20%, RED +50% | Daily DAX norm (from 2018) | Matches |
-| World Bank CPI | FP.CPI.TOTL, 2010 = 100, rebased to 2015 | Matches. Consider citing the indicator code in the footer. |
+| 282,579 daily mandi records | 11,845 + 270,734 = 282,579 | Matches (both used to say 282,578) |
+| 1,331 rows fixed: 194 price and 130 arrival outliers blanked, 1,007 modal prices corrected | 194 + 1,007 + 130 changes touch 1,331 distinct rows | Matches |
+| 346 broken arrivals blanked and flagged | Step 5; in the submitted data | Matches |
+| Min/max swap | Not in the submitted data | Correctly left out |
+| Normal = same month, previous 3 years; AMBER +20%, RED +50% | Daily DAX norm, from 2018 | Matches |
+| Weekly normal = same week, up to 3 past years | Repo weekly signal, from 2016 | Matches |
+| World Bank CPI, FP.CPI.TOTL, rebased 2015 = 100 | Section 2.2 | Matches |
+| Matches agmarknet.gov.in (r 0.82–0.94) | Section 2.1 | Matches |
 | Onion 6 of 8, tomato 11 of 25, potato 3 of 8 | Repo weekly signal | Matches the submitted report |
 | Arrivals missing Jun–Jul 2024 and part of Dec 2023, left blank | Section 3, step 5 | Matches |
-| Shock cost ₹7.4 cr in 2018–2025, ₹2.22 cr in 2024 | 2024 figure matches section 6.1. ₹7.4 cr total not re-checked here. | — |
+| Shock cost ₹7.4 cr in 2018–2025, ₹2.2 cr in 2024 | 2024 figure matches section 6.1. The ₹7.4 cr total is the sum of the report's yearly figures and wasn't re-checked here. | Not re-checked |
