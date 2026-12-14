@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "dynDeskRec",
   "position": {
-    "x": 1170,
-    "y": 696,
+    "x": 1169.4766923116333,
+    "y": 689.3895043045087,
     "z": 23000,
-    "height": 102,
-    "width": 252,
+    "height": 112.49999500984391,
+    "width": 252.4709190337195,
     "tabOrder": 22000
   },
   "visual": {
