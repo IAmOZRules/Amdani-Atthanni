@@ -86,7 +86,7 @@ Right card, small caps "DECISION QUESTIONS", title "Five questions the analysis 
 "Q5 Is the risk rising after inflation?"
 
 4. DATA AND PREPARATION (full-width card)
-Small caps "DATA AND PREPARATION". Title "282,578 daily mandi records, cleaned and modelled". Four equal steps in a row joined by thin grey chevrons (simple shapes, not icons). Each step: a bold step name, a big navy number, one line of grey description.
+Small caps "DATA AND PREPARATION". Title "282,579 daily mandi records, cleaned and modelled". Four equal steps in a row joined by thin grey chevrons (simple shapes, not icons). Each step: a bold step name, a big navy number, one line of grey description.
 - "Source" · "2015–2025" · "Agmarknet daily modal price and arrivals, 31 states and UTs, via CEDA (Ashoka University)"
 - "Clean" · "1,331 rows" · "194 price outliers removed, 1,007 modal prices outside min-max corrected, 130 arrival outliers removed"
 - "Verify" · "0.82–0.94" · "correlation with agmarknet.gov.in, 2021–25"

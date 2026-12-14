@@ -38,16 +38,16 @@ The pages follow one argument: **problem, stakes, diagnosis, three levers, stres
 ## The pages
 
 ### 1. Price Pressure (the problem)
-The opening view. Current price against its seasonal norm for the selected vegetable, the alert level (GREEN, AMBER or RED), the price history with peak and low markers, and a donut of how often prices ran hot (share of months in each band, with the share 20%+ above normal in the centre). The observation box states how many shock days the period had and what they added to cost.
+The opening view. Current price against its seasonal norm for the selected vegetable, the alert level (GREEN, AMBER or RED), the price history with peak and low markers, and a donut of how often prices ran hot (share of months in each band, with the share 20%+ above normal in the centre). KPI cards give the days in shock and their extra cost; the takeaway says in how many years a shock hit and what the current alert means.
 
 ### 2. Cost of Shocks (the stakes)
 What shocks cost 150 kitchens. The headline names the worst year, its cost, its share of TOP spend and the real-world cause (for example, Covid disrupting potato supply in 2020, or extreme heat cutting onion and potato output in 2024). A decomposition tree splits the extra spend by vegetable, year and season; hovering a year shows the event behind it. A storage simulator back-tests buying in a cheap month and using in a dear one, year by year. Kitchen count and daily volumes sit behind an "Adjust kitchen setup" button.
 
 ### 3. Risk Trend (the diagnosis)
-Separates the two possible problems. Nominal vs real (CPI-adjusted) prices show whether TOP has become structurally more expensive; volatility by year shows whether it has become less predictable. A column chart of shock weeks per year marks in red the years with at least twice the usual number, so the few bad years stand out. The recommendation follows from the answer: contract more volume if price or volatility has risen, otherwise keep spot buying for base volume.
+Separates the two possible problems. Nominal vs real (CPI-adjusted) prices show whether TOP has become structurally more expensive; volatility by year shows whether it has become less predictable. A column chart of shock weeks per year marks in red the years with at least twice the usual number, so the few bad years stand out. The takeaway follows from the answer: contract more volume if price or volatility has risen, otherwise keep spot buying for base volume.
 
 ### 4. When to Buy (lever 1: timing)
-The seasonal index by month (1.00 = the year's average) and a year-by-month heatmap that shows how consistent the pattern is. The headline gives the gap between the cheapest and dearest month; the insight says in how many years the cheap season held.
+The seasonal index by month (1.00 = the year's average) and a year-by-month heatmap that shows how consistent the pattern is. The headline gives the gap between the cheapest and dearest month; the takeaway says in how many years the cheap season held.
 
 ### 5. Where to Buy (lever 2: sourcing)
 Click a state on the map to set it as the kitchens' home state (default West Bengal). The page then ranks every major producing state by **landed cost**: mandi price plus freight from the home state. Freight rises in steps with distance (0-300 km at the base rate, up to 6x the base rate beyond 1,800 km), so far-off states win only when they are much cheaper. A treemap shows the states that beat the local price, sized by saving per tonne. Cards name the best and backup source. A price-vs-volatility scatter shows which states are cheap and stable.
@@ -70,7 +70,7 @@ This month's call for each vegetable (buy, hold, stock up or substitute), the pr
 The same price patterns from the seller's side: the months mandi prices bottom out and peak, the highest-price markets, and when shocks cluster. Intended for farmer producer organisations and policymakers; it describes mandi prices only and makes no claims about farm income.
 
 ### B. Sourcing Method (annex)
-Shows the working behind Where to Buy with one fixed example: onion, West Bengal kitchens, 2015-2025, freight ₹30/qtl per 100 km. It lists the five ranking steps, a table of every state with 1%+ of national supply (mandi price, distance, freight, landed cost) with the best, backup and home state tagged, and the freight bands: the base rate per 100 km up to 300 km, then 1.5x to 700 km, 2.5x to 1,200 km, 4x to 1,800 km and 6x beyond. A worked example adds up the freight band by band for the best source, and the strip gives the break-even freight rate above which buying locally wins. Linked from a button on Where to Buy.
+Shows the working behind Where to Buy with one fixed example: onion, West Bengal kitchens, 2015-2025, freight ₹30/qtl per 100 km. It lists the five ranking steps, a table of every state with 1%+ of national supply (mandi price, distance, freight, landed cost) with the best, backup and home state tagged, and the freight bands: the base rate per 100 km up to 300 km, then 1.5x to 700 km, 2.5x to 1,200 km, 4x to 1,800 km and 6x beyond. A worked example adds up the freight band by band for the best source, and the takeaway gives the break-even freight rate above which buying locally wins. Linked from a button on Where to Buy.
 
 ### Hidden pages
 - **State Detail:** drill-through from the Where to Buy map (right-click a state). One state's price against the national average and its supply pattern by month.
@@ -80,7 +80,7 @@ Shows the working behind Where to Buy with one fixed example: onion, West Bengal
 
 - **Top line:** the page title, its chapter ("Chapter 5 of 8 · Lever 2: sourcing") and the data period.
 - **Headline sentence:** the page's main finding. It recalculates when you change the vegetable, years or other inputs.
-- **Bottom strip:** Observation (what the data shows), Insight (why it matters) and Recommendation (what to do). Each leads with a key figure, coloured green (good), amber (caution), red (bad) or navy (neutral). The text follows your filters.
+- **Takeaway:** one line at the bottom of each page that says what to do, with the number behind it. It follows your filters.
 - **Controls:** vegetable buttons at the top right, and a year range on pages where the period matters.
 
 ## Key definitions

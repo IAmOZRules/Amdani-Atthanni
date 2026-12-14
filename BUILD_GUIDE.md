@@ -94,7 +94,7 @@ Only if the project will not open at all.
 
 **Decision-maker.** Head of Procurement (primary); CFO / client contracts and mess managers (secondary). New: the *Sabka Faayda* page shows the same data helps farmers/FPOs and policymakers.
 
-**Data preparation (5 marks).** 282,578 Agmarknet records (via CEDA, cross-checked with agmarknet.gov.in: r = 0.91 / 0.82 / 0.94). 194 price outliers removed (>3× or <⅓ of 15-day median), 1,007 modal prices clipped into min–max, 130 arrival outliers removed, Jun–Jul 2024 and Dec 2023 arrivals blanked and flagged (not imputed). Star schema with a marked date table, a weekly signal fact for the early-warning back-test, and a CPI table for real prices.
+**Data preparation (5 marks).** 282,579 Agmarknet records (via CEDA, cross-checked with agmarknet.gov.in: r = 0.91 / 0.82 / 0.94). 194 price outliers removed (>3× or <⅓ of 15-day median), 1,007 modal prices clipped into min–max, 130 arrival outliers removed, Jun–Jul 2024 and Dec 2023 arrivals blanked and flagged (not imputed). Star schema with a marked date table, a weekly signal fact for the early-warning back-test, and a CPI table for real prices.
 
 **Why these visuals.** Heatmap matrix = calendar answer in one picture; ordered bar = ranking states; scatter = two criteria at once (cheap and stable); one-axis combo with trigger lines = when the alarm fires; stacked column = cost by year and vegetable; diverging bars in the infographic. No pie charts, no 3-D, no dual axes.
 
