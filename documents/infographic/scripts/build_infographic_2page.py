@@ -330,8 +330,8 @@ def page1():
     </div>
     <div class="chips" style="align-items:center">
       <div class="chip"><div class="n" style="color:{RED}">₹7.4 cr</div><div class="l">extra cost of shocks, 2018–25</div></div>
-      <div class="chip"><div class="n" style="color:{RED}">28%</div><div class="l">of vegetable spend in 2024, the worst year</div></div>
-      <div class="chip"><div class="n" style="color:{AMBER_TXT}">₹123</div><div class="l">buffer per kitchen a day</div></div>
+      <div class="chip"><div class="n" style="color:{RED}">30%</div><div class="l">of vegetable spend in 2020; 28% in 2024</div></div>
+      <div class="chip"><div class="n" style="color:{AMBER_TXT}">₹173</div><div class="l">buffer per kitchen a day</div></div>
     </div>
   </div>
 
@@ -504,7 +504,7 @@ def calendar():
 
 def page2():
     rules = [
-        (RED, "Rule 1", "BUDGET: add ₹123 per kitchen a day to client prices to cover shocks.",
+        (RED, "Rule 1", "BUDGET: add ₹173 per kitchen a day to client prices to cover shocks.",
          "shocks cost ₹7.4 cr in 2018–25 (Insight 1).", "CFO, client contracts"),
         (TEAL, "Rule 2", "CONTRACTS: fix the price on 30–40% of potato and tomato; buy the rest at market price.",
          "the swings have not eased since 2015–17 (Insight 2).", "Head of Procurement, CFO"),
@@ -559,7 +559,7 @@ def page2():
       <div class="list" style="margin-top:4px">
         <div class="it"><b>Weekly</b><span>Check each vegetable's price vs normal; start the agreed response at AMBER.</span></div>
         <div class="it"><b>Each order</b><span>Follow the calendar and the cheapest landed source.</span></div>
-        <div class="it"><b>Each contract</b><span>Build in the ₹123 buffer or a price-escalation clause.</span></div>
+        <div class="it"><b>Each contract</b><span>Build in the ₹173 buffer or a price-escalation clause.</span></div>
         <div class="it"><b>Each quarter</b><span>Review storage, contract cover and supplier quotes against freight.</span></div>
       </div>
     </div>

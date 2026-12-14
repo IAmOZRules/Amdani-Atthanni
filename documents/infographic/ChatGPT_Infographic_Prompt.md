@@ -74,7 +74,7 @@ Very large title "Aamdani Atthanni, Kharcha Rupaiya". Beside it, smaller grey: "
 
 2. KEY TAKEAWAY (full-width white card with a 6 px lime #DAF376 bar down its left edge)
 Small caps label "KEY TAKEAWAY". Then 15 pt Segoe UI Semibold #1D1D1D: "Price shocks cost a 150-kitchen caterer an extra ₹7.4 cr in 2018–2025, 13% of its vegetable spend. Onion and tomato are no dearer after inflation; the risk is sudden spikes. A buying plan agreed in advance protects the margin."
-To the right inside the same card, three number chips in a row: "₹7.4 cr" red "extra cost of shocks"; "28%" red "of vegetable spend in 2024, the worst year"; "₹123" amber "buffer per kitchen a day".
+To the right inside the same card, three number chips in a row: "₹7.4 cr" red "extra cost of shocks"; "30%" red "of vegetable spend in 2020; 28% in 2024"; "₹173" amber "buffer per kitchen a day".
 
 3. TWO CARDS SIDE BY SIDE
 Left card, small caps "THE PROBLEM", title "Fixed fees, volatile vegetables". Body: "Contract caterers run campus, office and hospital kitchens on per-plate fees fixed for a semester or a year. Onion, potato and tomato (TOP) go into almost every meal, and their mandi prices can double within weeks. The fee cannot rise, so every shock comes straight out of margin." Then a bold line "Who decides:" followed by "Head of Procurement (primary); CFO and client contracts; site and mess managers."
@@ -124,7 +124,7 @@ MAIN AREA, TOP TO BOTTOM
 Small caps "THE PLAN". 15 pt Segoe UI Semibold: "Buy in the cheap season, source from producing states, act at AMBER, and price a shock buffer into client contracts."
 
 3. FIVE RULE CARDS (one row of five, or 3 + 2), each with a 4 px coloured top edge:
-RULE 1 (red edge) · bold "BUDGET: add ₹123 per kitchen a day to client prices to cover shocks." · "Because: Insight 1, shocks cost ₹7.4 cr." · "Owner: CFO, client contracts"
+RULE 1 (red edge) · bold "BUDGET: add ₹173 per kitchen a day to client prices to cover shocks." · "Because: Insight 1, shocks cost ₹7.4 cr." · "Owner: CFO, client contracts"
 RULE 2 (teal #2F6F73 edge) · bold "CONTRACTS: fix the price on 30–40% of potato and tomato; buy the rest at market price." · "Because: Insight 2, the swings are the risk." · "Owner: Head of Procurement, CFO"
 RULE 3 (green edge) · bold "TIMING: buy onion to store in Mar–Jun and potato in Jan–Apr; sign tomato contracts in Jan–Apr." · "Because: Insight 3. Storing onion from Apr to Oct paid off in 9 of 11 years." · "Owner: Head of Procurement"
 RULE 4 (navy edge) · bold "SOURCING for West Bengal kitchens: onion from Madhya Pradesh, potato local, tomato from Madhya Pradesh." · "Because: Insight 5, compare on landed cost." · "Owner: Head of Procurement"
@@ -141,7 +141,7 @@ Cell colours: BUY + STORE green #2F9E6B, white text; LOCK CONTRACT teal #2F6F73,
 Left card, small caps "MAKING IT WORK", title "A simple operating rhythm". Four rows, each starting with a bold navy time word:
 "Weekly: check each vegetable's price vs normal; start the agreed response at AMBER."
 "Each order: follow the calendar and the cheapest landed source."
-"Each contract: build in the ₹123 buffer or a price-escalation clause."
+"Each contract: build in the ₹173 buffer or a price-escalation clause."
 "Each quarter: review storage, contract cover and supplier quotes against freight."
 Right card, small caps "BEYOND THE KITCHEN", title "The same data helps others". Two rows:
 "Farmers and FPOs: the buyer's cheapest month is the seller's worst. Storing onion for a Nov sale pays when the swing beats storage cost; forward contracts with caterers split it."

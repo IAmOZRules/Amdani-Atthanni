@@ -209,7 +209,7 @@ The kitchen count, volumes, freight, storage costs and distances are **assumptio
 | Arrival-Price Correlation | Same-week correlation of arrivals vs norm with price vs norm (about −0.4) | Supply dips arrive in the same week as the spike, so they give no early warning |
 | **Extra Cost in Shock Days (₹)** / Extra Cost (₹ cr) | Sum over shock days of (price − norm) × daily kg × kitchens | Cost of Shocks (₹2.2 cr in 2024) |
 | Spend at Mandi Price, Shock Cost % of Spend | Total spend on tomato, onion and potato; shock cost as a share of it | 28% in 2024 |
-| Risk Buffer per Plate-Day (₹) | Shock cost ÷ (kitchens × days). ⚠ It is actually per kitchen-day, despite the name. | Action Plan budget rule |
+| Risk Buffer per Plate-Day (₹) | Shock cost ÷ (kitchens × days from Jan 2018 to the last price date). Shocks can only be counted from 2018, so earlier days are left out. ⚠ It is per kitchen-day, despite the name. | ₹173, Action Plan budget rule |
 | Storage Gain %, Years Storage Paid Off, Storage Win Rate | Buy-month price + storage cost and loss vs use-month price, year by year | Storage simulator |
 | **Price Volatility (CV)**, Volatility 2015-17 vs 2022-24, Max/Min Price Ratio | Standard deviation ÷ mean of daily prices | Risk Trend |
 | Action Call / Action This Month | Buy, hold, stock up or substitute, from alert level and season | Action Plan |

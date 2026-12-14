@@ -268,7 +268,7 @@ def page():
                                   ("BUY SPOT", "normal: buy as needed"), ("USE STOCK", "dear: use stored stock"),
                                   ("SUBSTITUTE", "dear: change recipes")))
     plan = [
-        (RED, "BUDGET", "Add ₹123 per kitchen a day to client prices", "Picture 1 · CFO"),
+        (RED, "BUDGET", "Add ₹173 per kitchen a day to client prices", "Picture 1 · CFO"),
         (TEAL, "CONTRACTS", "Fix the price on 30–40% of potato and tomato", "Picture 2 · Procurement"),
         (GREEN, "TIMING", "Store when cheap; fix tomato's price before July", "Picture 3 · Procurement"),
         (AMBER, "SIGNALS", "Start the agreed response as soon as AMBER shows", "Picture 4 · Site managers"),
@@ -301,8 +301,8 @@ def page():
       the damage.</div>
     </div>
     <div class="chip"><div class="n" style="color:{RED}">₹7.4 cr</div><div class="l">extra cost of shocks</div></div>
-    <div class="chip"><div class="n" style="color:{RED}">28%</div><div class="l">of veg spend in 2024 (worst year)</div></div>
-    <div class="chip"><div class="n" style="color:{AMBER_TXT}">₹123</div><div class="l">buffer per kitchen a day</div></div>
+    <div class="chip"><div class="n" style="color:{RED}">30%</div><div class="l">of veg spend in 2020; 28% in 2024</div></div>
+    <div class="chip"><div class="n" style="color:{AMBER_TXT}">₹173</div><div class="l">buffer per kitchen a day</div></div>
   </div>
 
   <div class="row">
