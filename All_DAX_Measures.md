@@ -530,11 +530,12 @@ Format: `0%`
 
 ```DAX
 Risk Buffer per Plate-Day (₹) =
--- average yearly shock cost spread over every outlet-day: the buffer to price into a per-plate fee
-VAR days = COUNTROWS ( VALUES ( dim_date[date] ) )
+-- shock cost spread over every kitchen-day that can have a shock: from 2018 (first year with a norm) to the last price date
+VAR lastD = CALCULATE ( MAX ( fact_national_daily[date] ), REMOVEFILTERS ( dim_commodity ), REMOVEFILTERS ( dim_date ) )
+VAR days = COUNTROWS ( FILTER ( VALUES ( dim_date[date] ), dim_date[date] >= DATE ( 2018, 1, 1 ) && dim_date[date] <= lastD ) )
 RETURN DIVIDE ( [Extra Cost in Shock Days (₹)], [Outlets Value] * days )
 ```
-Format: `"₹"#,0` · Shock cost per outlet per day over the selected period
+Format: `"₹"#,0` · Shock cost per kitchen per day, 2018 to the last price date (shocks can only be counted from 2018)
 
 ```DAX
 Buy Month No = SELECTEDVALUE ( 'Buy Month'[buy_month_no], 4 )

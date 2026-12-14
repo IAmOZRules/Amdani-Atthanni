@@ -551,10 +551,11 @@ table _Measures
 		displayFolder: 5 Q4 Cost and storage
 		lineageTag: 87e2508f-3143-4d59-b603-a7562a493491
 
-	/// Shock cost per outlet per day over the selected period
+	/// Shock cost per kitchen per day, 2018 to the last price date (shocks can only be counted from 2018)
 	measure 'Risk Buffer per Plate-Day (₹)' =
-			-- average yearly shock cost spread over every outlet-day: the buffer to price into a per-plate fee
-			VAR days = COUNTROWS ( VALUES ( dim_date[date] ) )
+			-- shock cost spread over every kitchen-day that can have a shock: from 2018 (first year with a norm) to the last price date
+			VAR lastD = CALCULATE ( MAX ( fact_national_daily[date] ), REMOVEFILTERS ( dim_commodity ), REMOVEFILTERS ( dim_date ) )
+			VAR days = COUNTROWS ( FILTER ( VALUES ( dim_date[date] ), dim_date[date] >= DATE ( 2018, 1, 1 ) && dim_date[date] <= lastD ) )
 			RETURN DIVIDE ( [Extra Cost in Shock Days (₹)], [Outlets Value] * days )
 		formatString: \₹#,0
 		displayFolder: 5 Q4 Cost and storage
@@ -1021,7 +1022,7 @@ table _Measures
 			VAR wp = CALCULATE ( [Shock Cost % of Spend], REMOVEFILTERS ( dim_commodity ), dim_date[year] = wy )
 			VAR ev = CONCATENATEX ( DISTINCT ( SELECTCOLUMNS ( FILTER ( 'Shock Events', 'Shock Events'[Year] = wy ), "@s", 'Shock Events'[Short] ) ), [@s], "; " )
 			RETURN
-			    "Worst year: " & wy & ", when shocks cost " & [Outlets Value] & " kitchens an extra ₹" & FORMAT ( wc, "0.0" )
+			    "Costliest year: " & wy & ", when shocks cost " & [Outlets Value] & " kitchens an extra ₹" & FORMAT ( wc, "0.0" )
 			        & " cr, " & FORMAT ( wp, "0%" ) & " of their vegetable spend" & IF ( LEN ( ev ) > 0, ". Cause: " & ev & ".", "." )
 		displayFolder: 9 Story text
 		lineageTag: 4a242b38-4050-4cb7-b0fc-3d79f434ccd5
