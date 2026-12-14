@@ -251,7 +251,7 @@ The kitchen count, volumes, freight, storage costs and distances are **assumptio
 
 ## 8. Check against the infographics (re-checked 14 Dec)
 
-Both infographics are built from scripts in `documents/infographic/`: the one-page hand-in (`build_infographic.py`) and the two-page version (`build_infographic_2page.py`). Both now carry a "How the numbers were built" card. Checked against this document:
+Both infographics are built from scripts in `documents/infographic/scripts/`: the one-page hand-in (`build_infographic.py`) and the two-page version (`build_infographic_2page.py`). Both now carry a "How the numbers were built" card. Checked against this document:
 
 | Infographic says | This document | Verdict |
 |---|---|---|

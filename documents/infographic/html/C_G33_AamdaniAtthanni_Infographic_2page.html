@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Aamdani Atthanni · Group C33 · Infographic</title><style>
+@page { size: 1024px 1536px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #E2DBD2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif; color: #1D1D1D; }
+.page { width: 1024px; height: 1536px; position: relative; overflow: hidden; background: #E2DBD2;
+         page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.side { position: absolute; left: 8px; top: 8px; width: 160px; height: 1520px; background: #201F32;
+         border-radius: 16px; padding: 26px 18px 24px; color: #fff; display: flex; flex-direction: column; }
+.side .brand { font-size: 27px; line-height: 1.08; font-weight: 700; letter-spacing: -0.3px; }
+.side .tag { color: #DAF376; font-weight: 700; font-size: 15px; margin-top: 8px; }
+.side .desc { font-size: 12.5px; line-height: 1.35; margin-top: 12px; color: #EDEBF2; }
+.side .rule { height: 2px; background: #DAF376; margin: 24px 0 20px; opacity: .85; }
+.side .group { display: inline-block; background: #DAF376; color: #201F32; font-weight: 700; font-size: 16px;
+               padding: 5px 12px; border-radius: 8px; }
+.side .div { font-size: 12px; margin-top: 8px; color: #EDEBF2; }
+.side .names { margin-top: 22px; font-size: 14px; line-height: 1.25; }
+.side .names div { margin-bottom: 15px; }
+.side .course { margin-top: auto; font-size: 12.5px; line-height: 1.35; color: #CFCDD8; }
+.side .pg { margin-top: 26px; font-size: 14px; font-weight: 700; }
+.side .pgname { color: #DAF376; font-weight: 700; font-size: 16px; line-height: 1.2; margin-top: 3px; }
+.main { position: absolute; left: 180px; top: 8px; width: 836px; height: 1520px; display: flex;
+         flex-direction: column; gap: 9px; }
+.hdr { display: flex; align-items: flex-end; gap: 16px; padding: 2px 4px 0; height: 46px; }
+.hdr h1 { font-size: 37px; font-weight: 800; letter-spacing: -0.6px; line-height: 1; white-space: nowrap; }
+.hdr .sub { font-size: 13px; color: #4A4946; line-height: 1.25; padding-bottom: 3px; }
+.card { background: #fff; border-radius: 14px; padding: 11px 16px; }
+.lab { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: #71716F; text-transform: uppercase; }
+.ttl { font-size: 17px; font-weight: 700; line-height: 1.22; margin-top: 3px; letter-spacing: -0.2px; }
+.body { font-size: 12.5px; line-height: 1.38; margin-top: 5px; }
+.small { font-size: 11px; color: #71716F; line-height: 1.35; }
+.sowhat { font-size: 12px; line-height: 1.36; margin-top: 5px; }
+.sowhat b { color: #201F32; }
+.row { display: flex; gap: 10px; }
+.take { display: flex; gap: 16px; align-items: stretch; position: relative; padding-left: 26px; }
+.take::before { content: ""; position: absolute; left: 12px; top: 14px; bottom: 14px; width: 6px;
+                 background: #DAF376; border-radius: 3px; }
+.chip .n { white-space: nowrap; font-size: 30px; font-weight: 700; line-height: 1.05; letter-spacing: -0.5px; }
+.chip .l { font-size: 11.5px; color: #71716F; line-height: 1.3; margin-top: 4px; }
+.chips { display: flex; gap: 0; }
+.chips .chip { padding: 2px 14px; border-left: 1px solid #E6E1DA; width: 128px; }
+.q { display: flex; gap: 12px; font-size: 13px; line-height: 1.25; margin-top: 6px; }
+.q b { color: #201F32; width: 22px; flex: none; }
+.steps { display: flex; align-items: stretch; margin-top: 8px; }
+.step { flex: 1; padding-right: 8px; }
+.step .h { font-size: 12.5px; font-weight: 700; }
+.step .n { white-space: nowrap; font-size: 22px; font-weight: 700; color: #201F32; line-height: 1.15; margin-top: 2px; }
+.step .d { font-size: 11px; color: #71716F; line-height: 1.3; margin-top: 2px; }
+.chev { width: 18px; flex: none; display: flex; align-items: center; justify-content: center; color: #B9B3AA;
+         font-size: 22px; }
+.mini { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+.mini .n { font-size: 20px; font-weight: 700; width: 66px; text-align: center; padding: 3px 0; border-radius: 6px; }
+.mini .l { font-size: 12px; }
+table.t { border-collapse: collapse; font-size: 11.5px; width: 100%; }
+table.t th { text-align: left; font-weight: 700; color: #1D1D1D; border-bottom: 1.5px solid #1D1D1D; padding: 3px 5px; }
+table.t td { padding: 3px 5px; border-bottom: 1px solid #ECE7E0; vertical-align: top; }
+.vk { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.split { display: flex; height: 22px; border-radius: 5px; overflow: hidden; font-size: 11px; font-weight: 700;
+          margin-top: 2px; }
+.split div { display: flex; align-items: center; justify-content: center; }
+.bgrid { display: grid; grid-template-columns: 1.12fr 1.2fr 1fr 1fr .9fr; gap: 0 11px; margin-top: 6px; }
+.bcol:last-child { border-left: none !important; padding-left: 0 !important; }
+.bcol + .bcol { border-left: 1px solid #ECE7E0; padding-left: 12px; }
+.bh { font-size: 13px; font-weight: 700; color: #201F32; margin-bottom: 4px; }
+.ms { font-size: 11px; line-height: 1.3; margin-bottom: 3px; }
+.cl { display: flex; gap: 6px; font-size: 11px; line-height: 1.3; margin-bottom: 2px; }
+.cl b { width: 36px; flex: none; text-align: right; }
+.ms b, .cl b { color: #201F32; }
+.foot { font-size: 10px; color: #71716F; line-height: 1.4; padding: 0 6px; }
+.rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.rulec { background: #fff; border-radius: 14px; padding: 0 13px 13px; display: flex; flex-direction: column;
+          overflow: hidden; }
+.rulec .edge { height: 5px; margin: 0 -13px 11px; }
+.rulec .a { font-size: 15px; font-weight: 700; line-height: 1.28; margin-top: 5px; }
+.rulec .b { font-size: 12.5px; line-height: 1.35; margin-top: auto; padding-top: 10px; }
+.rulec .o { font-size: 12.5px; line-height: 1.35; margin-top: 7px; color: #71716F; }
+.rulec .b b, .rulec .o b { color: #1D1D1D; }
+table.cal { border-collapse: separate; border-spacing: 3px; width: 100%; margin-top: 6px; table-layout: fixed; }
+table.cal th { font-size: 12px; font-weight: 700; background: #EFEBE5; border-radius: 4px; padding: 5px 0; }
+table.cal td { font-size: 10px; font-weight: 600; text-align: center; height: 44px; border-radius: 4px;
+               line-height: 1.15; }
+table.cal td.v { font-size: 13px; font-weight: 700; text-align: left; padding-left: 4px; }
+.list .it { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid #ECE7E0; font-size: 13.5px;
+             line-height: 1.38; }
+.list .it:last-child { border-bottom: 0; }
+.list .it b { color: #201F32; flex: none; width: 108px; }
+.para { font-size: 13px; line-height: 1.4; padding: 5px 0; border-bottom: 1px solid #ECE7E0; }
+.para:last-child { border-bottom: 0; }
+.para b { color: #201F32; }
+.lims { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 4px; }
+.lims div { font-size: 12.5px; line-height: 1.35; padding: 4px 0; border-bottom: 1px solid #ECE7E0; }
+</style></head><body>
+<section class="page">
+
+<div class="side">
+  <div class="brand">Aamdani<br>Atthanni</div>
+  <div class="tag">TOP price risk</div>
+  <div class="desc">Managing onion, potato and tomato price shocks for a contract caterer</div>
+  <div class="rule"></div>
+  <div><span class="group">Group C33</span></div>
+  <div class="div">Division C · PGDM 2026–28</div>
+  <div class="names"><div>Shreyaans Nahata</div><div>Pratyasha Panigrahi</div><div>Aarav Jagatramka</div><div>Rasmi Bhukta</div><div>Kanav Kukar</div><div>Chittash K</div></div>
+  <div class="course">Data Visualization for Decision Making</div>
+  <div class="pg">Page 1 of 2</div>
+  <div class="pgname">The problem and what we found</div>
+</div>
+<div class="main">
+  <div class="hdr"><h1>Aamdani Atthanni, Kharcha Rupaiya</h1>
+    <div class="sub">Earning half a rupee,<br>spending a whole one</div></div>
+
+  <div class="card take">
+    <div style="flex:1">
+      <div class="lab">Summary</div>
+      <div style="font-size:15px;font-weight:700;line-height:1.3;margin-top:3px">Price spikes added ₹7.4 cr to a
+      150-kitchen caterer's vegetable bill in 2018–2025, 13% of what it spent. After inflation, onion and tomato
+      cost about what they did in 2015–17. A buying plan agreed before each season limits the damage.</div>
+    </div>
+    <div class="chips" style="align-items:center">
+      <div class="chip"><div class="n" style="color:#D94551">₹7.4 cr</div><div class="l">extra cost of shocks, 2018–25</div></div>
+      <div class="chip"><div class="n" style="color:#D94551">28%</div><div class="l">of vegetable spend in 2024, the worst year</div></div>
+      <div class="chip"><div class="n" style="color:#C27C0E">₹123</div><div class="l">buffer per kitchen a day</div></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1.05">
+      <div class="lab">The problem</div>
+      <div class="ttl">Fees are set for a year; vegetable prices move every week</div>
+      <div class="body">Caterers run campus, office and hospital kitchens on per-plate fees fixed for a semester or
+      a year. Onion, potato and tomato (TOP) go into almost every meal, and their mandi prices can double within
+      weeks. The fee stays the same, so the caterer absorbs every shock in its margin.</div>
+      <div class="body" style="margin-top:8px"><b>Who decides:</b> Head of Procurement (primary); the CFO, who
+      prices client contracts; site and mess managers, who change menus.</div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="lab">Decision questions</div>
+      <div class="ttl">Five questions the analysis answers</div>
+      <div class="q"><b>Q1</b>When should we buy, store or contract?</div>
+      <div class="q"><b>Q2</b>Where should we buy, after freight?</div>
+      <div class="q"><b>Q3</b>Can we see a shock coming?</div>
+      <div class="q"><b>Q4</b>How big is the risk, and does storage help?</div>
+      <div class="q"><b>Q5</b>Is the risk rising after inflation?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lab">Data and preparation</div>
+    <div class="ttl">282,579 daily mandi records, cleaned and modelled <span style="font-size:12px;font-weight:400;color:#71716F">(full method on page 2)</span></div>
+    <div class="steps">
+      <div class="step"><div class="h">Source</div><div class="n">2015–2025</div>
+        <div class="d">Agmarknet daily prices and arrivals in 31 states and UTs, via CEDA (Ashoka University)</div></div>
+      <div class="chev">›</div>
+      <div class="step"><div class="h">Clean</div><div class="n">1,331 rows</div>
+        <div class="d">194 price and 130 arrival outliers blanked; 1,007 prices fixed; gaps never filled</div></div>
+      <div class="chev">›</div>
+      <div class="step"><div class="h">Verify</div><div class="n">0.82–0.94</div>
+        <div class="d">correlation with prices on agmarknet.gov.in, 2021–25</div></div>
+      <div class="chev">›</div>
+      <div class="step" style="flex:1.45"><div class="h">Model</div><div class="n">vs a 3-year normal</div>
+        <div class="d">same month, previous 3 years. AMBER = 20% above, shock (RED) = 50% above. Inflation: World Bank CPI (FP.CPI.TOTL)</div></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1">
+      <div class="lab">Insight 1 · Q4</div>
+      <div class="ttl">More than half of the ₹7.4 cr came in 2020 and 2024</div>
+      <div class="small" style="margin-top:3px">Extra cost of shocks for 150 kitchens, ₹ cr</div>
+      <div style="margin-top:4px"><svg width="380" height="136" viewBox="0 0 380 136" xmlns="http://www.w3.org/2000/svg"><path d="M9.0,118.0 V111.5 Q9.0,108.5 12.0,108.5 H35.5 Q38.5,108.5 38.5,111.5 V118.0 Z" fill="#D9D2C7"/><text x="23.8" y="103.5" font-size="10" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.3</text><text x="23.8" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2018</text><path d="M56.5,118.0 V80.7 Q56.5,77.7 59.5,77.7 H83.0 Q86.0,77.7 86.0,80.7 V118.0 Z" fill="#D9D2C7"/><text x="71.2" y="72.7" font-size="10" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.1</text><text x="71.2" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2019</text><path d="M104.0,118.0 V47.7 Q104.0,44.7 107.0,44.7 H130.5 Q133.5,44.7 133.5,47.7 V118.0 Z" fill="#D94551"/><text x="118.8" y="39.7" font-size="10" fill="#1D1D1D" text-anchor="middle" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2.0</text><text x="118.8" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2020</text><path d="M151.5,118.0 V104.1 Q151.5,101.1 154.5,101.1 H178.0 Q181.0,101.1 181.0,104.1 V118.0 Z" fill="#D9D2C7"/><text x="166.2" y="96.1" font-size="10" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.5</text><text x="166.2" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2021</text><path d="M199.0,118.0 V112.6 Q199.0,109.6 202.0,109.6 H225.5 Q228.5,109.6 228.5,112.6 V118.0 Z" fill="#D9D2C7"/><text x="213.8" y="104.6" font-size="10" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.2</text><text x="213.8" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2022</text><path d="M246.5,118.0 V92.0 Q246.5,89.0 249.5,89.0 H273.0 Q276.0,89.0 276.0,92.0 V118.0 Z" fill="#D9D2C7"/><text x="261.2" y="84.0" font-size="10" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.8</text><text x="261.2" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2023</text><path d="M294.0,118.0 V39.6 Q294.0,36.6 297.0,36.6 H320.5 Q323.5,36.6 323.5,39.6 V118.0 Z" fill="#D94551"/><text x="308.8" y="31.6" font-size="10" fill="#1D1D1D" text-anchor="middle" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2.2</text><text x="308.8" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2024</text><path d="M341.5,118.0 V107.8 Q341.5,104.8 344.5,104.8 H368.0 Q371.0,104.8 371.0,107.8 V118.0 Z" fill="#D9D2C7"/><text x="356.2" y="99.8" font-size="10" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.4</text><text x="356.2" y="133.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2025</text><text x="118.8" y="12.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Covid lockdown; rain on onion</text><text x="308.8" y="12.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Extreme heat</text></svg></div>
+      <div class="split"><div style="flex:3.29;background:#201F32;color:#fff">Onion ₹3.3 cr</div><div style="flex:2.41;background:#C9E265;color:#1D1D1D">Potato ₹2.4 cr</div><div style="flex:1.71;background:#E96933;color:#fff">Tomato ₹1.7 cr</div></div>
+      <div class="sowhat">No one can schedule a bad year, so the buffer has to be in the client price before
+      one arrives.</div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="lab">Insight 2 · Q5</div>
+      <div class="ttl">After inflation only potato got dearer, and the swings have not eased</div>
+      <div style="display:flex;gap:14px;margin-top:8px">
+        <div style="width:138px">
+          <div class="small">Real price change,<br>2022–24 vs 2015–17</div>
+          <div class="mini"><div class="n" style="color:#2F9E6B;background:#E7F4EC">-5%</div><div class="l">Onion</div></div>
+          <div class="mini"><div class="n" style="color:#1D1D1D;background:#F1EEE9">+1%</div><div class="l">Tomato</div></div>
+          <div class="mini"><div class="n" style="color:#D94551;background:#FBE7E8">+33%</div><div class="l">Potato</div></div>
+        </div>
+        <div style="flex:1;border-left:1px solid #ECE7E0;padding-left:12px">
+          <div class="small">Price swings in a year (volatility)</div>
+          <svg width="196" height="132" viewBox="0 0 196 132" xmlns="http://www.w3.org/2000/svg"><line x1="34" y1="6" x2="34" y2="108" stroke="#E6E1DA" stroke-width="1"/><line x1="150" y1="6" x2="150" y2="108" stroke="#E6E1DA" stroke-width="1"/><line x1="34" y1="42.7" x2="150" y2="20.2" stroke="#E96933" stroke-width="2.5"/><circle cx="34" cy="42.7" r="4.5" fill="#E96933" stroke="#E96933" stroke-width="1"/><circle cx="150" cy="20.2" r="4.5" fill="#E96933" stroke="#E96933" stroke-width="1"/><text x="25.0" y="46.7" font-size="10" fill="#1D1D1D" text-anchor="end" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >40%</text><text x="159.0" y="24.2" font-size="10" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >51%</text><text x="92.0" y="22.4" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Tomato</text><line x1="34" y1="54.9" x2="150" y2="54.9" stroke="#201F32" stroke-width="2.5"/><circle cx="34" cy="54.9" r="4.5" fill="#201F32" stroke="#201F32" stroke-width="1"/><circle cx="150" cy="54.9" r="4.5" fill="#201F32" stroke="#201F32" stroke-width="1"/><text x="25.0" y="58.9" font-size="10" fill="#1D1D1D" text-anchor="end" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >34%</text><text x="159.0" y="58.9" font-size="10" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >34%</text><text x="92.0" y="66.9" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Onion</text><line x1="34" y1="93.8" x2="150" y2="77.4" stroke="#8FA33A" stroke-width="2.5"/><circle cx="34" cy="93.8" r="4.5" fill="#C9E265" stroke="#8FA33A" stroke-width="1"/><circle cx="150" cy="77.4" r="4.5" fill="#C9E265" stroke="#8FA33A" stroke-width="1"/><text x="25.0" y="97.8" font-size="10" fill="#1D1D1D" text-anchor="end" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >15%</text><text x="159.0" y="81.4" font-size="10" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >23%</text><text x="92.0" y="89.6" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Potato</text><text x="34.0" y="124.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2015–17</text><text x="150.0" y="124.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >2022–24</text></svg>
+        </div>
+      </div>
+      <div class="small" style="margin-top:4px">Months 20%+ above normal: onion 37%, potato 43%, tomato 28%.</div>
+      <div class="sowhat">Contracts and storage handle the swings. Potato is the one vegetable whose base budget
+      also needs to rise.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lab">Insight 3 · Q1</div>
+    <div class="ttl">Every vegetable has a cheap season and a dear one</div>
+    <div style="display:flex;gap:22px;margin-top:4px">
+      <div style="flex:none;width:500px">
+        <div class="small">Onion in a typical year: each month's price vs that year's average (dashed line = 1.00), 2015–2024</div>
+        <svg width="500" height="138" viewBox="0 0 500 138" xmlns="http://www.w3.org/2000/svg"><path d="M7.1,120.0 V49.6 Q7.1,46.6 10.1,46.6 H31.6 Q34.6,46.6 34.6,49.6 V120.0 Z" fill="#D94551"/><text x="20.8" y="41.6" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.13</text><text x="20.8" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Jan</text><path d="M48.8,120.0 V60.0 Q48.8,57.0 51.8,57.0 H73.2 Q76.2,57.0 76.2,60.0 V120.0 Z" fill="#D9D2C7"/><text x="62.5" y="52.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.97</text><text x="62.5" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Feb</text><path d="M90.4,120.0 V70.3 Q90.4,67.3 93.4,67.3 H114.9 Q117.9,67.3 117.9,70.3 V120.0 Z" fill="#2F9E6B"/><text x="104.2" y="62.3" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.81</text><text x="104.2" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Mar</text><path d="M132.1,120.0 V78.8 Q132.1,75.8 135.1,75.8 H156.6 Q159.6,75.8 159.6,78.8 V120.0 Z" fill="#2F9E6B"/><text x="145.8" y="70.8" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.68</text><text x="145.8" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Apr</text><path d="M173.8,120.0 V80.8 Q173.8,77.8 176.8,77.8 H198.2 Q201.2,77.8 201.2,80.8 V120.0 Z" fill="#2F9E6B"/><text x="187.5" y="72.8" font-size="10" fill="#1D1D1D" text-anchor="middle" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.65</text><text x="187.5" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >May</text><path d="M215.4,120.0 V75.6 Q215.4,72.6 218.4,72.6 H239.9 Q242.9,72.6 242.9,75.6 V120.0 Z" fill="#2F9E6B"/><text x="229.2" y="67.6" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.73</text><text x="229.2" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Jun</text><path d="M257.1,120.0 V67.8 Q257.1,64.8 260.1,64.8 H281.6 Q284.6,64.8 284.6,67.8 V120.0 Z" fill="#2F9E6B"/><text x="270.8" y="59.8" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0.85</text><text x="270.8" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Jul</text><path d="M298.7,120.0 V55.4 Q298.7,52.4 301.7,52.4 H323.2 Q326.2,52.4 326.2,55.4 V120.0 Z" fill="#D9D2C7"/><text x="312.5" y="47.4" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.04</text><text x="312.5" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Aug</text><path d="M340.4,120.0 V49.6 Q340.4,46.6 343.4,46.6 H364.9 Q367.9,46.6 367.9,49.6 V120.0 Z" fill="#D94551"/><text x="354.2" y="41.6" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.13</text><text x="354.2" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Sep</text><path d="M382.1,120.0 V39.1 Q382.1,36.1 385.1,36.1 H406.6 Q409.6,36.1 409.6,39.1 V120.0 Z" fill="#D94551"/><text x="395.8" y="31.1" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.29</text><text x="395.8" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Oct</text><path d="M423.7,120.0 V28.8 Q423.7,25.8 426.7,25.8 H448.2 Q451.2,25.8 451.2,28.8 V120.0 Z" fill="#D94551"/><text x="437.5" y="20.8" font-size="10" fill="#1D1D1D" text-anchor="middle" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.45</text><text x="437.5" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Nov</text><path d="M465.4,120.0 V37.8 Q465.4,34.8 468.4,34.8 H489.9 Q492.9,34.8 492.9,37.8 V120.0 Z" fill="#D94551"/><text x="479.2" y="29.8" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >1.31</text><text x="479.2" y="135.0" font-size="9" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Dec</text><line x1="0" y1="55.0" x2="500" y2="55.0" stroke="#71716F" stroke-width="1" stroke-dasharray="4 3"/></svg>
+      </div>
+      <div style="flex:1;padding-top:6px">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Cheapest and dearest month</div>
+        <table class="t">
+          <tr><th>Vegetable</th><th>Cheapest</th><th>Dearest</th></tr>
+          <tr><td><span class="vk" style="background:#201F32"></span>Onion</td><td>May</td><td>Nov</td></tr>
+          <tr><td><span class="vk" style="background:#C9E265;outline:1px solid #8FA33A"></span>Potato</td><td>Feb</td><td>Nov</td></tr>
+          <tr><td><span class="vk" style="background:#E96933"></span>Tomato</td><td>Mar</td><td>Jul</td></tr>
+        </table>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+          <div style="white-space:nowrap;font-size:20px;font-weight:700;color:#2F9E6B;background:#E7F4EC;border-radius:7px;padding:4px 10px">7 of 10 years</div>
+          <div class="small" style="color:#1D1D1D">onion's cheapest month fell in Mar–Jun</div>
+        </div>
+      </div>
+    </div>
+    <div class="sowhat">Buy onion and potato for storage in their cheap months. Tomato does not keep, so fix its
+    price before July.</div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:none;width:552px">
+      <div class="lab">Insight 4 · Q3</div>
+      <div class="ttl">An AMBER alert gives one to four weeks' notice, too little time to negotiate</div>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <div style="flex:none;width:262px">
+          <div class="small" style="margin-bottom:4px">AMBER alerts followed by a shock within 8 weeks</div>
+          <svg width="262" height="122" viewBox="0 0 262 122" xmlns="http://www.w3.org/2000/svg"><text x="0.0" y="23.0" font-size="10" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Onion</text><rect x="50" y="10" width="120" height="20" rx="4" fill="#EFEBE5"/><rect x="50" y="10" width="90.0" height="20" rx="4" fill="#201F32"/><text x="57.0" y="24.0" font-size="9.5" fill="#FFFFFF" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >6 of 8 (75%)</text><text x="178.0" y="24.0" font-size="9" fill="#71716F" text-anchor="start" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >about 3 weeks</text><text x="0.0" y="63.0" font-size="10" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Potato</text><rect x="50" y="50" width="120" height="20" rx="4" fill="#EFEBE5"/><rect x="50" y="50" width="45.0" height="20" rx="4" fill="#C9E265" stroke="#8FA33A" stroke-width="1"/><text x="101.0" y="64.0" font-size="9.5" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >3 of 8 (38%)</text><text x="178.0" y="64.0" font-size="9" fill="#71716F" text-anchor="start" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >about 4 weeks</text><text x="0.0" y="103.0" font-size="10" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Tomato</text><rect x="50" y="90" width="120" height="20" rx="4" fill="#EFEBE5"/><rect x="50" y="90" width="52.8" height="20" rx="4" fill="#E96933"/><text x="108.8" y="104.0" font-size="9.5" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >11 of 25 (44%)</text><text x="178.0" y="104.0" font-size="9" fill="#71716F" text-anchor="start" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >about 1 week</text></svg>
+          <div class="small">For onion, a shock followed 15% of normal weeks; after AMBER it was 5.2x as likely.</div>
+        </div>
+        <div style="flex:1;border-left:1px solid #ECE7E0;padding-left:10px">
+          <div style="font-size:12px;font-weight:700">Tomato, July 2023: one week from AMBER to RED</div>
+          <div class="small">Weekly price, ₹/qtl</div>
+          <svg width="236" height="140" viewBox="0 0 236 140" xmlns="http://www.w3.org/2000/svg"><line x1="28" y1="122.0" x2="232" y2="122.0" stroke="#EFEBE5"/><text x="23.0" y="125.0" font-size="8" fill="#71716F" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >0</text><line x1="28" y1="86.7" x2="232" y2="86.7" stroke="#EFEBE5"/><text x="23.0" y="89.7" font-size="8" fill="#71716F" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >4K</text><line x1="28" y1="51.3" x2="232" y2="51.3" stroke="#EFEBE5"/><text x="23.0" y="54.3" font-size="8" fill="#71716F" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >8K</text><line x1="28" y1="16.0" x2="232" y2="16.0" stroke="#EFEBE5"/><text x="23.0" y="19.0" font-size="8" fill="#71716F" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >12K</text><polyline points="28.0,102.7 35.8,101.4 43.5,100.8 51.3,99.6 59.1,98.8 66.8,97.3 74.6,96.7 82.4,95.5 90.2,93.9 97.9,92.2 105.7,91.5 113.5,90.8 121.2,89.6 129.0,90.1 136.8,91.0 144.5,91.7 152.3,92.2 160.1,92.3 167.8,90.7 175.6,88.9 183.4,86.9 191.2,86.1 198.9,84.7 206.7,83.1 214.5,81.9 222.2,80.0 230.0,80.5" fill="none" stroke="#D94551" stroke-width="1.2" stroke-dasharray="4 3"/><polyline points="28.0,109.2 35.8,108.2 43.5,107.9 51.3,107.1 59.1,106.5 66.8,105.5 74.6,105.1 82.4,104.3 90.2,103.3 97.9,102.1 105.7,101.6 113.5,101.2 121.2,100.4 129.0,100.7 136.8,101.3 144.5,101.8 152.3,102.1 160.1,102.2 167.8,101.1 175.6,99.9 183.4,98.6 191.2,98.0 198.9,97.2 206.7,96.1 214.5,95.3 222.2,94.0 230.0,94.4" fill="none" stroke="#8C8A99" stroke-width="1.5"/><polyline points="28.0,110.9 35.8,110.6 43.5,110.3 51.3,110.0 59.1,110.4 66.8,108.8 74.6,107.2 82.4,104.4 90.2,97.6 97.9,76.3 105.7,63.2 113.5,54.4 121.2,55.9 129.0,50.5 136.8,26.7 144.5,40.3 152.3,58.5 160.1,85.7 167.8,95.4 175.6,101.8 183.4,106.1 191.2,107.9 198.9,108.2 206.7,108.5 214.5,108.7 222.2,108.4 230.0,106.4" fill="none" stroke="#201F32" stroke-width="2.6" stroke-linejoin="round"/><circle cx="90.2" cy="97.6" r="3.8" fill="#C27C0E"/><text x="84.2" y="89.6" font-size="8.5" fill="#C27C0E" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >26 Jun AMBER</text><circle cx="97.9" cy="76.3" r="3.8" fill="#D94551"/><text x="91.9" y="70.3" font-size="8.5" fill="#D94551" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >3 Jul RED</text><circle cx="136.8" cy="26.7" r="3.8" fill="#D94551"/><text x="136.8" y="19.7" font-size="8.5" fill="#D94551" text-anchor="middle" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >7 Aug: ₹108/kg, 4.6x</text><text x="28.0" y="136.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >May</text><text x="66.8" y="136.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Jun</text><text x="97.9" y="136.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Jul</text><text x="129.0" y="136.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Aug</text><text x="167.8" y="136.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Sep</text><text x="198.9" y="136.0" font-size="8.5" fill="#71716F" text-anchor="middle" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Oct</text><text x="232.0" y="106.4" font-size="8" fill="#8C8A99" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >normal</text><text x="232.0" y="76.5" font-size="8" fill="#D94551" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >RED line</text></svg>
+        </div>
+      </div>
+      <div class="sowhat">Agree the response before the season, so AMBER starts a plan already signed off.</div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="lab">Insight 5 · Q2</div>
+      <div class="ttl">Producing states sell up to 45% below the national price</div>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <div style="flex:none;width:240px">
+          <div class="small" style="margin-bottom:4px">Onion price vs national average, 2015–25</div>
+          <svg width="238" height="132" viewBox="0 0 238 132" xmlns="http://www.w3.org/2000/svg"><line x1="176" y1="0" x2="176" y2="130" stroke="#CFC8BF" stroke-width="1"/><text x="82.0" y="13.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Madhya Pradesh</text><rect x="86.0" y="4" width="90.0" height="11" rx="2" fill="#2F9E6B"/><text x="172.0" y="13.0" font-size="9" fill="#FFFFFF" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-45%</text><text x="82.0" y="29.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Maharashtra</text><rect x="122.0" y="20" width="54.0" height="11" rx="2" fill="#2F9E6B"/><text x="172.0" y="29.0" font-size="9" fill="#FFFFFF" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-27%</text><text x="82.0" y="45.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Gujarat</text><rect x="124.0" y="36" width="52.0" height="11" rx="2" fill="#2F9E6B"/><text x="172.0" y="45.0" font-size="9" fill="#FFFFFF" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-26%</text><text x="82.0" y="61.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Rajasthan</text><rect x="130.0" y="52" width="46.0" height="11" rx="2" fill="#2F9E6B"/><text x="172.0" y="61.0" font-size="9" fill="#FFFFFF" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-23%</text><text x="82.0" y="77.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Telangana</text><rect x="130.0" y="68" width="46.0" height="11" rx="2" fill="#2F9E6B"/><text x="172.0" y="77.0" font-size="9" fill="#FFFFFF" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-23%</text><text x="82.0" y="93.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Uttar Pradesh</text><rect x="144.0" y="84" width="32.0" height="11" rx="2" fill="#2F9E6B"/><text x="172.0" y="93.0" font-size="9" fill="#FFFFFF" text-anchor="end" font-weight="700" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-16%</text><text x="82.0" y="109.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >Punjab</text><rect x="156.0" y="100" width="20.0" height="11" rx="2" fill="#2F9E6B"/><text x="152.0" y="109.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >-10%</text><text x="82.0" y="125.0" font-size="9" fill="#1D1D1D" text-anchor="end" font-weight="400" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >West Bengal</text><rect x="176" y="116" width="26.0" height="11" rx="2" fill="#D94551"/><text x="206.0" y="126.0" font-size="9" fill="#1D1D1D" text-anchor="start" font-weight="600" font-family="'Segoe UI', 'Segoe UI Variable Text', Arial, sans-serif" >+13%</text></svg>
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:700;margin-top:6px">Best source for West Bengal, after freight</div>
+      <table class="t" style="margin-top:3px">
+        <tr><td style="width:50px"><b>Onion</b></td><td>Madhya Pradesh, 22% below local</td></tr>
+        <tr><td><b>Potato</b></td><td>West Bengal (buy local)</td></tr>
+        <tr><td><b>Tomato</b></td><td>Madhya Pradesh</td></tr>
+      </table>
+      <div class="sowhat">Compare suppliers on landed cost, meaning price plus freight.</div>
+    </div>
+  </div>
+
+  <div class="foot" style="margin-top:auto">Source: Agmarknet (DMI, Ministry of Agriculture) via CEDA, Ashoka University;
+  agmarknet.gov.in; World Bank CPI. The 150-kitchen caterer is illustrative. Volatility = coefficient of variation of the
+  monthly price. Page 2: what to do.</div>
+</div>
+</section>
+<section class="page">
+
+<div class="side">
+  <div class="brand">Aamdani<br>Atthanni</div>
+  <div class="tag">TOP price risk</div>
+  <div class="desc">Managing onion, potato and tomato price shocks for a contract caterer</div>
+  <div class="rule"></div>
+  <div><span class="group">Group C33</span></div>
+  <div class="div">Division C · PGDM 2026–28</div>
+  <div class="names"><div>Shreyaans Nahata</div><div>Pratyasha Panigrahi</div><div>Aarav Jagatramka</div><div>Rasmi Bhukta</div><div>Kanav Kukar</div><div>Chittash K</div></div>
+  <div class="course">Data Visualization for Decision Making</div>
+  <div class="pg">Page 2 of 2</div>
+  <div class="pgname">What to do</div>
+</div>
+<div class="main">
+  <div class="hdr"><h1 style="font-size:44px">What to do</h1>
+    <div class="sub" style="font-size:15px">Five rules, each traced to an insight on page 1</div></div>
+
+  <div class="card take" style="padding-top:16px;padding-bottom:16px">
+    <div>
+      <div class="lab">The plan</div>
+      <div style="font-size:27px;font-weight:700;line-height:1.28;margin-top:5px;letter-spacing:-0.3px">Buy in the
+      cheap season, source from producing states, act at AMBER, and price a shock buffer into client contracts.</div>
+    </div>
+  </div>
+
+  <div class="rules" style="height:300px"><div class="rulec"><div class="edge" style="background:#D94551"></div><div class="lab">Rule 1</div><div class="a">BUDGET: add ₹123 per kitchen a day to client prices to cover shocks.</div><div class="b"><b>Because:</b> shocks cost ₹7.4 cr in 2018–25 (Insight 1).</div><div class="o"><b>Owner:</b> CFO, client contracts</div></div><div class="rulec"><div class="edge" style="background:#2F6F73"></div><div class="lab">Rule 2</div><div class="a">CONTRACTS: fix the price on 30–40% of potato and tomato; buy the rest at market price.</div><div class="b"><b>Because:</b> the swings have not eased since 2015–17 (Insight 2).</div><div class="o"><b>Owner:</b> Head of Procurement, CFO</div></div><div class="rulec"><div class="edge" style="background:#2F9E6B"></div><div class="lab">Rule 3</div><div class="a">TIMING: buy onion to store in Mar–Jun and potato in Jan–Apr; sign tomato contracts in Jan–Apr.</div><div class="b"><b>Because:</b> storing onion from Apr to Oct paid off in 9 of 11 years (Insight 3).</div><div class="o"><b>Owner:</b> Head of Procurement</div></div><div class="rulec"><div class="edge" style="background:#201F32"></div><div class="lab">Rule 4</div><div class="a">SOURCING: for West Bengal kitchens, buy onion and tomato from Madhya Pradesh and potato locally.</div><div class="b"><b>Because:</b> Madhya Pradesh onion is 22% below local after freight (Insight 5).</div><div class="o"><b>Owner:</b> Head of Procurement</div></div><div class="rulec"><div class="edge" style="background:#F0A73A"></div><div class="lab">Rule 5</div><div class="a">SIGNALS: at AMBER, start the agreed response (contracts, stored stock, recipe swaps).</div><div class="b"><b>Because:</b> 20 of 41 AMBER alerts led to a shock within 8 weeks (Insight 4).</div><div class="o"><b>Owner:</b> Site and mess managers</div></div></div>
+
+  <div class="card">
+    <div class="lab">The calendar</div>
+    <div class="ttl" style="font-size:22px">What to do each month</div>
+    <div class="small" style="margin-top:4px"><b style="color:#1D1D1D">BUY + STORE:</b> cheap, buy extra and store · <b style="color:#1D1D1D">LOCK CONTRACT:</b> cheap but perishable, fix the price · <b style="color:#1D1D1D">BUY SPOT:</b> normal, buy as needed · <b style="color:#1D1D1D">USE STOCK:</b> dear, use stored stock · <b style="color:#1D1D1D">SUBSTITUTE:</b> dear, change recipes</div>
+    <table class="cal"><tr><th style="background:none;width:70px"></th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr><tr><td class="v">Onion</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#E96933;color:#fff">USE<br>STOCK</td><td style="background:#E96933;color:#fff">USE<br>STOCK</td><td style="background:#E96933;color:#fff">USE<br>STOCK</td></tr><tr><td class="v">Potato</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#2F9E6B;color:#fff">BUY&nbsp;+<br>STORE</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#E96933;color:#fff">USE<br>STOCK</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td></tr><tr><td class="v">Tomato</td><td style="background:#2F6F73;color:#fff">LOCK<br>CONTRACT</td><td style="background:#2F6F73;color:#fff">LOCK<br>CONTRACT</td><td style="background:#2F6F73;color:#fff">LOCK<br>CONTRACT</td><td style="background:#2F6F73;color:#fff">LOCK<br>CONTRACT</td><td style="background:#2F6F73;color:#fff">LOCK<br>CONTRACT</td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#D94551;color:#fff"><span style="font-size:8.5px;letter-spacing:-0.2px">SUBSTITUTE</span></td><td style="background:#D94551;color:#fff"><span style="font-size:8.5px;letter-spacing:-0.2px">SUBSTITUTE</span></td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td><td style="background:#D94551;color:#fff"><span style="font-size:8.5px;letter-spacing:-0.2px">SUBSTITUTE</span></td><td style="background:#D94551;color:#fff"><span style="font-size:8.5px;letter-spacing:-0.2px">SUBSTITUTE</span></td><td style="background:#F4EFE8;color:#1D1D1D">BUY<br>SPOT</td></tr></table>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1">
+      <div class="lab">Making it work</div>
+      <div class="ttl" style="font-size:20px">A simple operating rhythm</div>
+      <div class="list" style="margin-top:4px">
+        <div class="it"><b>Weekly</b><span>Check each vegetable's price vs normal; start the agreed response at AMBER.</span></div>
+        <div class="it"><b>Each order</b><span>Follow the calendar and the cheapest landed source.</span></div>
+        <div class="it"><b>Each contract</b><span>Build in the ₹123 buffer or a price-escalation clause.</span></div>
+        <div class="it"><b>Each quarter</b><span>Review storage, contract cover and supplier quotes against freight.</span></div>
+      </div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="lab">Beyond the kitchen</div>
+      <div class="ttl" style="font-size:20px">The same data helps others</div>
+      <div style="margin-top:4px">
+        <div class="para"><b>Farmers and FPOs:</b> the buyer's cheapest month is the seller's worst. Storing onion
+        for a Nov sale pays when the price swing beats the storage cost; forward contracts with caterers split it.</div>
+        <div class="para"><b>Policymakers:</b> 6 of 8 onion AMBER alerts became shocks, about 3 weeks later.
+        Releasing buffer stock at AMBER gets supply into markets before the spike.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lab">How the numbers were built</div>
+    <div class="bgrid">
+      <div class="bcol">
+        <div class="bh">1 · Sources</div>
+        <div class="ms">Agmarknet (DMI) daily prices and arrivals via CEDA, Ashoka University, Jan 2015 to Oct 2025,
+        India and 31 states: <b>282,579</b> records, in line with agmarknet.gov.in (r 0.82–0.94).</div>
+        <div class="ms">World Bank CPI for India (FP.CPI.TOTL, all items, annual, via its API), rebased to 2015 = 100.</div>
+      </div>
+      <div class="bcol">
+        <div class="bh">2 · Cleaning (Python)</div>
+        <div class="cl"><b>194</b><span>price outliers blanked (over 3x or under 1/3 of 15-day median)</span></div>
+        <div class="cl"><b>1,007</b><span>modal prices clipped to the day's min–max</span></div>
+        <div class="cl"><b>130</b><span>arrival outliers blanked (over 10x median)</span></div>
+        <div class="cl"><b>346</b><span>broken arrivals blanked and flagged</span></div>
+        <div class="ms"><b>1,331</b> rows fixed. Gaps left blank; no rows dropped.</div>
+      </div>
+      <div class="bcol">
+        <div class="bh">3 · Model (Power BI)</div>
+        <div class="ms">Star schema: 3 fact tables (national, state, weekly), 4 dimensions (date and season, vegetable, state, CPI).</div>
+        <div class="ms">Days rolled up to weeks, shock runs counted in DAX, CPI matched by year.</div>
+      </div>
+      <div class="bcol">
+        <div class="bh">4 · Main measures</div>
+        <div class="ms"><b>Seasonal Norm:</b> same month, past 3 years</div>
+        <div class="ms"><b>Price vs Norm:</b> AMBER +20%, RED +50%</div>
+        <div class="ms"><b>Extra Cost:</b> (price − norm) × kg × kitchens</div>
+        <div class="ms"><b>Seasonal Index:</b> month ÷ yearly average</div>
+        <div class="ms"><b>Hit Rate:</b> AMBER weeks reaching RED in 8 weeks</div>
+      </div>
+      <div class="bcol">
+        <div class="bh" style="visibility:hidden">.</div>
+        <div class="ms"><b>Landed Price:</b> price + freight by distance</div>
+        <div class="ms"><b>Real Price:</b> price × 100 ÷ CPI</div>
+        <div class="ms"><b>Volatility:</b> std. dev. ÷ mean</div>
+        <div class="ms"><b>Weekly normal:</b> same week, up to 3 past years</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lab">Assumptions and limits</div>
+    <div class="lims"><div>150 kitchens using 20 kg each of onion and potato and 15 kg of tomato a day are an illustrative example.</div><div>The early-warning results rest on small samples (8 onion, 8 potato, 25 tomato alerts) and show a past pattern only.</div><div>The most common daily mandi price stands in for the purchase price; APMC markets only.</div><div>Arrivals are missing for Jun–Jul 2024 and part of Dec 2023 and were left blank.</div><div>Freight (₹30/qtl per 100 km, higher on long trips), storage cost and spoilage are assumptions.</div><div>This is an exploratory look at past prices and makes no price forecast.</div></div>
+  </div>
+
+  <div class="foot" style="margin-top:auto">Sources: Agmarknet (DMI) via CEDA, Ashoka University; agmarknet.gov.in;
+  World Bank CPI (FP.CPI.TOTL, via the World Bank API). Events: Bloomberg (Oct 2019), PIB (Oct 2020), USDA FAS (Sep 2020), NBC (Jul 2023), Business Today
+  (Jul 2024). Interactive report: C_G33_AamdaniAtthanni_PBIX.pbix</div>
+</div>
+</section></body></html>

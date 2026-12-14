@@ -1,11 +1,11 @@
 """Build the one-page project infographic (HTML with inline SVG charts) and print it to PDF.
 
-Five pictures tell the story; text is kept to a title and one "So what" line each.
+Five pictures tell the story; each has a title that states the finding and one line on what to do.
 Every number is taken from the Power BI report (C_G33_AamdaniAtthanni) at default settings,
 or is a simple sum/rounding of figures it shows. Sources are noted next to each block.
 
 Run:  python build_infographic.py
-Out:  C_G33_AamdaniAtthanni_Infographic.pdf (+ .html and preview.png, regenerated each run)
+Out:  ../C_G33_AamdaniAtthanni_Infographic.pdf, ../html/*.html, ../images/preview.png
 """
 import os
 import subprocess
@@ -16,9 +16,10 @@ from build_infographic_2page import (AMBER, AMBER_TXT, BEIGE, CAL, CAL_COL, CANV
                                      svg, t)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_HTML = os.path.join(HERE, "C_G33_AamdaniAtthanni_Infographic.html")
-OUT_PDF = os.path.join(HERE, "C_G33_AamdaniAtthanni_Infographic.pdf")
-OUT_PNG = os.path.join(HERE, "preview.png")
+ROOT = os.path.dirname(HERE)  # documents/infographic
+OUT_HTML = os.path.join(ROOT, "html", "C_G33_AamdaniAtthanni_Infographic.html")
+OUT_PDF = os.path.join(ROOT, "C_G33_AamdaniAtthanni_Infographic.pdf")
+OUT_PNG = os.path.join(ROOT, "images", "preview.png")
 
 
 # ---------- pictures ----------
@@ -269,9 +270,9 @@ def page():
     plan = [
         (RED, "BUDGET", "Add ₹123 per kitchen a day to client prices", "Picture 1 · CFO"),
         (TEAL, "CONTRACTS", "Fix the price on 30–40% of potato and tomato", "Picture 2 · Procurement"),
-        (GREEN, "TIMING", "Store when cheap; lock tomato before July", "Picture 3 · Procurement"),
-        (AMBER, "SIGNALS", "Act at AMBER, not RED: contracts, stock, recipes", "Picture 4 · Site managers"),
-        (NAVY, "SOURCING", "Onion, tomato from Madhya Pradesh, on landed cost", "Picture 5 · Procurement"),
+        (GREEN, "TIMING", "Store when cheap; fix tomato's price before July", "Picture 3 · Procurement"),
+        (AMBER, "SIGNALS", "Start the agreed response as soon as AMBER shows", "Picture 4 · Site managers"),
+        (NAVY, "SOURCING", "Buy where the landed cost is lowest", "Picture 5 · Procurement"),
     ]
     tiles = "".join(f'<div class="tile" style="border-top-color:{c}"><div class="k" style="color:{c if c != AMBER else AMBER_TXT}">'
                     f'{k}</div><div class="a">{escape(a)}</div><div class="f">{escape(f)}</div></div>'
@@ -294,10 +295,10 @@ def page():
 
   <div class="card take">
     <div style="flex:1">
-      <div class="lab">Key takeaway</div>
-      <div style="font-size:15.5px;font-weight:700;line-height:1.3;margin-top:3px">Price shocks cost a 150-kitchen
-      caterer ₹7.4 cr extra in 2018–25. The risk is sudden spikes, not inflation, and a buying plan agreed in
-      advance protects the margin.</div>
+      <div class="lab">Summary</div>
+      <div style="font-size:15.5px;font-weight:700;line-height:1.3;margin-top:3px">Price spikes added ₹7.4 cr to a
+      150-kitchen caterer's vegetable bill in 2018–25. A buying plan agreed before each season limits
+      the damage.</div>
     </div>
     <div class="chip"><div class="n" style="color:{RED}">₹7.4 cr</div><div class="l">extra cost of shocks</div></div>
     <div class="chip"><div class="n" style="color:{RED}">28%</div><div class="l">of veg spend in 2024 (worst year)</div></div>
@@ -307,9 +308,9 @@ def page():
   <div class="row">
     <div class="card ctx" style="flex:1">
       <div class="lab">The problem</div>
-      <div class="line">Per-plate fees are fixed for a year</div>
-      <div class="line">TOP vegetables go into every meal</div>
-      <div class="line">Their prices can double in weeks</div>
+      <div class="line">Fees per plate are fixed for a year</div>
+      <div class="line">Most meals use onion, potato or tomato</div>
+      <div class="line">Their prices can double within weeks</div>
     </div>
     <div class="card" style="flex:.72">
       <div class="lab">Who decides</div>
@@ -321,7 +322,7 @@ def page():
       <div class="lab">Five questions</div>
       <div class="qs">
         <div><b>Q1</b>When to buy, store, contract?</div><div><b>Q4</b>How big is the risk?</div>
-        <div><b>Q2</b>Where to buy, after freight?</div><div><b>Q5</b>Rising after inflation?</div>
+        <div><b>Q2</b>Where to buy, after freight?</div><div><b>Q5</b>Is it rising after inflation?</div>
         <div><b>Q3</b>Can we see a shock coming?</div>
       </div>
     </div>
@@ -330,15 +331,15 @@ def page():
   <div class="row">
     <div class="card" style="flex:1.12">
       <div class="lab">1 · How big is the risk <span class="q">(Q4)</span></div>
-      <div class="ttl">Shocks cost ₹7.4 cr; two bad years did most of it</div>
+      <div class="ttl">More than half of the ₹7.4 cr came in 2020 and 2024</div>
       <div class="small" style="margin-top:2px">Extra cost of shocks for 150 kitchens, ₹ cr</div>
       {cost_by_year()}
       {split}
-      <div class="sw"><b>So what:</b> 2020 and 2024 alone cost ₹4.2 cr. Price a buffer in every year.</div>
+      <div class="sw">No one can schedule a bad year, so the buffer goes into every year's price.</div>
     </div>
     <div class="card" style="flex:1">
       <div class="lab">2 · Is it rising <span class="q">(Q5)</span></div>
-      <div class="ttl">Not inflation: the swings are the risk</div>
+      <div class="ttl">Only potato got dearer after inflation</div>
       <div style="display:flex;gap:10px;margin-top:6px">
         <div style="width:122px;flex:none">
           <div class="small">Real price change, 2022–24 vs 2015–17</div>
@@ -351,23 +352,23 @@ def page():
           {slope_volatility()}
         </div>
       </div>
-      <div class="sw"><b>So what:</b> swings did not shrink, so plan for them.</div>
+      <div class="sw">The swings have not eased since 2015–17, so the buffer stays.</div>
     </div>
   </div>
 
   <div class="card">
     <div class="lab">3 · When to buy <span class="q">(Q1)</span></div>
-    <div class="ttl">Every vegetable has a cheap season and a dear one: plan the year around them</div>
+    <div class="ttl">Each vegetable has a cheap season and a dear one, so the year's buying can be planned ahead</div>
     <div class="legend">{legend}</div>
     {calendar()}
-    <div class="sw"><b>So what:</b> buying onion in Apr and storing it to Oct paid off in 9 of 11 years. Tomato
-    cannot be stored, so lock its price before July.</div>
+    <div class="sw">Buying onion in April and storing it until October paid off in 9 of 11 years. Tomato does
+    not keep, so fix its price before July.</div>
   </div>
 
   <div class="row">
     <div class="card" style="flex:1.5">
       <div class="lab">4 · Can we see it coming <span class="q">(Q3)</span></div>
-      <div class="ttl">AMBER warns weeks ahead, but only a response agreed in advance can use it</div>
+      <div class="ttl">An AMBER alert gives one to four weeks' notice, too little time to negotiate</div>
       <div style="display:flex;gap:10px;margin-top:6px">
         <div style="width:206px;flex:none">
           <div class="small" style="margin-bottom:5px">AMBER alerts followed by a shock within 8 weeks, and the lead time</div>
@@ -380,20 +381,20 @@ def page():
           <span style="background:{RED}"></span>3 Jul RED <span class="ln"></span>normal +50%</div>
         </div>
       </div>
-      <div class="sw"><b>So what:</b> a week is too short to negotiate. Agree the response before the season.</div>
+      <div class="sw">Agree the response before the season, so AMBER starts a plan already signed off.</div>
     </div>
     <div class="card" style="flex:1">
       <div class="lab">5 · Where to buy <span class="q">(Q2)</span></div>
       <div class="ttl">Producing states sell up to 45% below the national price</div>
       <div class="small" style="margin:2px 0 4px">Onion price vs national average, 2015–25</div>
       {state_bars()}
-      <div class="sw"><b>So what:</b> buy on landed cost. For a West Bengal kitchen: <b>onion</b> from Madhya
-      Pradesh (22% below local, after freight), <b>potato</b> local, <b>tomato</b> from Madhya Pradesh.</div>
+      <div class="sw">Compare states after freight. A West Bengal kitchen would buy onion (22% below
+      local) and tomato from Madhya Pradesh, and potato locally.</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="lab">The plan: five rules, one per picture</div>
+    <div class="lab">The plan, one rule for each picture</div>
     <div class="plan">{tiles}</div>
   </div>
 
@@ -402,10 +403,10 @@ def page():
     <div class="bgrid">
       <div class="bcol">
         <div class="bh">1 · Sources</div>
-        <div class="ms"><b>Prices, arrivals:</b> Agmarknet (DMI) via CEDA, Ashoka University; daily, Jan 2015 to
-        Oct 2025, All-India and 31 states; <b>282,579</b> records; matches agmarknet.gov.in (r 0.82–0.94)</div>
-        <div class="ms"><b>CPI:</b> World Bank API, FP.CPI.TOTL (India, annual), rebased 2015 = 100</div>
-        <div class="ms"><b>Events:</b> Bloomberg, PIB, USDA FAS, NBC, Business Today</div>
+        <div class="ms">Agmarknet (DMI) daily prices and arrivals via CEDA, Ashoka University, Jan 2015 to Oct 2025,
+        India and 31 states: <b>282,579</b> records, in line with agmarknet.gov.in (r 0.82–0.94).</div>
+        <div class="ms">World Bank CPI for India (FP.CPI.TOTL, via its API), rebased to 2015 = 100.</div>
+        <div class="ms">News on shocks: Bloomberg, PIB, USDA FAS, NBC, Business Today.</div>
       </div>
       <div class="bcol">
         <div class="bh">2 · Cleaning (Python)</div>
@@ -413,16 +414,15 @@ def page():
         <div class="cl"><b>1,007</b><span>modal prices clipped to the day's min–max</span></div>
         <div class="cl"><b>130</b><span>arrival outliers blanked (over 10x median)</span></div>
         <div class="cl"><b>346</b><span>broken arrivals blanked and flagged</span></div>
-        <div class="ms"><b>1,331</b> rows fixed; gaps never filled, no rows dropped</div>
+        <div class="ms"><b>1,331</b> rows fixed. Gaps left blank; no rows dropped.</div>
       </div>
       <div class="bcol">
         <div class="bh">3 · Model (Power BI)</div>
-        <div class="ms"><b>Star schema:</b> 3 fact tables (national, state, weekly) and 4 dimensions</div>
-        <div class="ms"><b>Key dimensions:</b> date and season, vegetable, state, week</div>
-        <div class="ms"><b>Built:</b> days rolled up to weeks; shock runs as DAX columns; CPI matched by year</div>
+        <div class="ms">Star schema: 3 fact tables (national, state, weekly), 4 dimensions (date, vegetable, state, CPI).</div>
+        <div class="ms">Days rolled up to weeks, shock runs counted in DAX, CPI matched by year.</div>
       </div>
       <div class="bcol">
-        <div class="bh">4 · Key measures</div>
+        <div class="bh">4 · Main measures</div>
         <div class="ms"><b>Seasonal Norm:</b> same month, past 3 years</div>
         <div class="ms"><b>Price vs Norm:</b> AMBER +20%, RED +50%</div>
         <div class="ms"><b>Extra Cost:</b> (price − norm) × kg × kitchens</div>
@@ -438,8 +438,8 @@ def page():
       </div>
     </div>
     <div class="limrow"><b>Assumptions and limits:</b> 150 kitchens and their volumes are illustrative · mandi price
-    stands in for purchase price · freight and storage costs are assumed · CPI is national and all-items, not food ·
-    small samples: a pattern, not a forecast</div>
+    stands in for purchase price · freight and storage costs are assumed · CPI is national and covers all items ·
+    the early-warning results rest on 8 to 25 alerts per vegetable</div>
   </div>
 
 </div>
